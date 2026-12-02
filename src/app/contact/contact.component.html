@@ -19,7 +19,7 @@
           {{ 'AIAssistantSubtitle' | translate }}
         </p>
 
-        <div class="flex flex-wrap gap-x-6 gap-y-2 pt-1">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap items-start gap-y-3 gap-x-6 pt-1">
           <button
             type="button"
             (click)="applyQuickPrompt('AIPresetRecruiter')"
@@ -205,7 +205,7 @@
         <button
           type="submit"
           [disabled]="isSendingEmail"
-          class="pt-button px-8 py-3.5 font-mono text-xs uppercase tracking-[0.16em] font-medium bg-ink text-surface hover:bg-accent dark:bg-ink-dark dark:text-surface-dark dark:hover:bg-accent-dark inline-flex items-center justify-center gap-3 disabled:opacity-50">
+          class="pt-button w-full sm:w-auto px-8 py-3.5 font-mono text-xs uppercase tracking-[0.16em] font-medium bg-ink text-surface hover:bg-accent dark:bg-ink-dark dark:text-surface-dark dark:hover:bg-accent-dark inline-flex items-center justify-center gap-3 disabled:opacity-50">
           @if (isSendingEmail) {
             <span class="w-4 h-4 rounded-full border border-current border-t-transparent animate-spin"></span>
             <span>{{ 'SendingMessage' | translate }}</span>

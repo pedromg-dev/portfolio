@@ -1,33 +1,33 @@
 <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-  <div class="reveal-up flex flex-wrap items-center justify-between gap-4 pb-6 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-subtle dark:text-ink-dark-muted">
+  <div class="reveal-up flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 pb-5 sm:pb-6 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">
     <span>01 · {{ 'NavPortfolio' | translate }}</span>
-    <span>{{ 'HeroLocationBadge' | translate }}</span>
+    <span class="leading-relaxed">{{ 'HeroLocationBadge' | translate }}</span>
   </div>
 
-  <div class="w-full h-px bg-border dark:bg-border-dark rule-animated mb-10 sm:mb-14"></div>
+  <div class="w-full h-px bg-border dark:bg-border-dark rule-animated mb-8 sm:mb-14"></div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
-    <div class="lg:col-span-8 flex flex-col items-start gap-6 order-2 lg:order-1">
-      <h1 class="reveal-up reveal-d1 font-serif font-normal text-[3.25rem] sm:text-[5rem] lg:text-[6.25rem] tracking-[-0.02em] text-ink dark:text-ink-dark leading-[0.94]">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+    <div class="lg:col-span-8 flex flex-col items-start gap-5 sm:gap-6 order-2 lg:order-1">
+      <h1 class="reveal-up reveal-d1 font-serif font-normal text-[2.75rem] sm:text-[5rem] lg:text-[6.25rem] tracking-[-0.02em] text-ink dark:text-ink-dark leading-[1.04] sm:leading-[0.95]">
         Pedro Antonio<br>
         <span class="italic text-accent dark:text-accent-dark">Moya García</span>
       </h1>
 
-      <h2 class="reveal-up reveal-d2 text-xl sm:text-2xl font-medium tracking-[-0.01em] text-ink dark:text-ink-dark">
+      <h2 class="reveal-up reveal-d2 text-lg sm:text-2xl font-medium tracking-[-0.01em] text-ink dark:text-ink-dark leading-snug">
         {{ 'FullStackDeveloper' | translate }}
       </h2>
 
-      <p class="reveal-up reveal-d3 font-mono text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-2xl">
+      <p class="reveal-up reveal-d3 font-mono text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted leading-7 max-w-2xl">
         {{ 'HeroHeadlineTags' | translate }}
       </p>
 
-      <div class="reveal-up reveal-d4 flex flex-wrap items-center gap-6 pt-2">
+      <div class="reveal-up reveal-d4 flex flex-wrap items-center gap-4 pt-1">
         <app-social-media />
       </div>
     </div>
 
     <div class="lg:col-span-4 flex justify-start lg:justify-end order-1 lg:order-2 reveal-up reveal-d2">
-      <div class="w-44 sm:w-56 lg:w-64">
+      <div class="w-36 sm:w-52 lg:w-64">
         <img
           src="assets/images/my-profile-picture.png"
           class="hero-portrait-mask w-full h-auto object-contain block grayscale-[15%] contrast-[1.04] select-none pointer-events-none"
@@ -36,11 +36,11 @@
     </div>
   </div>
 
-  <div class="reveal-up reveal-d5 mt-12 pt-6 rule-t flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
-    <span class="text-ink-muted dark:text-ink-dark-muted">{{ 'PortfolioServicesHint' | translate }}</span>
+  <div class="reveal-up reveal-d5 mt-10 sm:mt-12 pt-6 rule-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
+    <span class="text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'PortfolioServicesHint' | translate }}</span>
     <a
       [routerLink]="i18n.servicesRoute"
-      class="swiss-link uppercase tracking-[0.14em] font-medium text-accent dark:text-accent-dark">
+      class="swiss-link uppercase tracking-[0.14em] font-medium text-accent dark:text-accent-dark w-fit">
       <span>{{ 'NavRequestWebsite' | translate }}</span>
       <span aria-hidden="true">→</span>
     </a>

@@ -1,9 +1,16 @@
+:host {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
 @keyframes scroll {
     0% {
         transform: translateX(0);
     }
     100% {
-        transform: translateX(calc(-128px * 8));
+        transform: translateX(-50%);
     }
 }
 
@@ -11,19 +18,28 @@
     overflow: hidden;
     position: relative;
     width: 100%;
+    max-width: 100%;
 }
 
 .slider .slide-track {
-    animation: scroll 32s linear infinite;
+    animation: scroll 28s linear infinite;
     display: flex;
     width: max-content;
-    gap: 64px;
+    gap: 2.5rem;
+    padding-right: 2.5rem;
     will-change: transform;
 }
 
+@media (min-width: 640px) {
+    .slider .slide-track {
+        gap: 4rem;
+        padding-right: 4rem;
+    }
+}
+
 .slider .slide {
-    height: 56px;
-    width: 64px;
+    height: 44px;
+    width: 52px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -31,8 +47,8 @@
 }
 
 .slider .slide img {
-    max-height: 48px;
-    max-width: 56px;
+    max-height: 36px;
+    max-width: 44px;
     width: auto;
     height: auto;
     object-fit: contain;

@@ -1,7 +1,7 @@
-<article class="group py-8 first:pt-0" [class.rule-b]="!isLast">
-  <!-- Top Meta Row: Dates, Company, Location -->
-  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3">
-    <div class="flex flex-wrap items-baseline gap-3">
+<article class="group py-9 sm:py-10 first:pt-0" [class.rule-b]="!isLast">
+  <!-- Top Meta Row: Dates, Location, Stack -->
+  <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4 mb-3.5">
+    <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
       <span
         class="font-mono text-xs uppercase tracking-[0.14em]"
         [ngClass]="isCurrent ? 'text-accent dark:text-accent-dark font-semibold' : 'text-ink-subtle dark:text-ink-dark-muted'">
@@ -14,19 +14,19 @@
       }
     </div>
     @if (subtitle) {
-      <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
+      <span class="font-mono text-[11px] sm:text-xs text-ink-subtle dark:text-ink-dark-muted">
         {{ subtitle }}
       </span>
     }
   </div>
 
   <!-- Role & Company Heading -->
-  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3">
-    <h3 class="font-serif font-normal text-3xl sm:text-[2.1rem] leading-tight text-ink dark:text-ink-dark">
+  <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline gap-x-3 gap-y-1 mb-4">
+    <h3 class="font-serif font-normal text-[1.85rem] sm:text-[2.15rem] leading-[1.12] text-ink dark:text-ink-dark">
       {{ title }}
     </h3>
     @if (company) {
-      <span class="font-serif italic text-2xl sm:text-3xl text-accent dark:text-accent-dark">
+      <span class="font-serif italic text-[1.5rem] sm:text-3xl leading-snug text-accent dark:text-accent-dark">
         &#64; {{ company }}
       </span>
     }
