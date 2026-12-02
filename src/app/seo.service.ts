@@ -124,8 +124,8 @@ export class SeoService {
         ? 'Desarrollador web en Novelda (Alicante) y online. Diseño y desarrollo de páginas web a medida para empresas, pymes y autónomos: webs rápidas, seguras y optimizadas para posicionar en Google.'
         : 'Independent web developer in Novelda (Alicante) and 100% remote. Bespoke, fast, SEO-ready websites and web applications engineered for businesses and independent professionals.';
       const keywords = isEs
-        ? 'solicitar pagina web, paginas web a medida, paginas web novelda, diseño web novelda, crear pagina web empresa, desarrollador web novelda, paginas web elda, paginas web elche, paginas web alicante, desarrollo web espana, diseno web profesional'
-        : 'request custom website, bespoke website development, custom website novelda, web developer alicante, business website development, freelance web engineer spain, seo web design';
+        ? 'solicitar pagina web, paginas web a medida, paginas web novelda, diseño web novelda, wordpress a medida, desarrollador next.js, crear pagina web empresa, desarrollador web novelda, paginas web elda, paginas web elche, paginas web alicante, desarrollo web espana, diseno web profesional'
+        : 'request custom website, bespoke website development, custom wordpress, next.js developer, custom website novelda, web developer alicante, business website development, freelance web engineer spain, seo web design';
       const canonical = isEs
         ? `${SITE_URL}/es/solicitar-web`
         : `${SITE_URL}/en/request-website`;
@@ -497,6 +497,8 @@ export class SeoService {
           'knowsAbout': [
             'Páginas web a medida',
             'Páginas web en Novelda',
+            'WordPress a medida',
+            'Desarrollo Next.js',
             'Diseño web profesional',
             'Desarrollo web telemático',
             'Posicionamiento SEO en Google',
@@ -588,8 +590,8 @@ export class SeoService {
               'acceptedAnswer': {
                 '@type': 'Answer',
                 'text': isEs
-                  ? 'Obtienes trato directo con el ingeniero de software que programa tu web, sin intermediarios, comerciales ni sobrecostes de agencia. Máxima agilidad, código limpio y moderno (.NET, Angular, Tailwind) en lugar de plantillas genéricas lentas, y presupuesto cerrado garantizado.'
-                  : 'You communicate directly with the engineer coding your project—no middlemen, no sales reps, and no agency overhead. Fast delivery, modern proprietary code (.NET, Angular, Tailwind) instead of bloated templates, and a transparent fixed-price quote.'
+                  ? 'Obtienes trato directo con el ingeniero de software que programa tu web, sin intermediarios, comerciales ni sobrecostes de agencia. Máxima agilidad, código limpio con tecnologías como Next.js, Angular, .NET, Tailwind o WordPress a medida (sin plantillas genéricas lentas), y presupuesto cerrado garantizado.'
+                  : 'You communicate directly with the engineer coding your project—no middlemen, no sales reps, and no agency overhead. Fast delivery, clean code with Next.js, Angular, .NET, Tailwind, or custom WordPress instead of bloated templates, and a transparent fixed-price quote.'
               }
             },
             {
