@@ -66,6 +66,8 @@ export class CustomWebsitesComponent implements OnInit {
 
     if (this.requestForm.invalid) {
       this.requestForm.markAllAsTouched();
+      this.cdr.detectChanges();
+      this.focusFirstInvalidField();
       return;
     }
 
@@ -152,5 +154,28 @@ export class CustomWebsitesComponent implements OnInit {
 
   getPrivacyLink(): string[] {
     return this.i18n.legalRoute('privacy');
+  }
+
+  private focusFirstInvalidField(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    const order: Array<{ key: string; id: string }> = [
+      { key: 'details', id: 'custom-web-details' },
+      { key: 'name', id: 'custom-web-name' },
+      { key: 'email', id: 'custom-web-email' },
+      { key: 'privacyPolicy', id: 'custom-web-privacy' }
+    ];
+    for (const item of order) {
+      if (this.requestForm.get(item.key)?.invalid) {
+        const el = this.document.getElementById(item.id);
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY - 140;
+          window.scrollTo({ top, behavior: 'smooth' });
+          el.focus({ preventScroll: true });
+        }
+        break;
+      }
+    }
   }
 }

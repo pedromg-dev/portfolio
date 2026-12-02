@@ -13,6 +13,10 @@
   --rule-strong: oklch(0.165 0.010 70 / 0.38);
   --accent-signal: oklch(0.54 0.19 29);
   --accent-signal-hover: oklch(0.46 0.19 29);
+  --error-signal: oklch(0.50 0.21 24);
+  --error-bg: oklch(0.54 0.20 24 / 0.06);
+  --input-bg: oklch(0.985 0.005 82 / 0.72);
+  --input-bg-focus: oklch(0.995 0.003 82);
   --masthead-bg: oklch(0.912 0.015 78 / 0.94);
   --masthead-rule: oklch(0.165 0.010 70 / 0.22);
   --footer-bg: oklch(0.155 0.010 68);
@@ -32,6 +36,10 @@ html.dark {
   --rule-strong: oklch(0.955 0.009 80 / 0.36);
   --accent-signal: oklch(0.68 0.18 32);
   --accent-signal-hover: oklch(0.75 0.18 32);
+  --error-signal: oklch(0.68 0.20 24);
+  --error-bg: oklch(0.68 0.20 24 / 0.10);
+  --input-bg: oklch(0.185 0.009 65 / 0.78);
+  --input-bg-focus: oklch(0.205 0.010 65);
   --masthead-bg: oklch(0.102 0.008 65 / 0.94);
   --masthead-rule: oklch(0.955 0.009 80 / 0.18);
   --footer-bg: oklch(0.095 0.007 65);
@@ -210,26 +218,57 @@ body::-webkit-scrollbar {
   transform: translateY(1px);
 }
 
-/* Architectural Underline Form Inputs (zero boxes) */
+/* Sharp Architectural Form Inputs (1px crisp frame, zero rounded corners) */
 .swiss-input {
   width: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--rule-strong);
+  background-color: var(--input-bg);
+  border: 1px solid var(--rule-strong);
   border-radius: 0;
-  padding: 0.75rem 0;
+  padding: 0.85rem 1rem;
   color: var(--ink-primary);
-  transition: border-color 200ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .swiss-input::placeholder {
   color: var(--ink-tertiary);
+  opacity: 0.85;
+}
+
+.swiss-input:hover {
+  border-color: var(--ink-secondary);
 }
 
 .swiss-input:focus {
   outline: none;
-  border-bottom-color: var(--accent-signal);
-  box-shadow: 0 1px 0 0 var(--accent-signal);
+  background-color: var(--input-bg-focus);
+  border-color: var(--accent-signal);
+  box-shadow: inset 3px 0 0 0 var(--accent-signal);
+}
+
+.swiss-input.ng-invalid.ng-touched,
+.swiss-input.swiss-input-invalid {
+  border-color: var(--error-signal);
+  background-color: var(--error-bg);
+  box-shadow: inset 3px 0 0 0 var(--error-signal);
+}
+
+.swiss-field-error {
+  color: var(--error-signal);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.swiss-error-banner {
+  border: 1px solid var(--error-signal);
+  border-left-width: 3px;
+  background-color: var(--error-bg);
+  color: var(--error-signal);
+  padding: 0.85rem 1rem;
 }
 
 /* Full-width Swiss Masthead Header */

@@ -214,7 +214,7 @@
 
             <!-- Step 2: Project Details -->
             <div>
-              <label for="custom-web-details" class="block font-mono text-xs uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted mb-2">
+              <label for="custom-web-details" class="block font-mono text-xs uppercase tracking-[0.16em] text-ink dark:text-ink-dark font-medium mb-2.5">
                 {{ 'CustomWebDetailsLabel' | translate }} <span class="text-accent">*</span>
               </label>
               <textarea
@@ -224,45 +224,63 @@
                 [placeholder]="'CustomWebDetailsPlaceholder' | translate"
                 class="swiss-input text-base leading-relaxed resize-y"></textarea>
               @if (requestForm.get('details')?.invalid && requestForm.get('details')?.touched) {
-                <p class="font-mono text-accent dark:text-accent-dark text-xs mt-1">{{ 'FieldRequired' | translate }}</p>
+                <p class="swiss-field-error">
+                  <span aria-hidden="true">!</span>
+                  <span>
+                    @if (requestForm.get('details')?.errors?.['minlength']) {
+                      {{ 'FormMinLengthError' | translate }}
+                    } @else {
+                      {{ 'FieldRequired' | translate }}
+                    }
+                  </span>
+                </p>
               }
             </div>
 
             <!-- Step 3: Contact Info -->
             <fieldset>
-              <legend class="font-mono text-xs uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted mb-6">
+              <legend class="font-mono text-xs uppercase tracking-[0.16em] text-ink dark:text-ink-dark font-medium mb-5">
                 {{ 'CustomWebContactInfoLabel' | translate }}
               </legend>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
                 <div>
-                  <label for="custom-web-name" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+                  <label for="custom-web-name" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink dark:text-ink-dark font-medium mb-2">
                     {{ 'CustomWebNameLabel' | translate }} <span class="text-accent">*</span>
                   </label>
-                  <input id="custom-web-name" type="text" formControlName="name" class="swiss-input text-base" />
+                  <input id="custom-web-name" type="text" formControlName="name" [placeholder]="'CustomWebNamePlaceholder' | translate" class="swiss-input text-base" />
                   @if (requestForm.get('name')?.invalid && requestForm.get('name')?.touched) {
-                    <p class="font-mono text-accent dark:text-accent-dark text-xs mt-1">{{ 'FieldRequired' | translate }}</p>
+                    <p class="swiss-field-error"><span aria-hidden="true">!</span><span>{{ 'FieldRequired' | translate }}</span></p>
                   }
                 </div>
 
                 <div>
-                  <label for="custom-web-email" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+                  <label for="custom-web-email" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink dark:text-ink-dark font-medium mb-2">
                     {{ 'CustomWebEmailLabel' | translate }} <span class="text-accent">*</span>
                   </label>
                   <input id="custom-web-email" type="email" formControlName="email" placeholder="tu@email.com" class="swiss-input text-base" />
                   @if (requestForm.get('email')?.invalid && requestForm.get('email')?.touched) {
-                    <p class="font-mono text-accent dark:text-accent-dark text-xs mt-1">{{ 'EmailInvalid' | translate }}</p>
+                    <p class="swiss-field-error">
+                      <span aria-hidden="true">!</span>
+                      <span>
+                        @if (requestForm.get('email')?.errors?.['required']) {
+                          {{ 'FieldRequired' | translate }}
+                        } @else {
+                          {{ 'EmailInvalid' | translate }}
+                        }
+                      </span>
+                    </p>
                   }
                 </div>
 
                 <div>
-                  <label for="custom-web-phone" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+                  <label for="custom-web-phone" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted dark:text-ink-dark-muted mb-2">
                     {{ 'CustomWebPhoneLabel' | translate }}
                   </label>
                   <input id="custom-web-phone" type="tel" formControlName="phone" placeholder="+34 600 000 000" class="swiss-input text-base" />
                 </div>
 
                 <div>
-                  <label for="custom-web-company" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+                  <label for="custom-web-company" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted dark:text-ink-dark-muted mb-2">
                     {{ 'CustomWebCompanyLabel' | translate }}
                   </label>
                   <input id="custom-web-company" type="text" formControlName="company" placeholder="Empresa SL / https://..." class="swiss-input text-base" />
@@ -271,14 +289,18 @@
             </fieldset>
 
             <!-- RGPD / Privacy Consent -->
-            <div class="flex flex-col gap-3">
+            <div
+              class="flex flex-col gap-3 p-4 border transition-colors"
+              [ngClass]="(requestForm.get('privacyPolicy')?.touched && requestForm.get('privacyPolicy')?.invalid)
+                ? 'border-[color:var(--error-signal)] bg-[color:var(--error-bg)]'
+                : 'border-border dark:border-border-dark'">
               <label class="flex items-start gap-3 cursor-pointer select-none">
                 <input
                   id="custom-web-privacy"
                   type="checkbox"
                   formControlName="privacyPolicy"
                   class="mt-1 h-4 w-4 rounded-none text-accent dark:text-accent-dark focus:ring-accent border-border-strong dark:border-border-dark-strong bg-transparent cursor-pointer" />
-                <span class="text-xs text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+                <span class="text-xs text-ink dark:text-ink-dark leading-relaxed">
                   {{ 'PrivacyConsent.agreeText' | translate }}
                   <a [routerLink]="getPrivacyLink()" target="_blank" class="font-semibold text-accent dark:text-accent-dark underline">
                     {{ 'PrivacyConsent.policyLink' | translate }}
@@ -287,8 +309,9 @@
                 </span>
               </label>
               @if (requestForm.get('privacyPolicy')?.touched && requestForm.get('privacyPolicy')?.errors?.['required']) {
-                <p class="font-mono text-xs text-accent dark:text-accent-dark pl-7">
-                  {{ 'PrivacyConsent.requiredError' | translate }}
+                <p class="swiss-field-error pl-7 mt-0">
+                  <span aria-hidden="true">!</span>
+                  <span>{{ 'PrivacyConsent.requiredError' | translate }}</span>
                 </p>
               }
 
@@ -302,6 +325,14 @@
                 </ul>
               </div>
             </div>
+
+            <!-- Validation summary when user attempts submit with missing required fields -->
+            @if (requestForm.invalid && requestForm.touched) {
+              <div class="swiss-error-banner font-mono text-xs flex items-center gap-2.5" role="alert">
+                <span aria-hidden="true">!</span>
+                <span>{{ 'FormValidationSummary' | translate }}</span>
+              </div>
+            }
 
             <!-- Sharp Swiss Submit Button -->
             <div class="pt-2">
