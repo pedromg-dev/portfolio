@@ -1,63 +1,63 @@
-<app-section-with-header id="contact">
+<app-section-with-header id="contact" index="05">
   <div headerSection>
-    <h2>{{'Contact' | translate }}</h2>
+    <h2>{{ 'Contact' | translate }}</h2>
   </div>
   <div bodySection>
-    <form [formGroup]="contactForm" (ngSubmit)="onSubmit($event)" class="flex flex-col gap-6" novalidate>
-      <!-- Gemini AI Email Draft Assistant -->
-      <div class="p-6 rounded-2xl editorial-card flex flex-col gap-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark">
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit($event)" class="flex flex-col gap-10" novalidate>
+      <!-- Gemini AI Email Draft Assistant (Zero card, clean 1px ruled strip) -->
+      <div class="pb-8 rule-b flex flex-col gap-4">
+        <div class="flex items-baseline justify-between gap-2">
+          <span class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
             {{ 'AIAssistantTitle' | translate }}
           </span>
-          <span class="font-mono text-[11px] text-ink-muted dark:text-ink-dark-muted">
+          <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted">
             Gemini AI
           </span>
         </div>
 
-        <p class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted">
+        <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">
           {{ 'AIAssistantSubtitle' | translate }}
         </p>
 
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-x-6 gap-y-2 pt-1">
           <button
             type="button"
             (click)="applyQuickPrompt('AIPresetRecruiter')"
             [disabled]="isGeneratingAI"
-            class="min-h-[36px] px-3.5 py-1.5 text-xs font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark hover:bg-surface-subtle dark:hover:bg-surface-dark-elevated shadow-xs transition-colors">
-            {{ 'AIPresetRecruiterLabel' | translate }}
+            class="swiss-link font-mono text-xs text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark">
+            01 · {{ 'AIPresetRecruiterLabel' | translate }}
           </button>
           <button
             type="button"
             (click)="applyQuickPrompt('AIPresetProject')"
             [disabled]="isGeneratingAI"
-            class="min-h-[36px] px-3.5 py-1.5 text-xs font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark hover:bg-surface-subtle dark:hover:bg-surface-dark-elevated shadow-xs transition-colors">
-            {{ 'AIPresetProjectLabel' | translate }}
+            class="swiss-link font-mono text-xs text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark">
+            02 · {{ 'AIPresetProjectLabel' | translate }}
           </button>
           <button
             type="button"
             (click)="applyQuickPrompt('AIPresetNetworking')"
             [disabled]="isGeneratingAI"
-            class="min-h-[36px] px-3.5 py-1.5 text-xs font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark hover:bg-surface-subtle dark:hover:bg-surface-dark-elevated shadow-xs transition-colors">
-            {{ 'AIPresetNetworkingLabel' | translate }}
+            class="swiss-link font-mono text-xs text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark">
+            03 · {{ 'AIPresetNetworkingLabel' | translate }}
           </button>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <div class="flex flex-col sm:flex-row sm:items-end gap-4 pt-2">
           <input
             type="text"
             formControlName="aiPrompt"
             (keydown.enter)="$event.preventDefault(); generateEmailWithAI()"
             placeholder="{{ 'AIPromptPlaceholder' | translate }}"
-            class="min-h-[44px] flex-1 bg-surface dark:bg-surface-dark border border-border dark:border-border-dark focus:border-accent dark:focus:border-accent-dark focus:outline-none text-ink dark:text-ink-dark text-sm rounded-lg px-3.5 py-2 transition-colors" />
+            class="swiss-input flex-1 text-sm" />
 
           <button
             type="button"
             (click)="generateEmailWithAI()"
             [disabled]="isGeneratingAI || !contactForm.get('aiPrompt')?.value?.trim()"
-            class="min-h-[44px] px-4 py-2 text-sm font-medium rounded-lg bg-accent text-surface hover:bg-accent-hover dark:bg-accent-dark dark:text-surface-dark dark:hover:bg-accent-dark-hover disabled:opacity-50 inline-flex items-center justify-center gap-2 transition-colors shrink-0">
+            class="pt-button px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] border border-ink dark:border-ink-dark text-ink dark:text-ink-dark hover:bg-ink hover:text-surface dark:hover:bg-ink-dark dark:hover:text-surface-dark disabled:opacity-40 inline-flex items-center justify-center gap-2 shrink-0">
             @if (isGeneratingAI) {
-              <span class="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin"></span>
+              <span class="w-3.5 h-3.5 rounded-full border border-current border-t-transparent animate-spin"></span>
               <span>{{ 'AIGeneratingButton' | translate }}</span>
             } @else {
               <span>{{ 'AIGenerateButton' | translate }}</span>
@@ -66,188 +66,139 @@
         </div>
 
         @if (aiError) {
-          <p class="text-xs text-accent dark:text-accent-dark">{{ aiError }}</p>
+          <p class="text-xs font-mono text-accent dark:text-accent-dark">{{ aiError }}</p>
         }
       </div>
 
-      <!-- Anti-bot Honeypot field (hidden from real users, autofilled by bots) -->
+      <!-- Anti-bot Honeypot -->
       <div aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0; pointer-events: none; height: 0; width: 0; z-index: -1;">
         <label for="contact-website">Website</label>
-        <input
-          id="contact-website"
-          type="text"
-          formControlName="website"
-          tabindex="-1"
-          autocomplete="off" />
+        <input id="contact-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
       </div>
 
-      <!-- Email Field -->
-      <div class="flex flex-col gap-1.5">
-        <label for="email" class="text-sm font-medium text-ink dark:text-ink-dark">
-          {{'Email' | translate}} <span class="text-accent">*</span>
-        </label>
-        <input
-          id="email"
-          type="email"
-          formControlName="email"
-          placeholder="{{'MailExample'| translate}}"
-          [class.border-accent]="contactForm.get('email')?.touched && contactForm.get('email')?.invalid"
-          class="min-h-[44px] bg-surface-elevated dark:bg-surface-dark-elevated border border-border dark:border-border-dark focus:border-accent dark:focus:border-accent-dark focus:outline-none text-ink dark:text-ink-dark text-sm rounded-lg block w-full px-3.5 py-2.5 transition-colors"
-          required />
-        @if (contactForm.get('email')?.touched && contactForm.get('email')?.errors) {
-          <p class="text-xs text-accent dark:text-accent-dark">
-            @if (contactForm.get('email')?.errors?.['required']) {
-              {{ 'FieldRequired' | translate }}
-            } @else if (contactForm.get('email')?.errors?.['email']) {
-              {{ 'EmailInvalid' | translate }}
-            }
-          </p>
-        }
-      </div>
+      <!-- Email & Subject -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <div class="flex flex-col gap-1">
+          <label for="email" class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">
+            {{ 'Email' | translate }} <span class="text-accent">*</span>
+          </label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="{{ 'MailExample' | translate }}"
+            class="swiss-input text-base"
+            required />
+          @if (contactForm.get('email')?.touched && contactForm.get('email')?.errors) {
+            <p class="text-xs font-mono text-accent dark:text-accent-dark mt-1">
+              @if (contactForm.get('email')?.errors?.['required']) {
+                {{ 'FieldRequired' | translate }}
+              } @else if (contactForm.get('email')?.errors?.['email']) {
+                {{ 'EmailInvalid' | translate }}
+              }
+            </p>
+          }
+        </div>
 
-      <!-- Subject Field -->
-      <div class="flex flex-col gap-1.5">
-        <label for="subject" class="text-sm font-medium text-ink dark:text-ink-dark">
-          {{'Subject' | translate}} <span class="text-accent">*</span>
-        </label>
-        <input
-          id="subject"
-          type="text"
-          formControlName="subject"
-          [class.border-accent]="contactForm.get('subject')?.touched && contactForm.get('subject')?.invalid"
-          class="min-h-[44px] bg-surface-elevated dark:bg-surface-dark-elevated border border-border dark:border-border-dark focus:border-accent dark:focus:border-accent-dark focus:outline-none text-ink dark:text-ink-dark text-sm rounded-lg block w-full px-3.5 py-2.5 transition-colors"
-          required />
-        @if (contactForm.get('subject')?.touched && contactForm.get('subject')?.errors?.['required']) {
-          <p class="text-xs text-accent dark:text-accent-dark">{{ 'FieldRequired' | translate }}</p>
-        }
+        <div class="flex flex-col gap-1">
+          <label for="subject" class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">
+            {{ 'Subject' | translate }} <span class="text-accent">*</span>
+          </label>
+          <input
+            id="subject"
+            type="text"
+            formControlName="subject"
+            class="swiss-input text-base"
+            required />
+          @if (contactForm.get('subject')?.touched && contactForm.get('subject')?.errors?.['required']) {
+            <p class="text-xs font-mono text-accent dark:text-accent-dark mt-1">{{ 'FieldRequired' | translate }}</p>
+          }
+        </div>
       </div>
 
       <!-- Message Field -->
-      <div class="flex flex-col gap-1.5">
-        <label for="message" class="text-sm font-medium text-ink dark:text-ink-dark">
-          {{'Message' | translate}} <span class="text-accent">*</span>
+      <div class="flex flex-col gap-1">
+        <label for="message" class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">
+          {{ 'Message' | translate }} <span class="text-accent">*</span>
         </label>
         <textarea
           id="message"
           formControlName="message"
           rows="5"
-          [class.border-accent]="contactForm.get('message')?.touched && contactForm.get('message')?.invalid"
-          class="bg-surface-elevated dark:bg-surface-dark-elevated border border-border dark:border-border-dark focus:border-accent dark:focus:border-accent-dark focus:outline-none text-ink dark:text-ink-dark text-sm rounded-lg block w-full p-3.5 transition-colors"
-          placeholder="{{'LeaveAComment' | translate}}"></textarea>
+          class="swiss-input text-base leading-relaxed resize-y"
+          placeholder="{{ 'LeaveAComment' | translate }}"></textarea>
         @if (contactForm.get('message')?.touched && contactForm.get('message')?.errors?.['required']) {
-          <p class="text-xs text-accent dark:text-accent-dark">{{ 'FieldRequired' | translate }}</p>
+          <p class="text-xs font-mono text-accent dark:text-accent-dark mt-1">{{ 'FieldRequired' | translate }}</p>
         }
       </div>
 
-      <!-- Feedback notifications (Success & Error) -->
+      <!-- Feedback Notifications (Minimal left-ruled notices) -->
       @if (showNotificationEmailSent) {
-        <div
-          class="animate-banner-in flex items-start sm:items-center gap-3 p-4 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-950 dark:text-emerald-100 shadow-sm"
-          role="alert"
-          [@fadeInOut]>
-          <div class="animate-checkmark w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center flex-none shadow-xs">
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-            </svg>
+        <div class="pl-4 border-l-2 border-emerald-600 dark:border-emerald-400 py-1 flex items-start justify-between gap-4" role="alert" [@fadeInOut]>
+          <div class="text-sm">
+            <p class="font-semibold text-ink dark:text-ink-dark">{{ 'EmailSentSuccessfully' | translate }}</p>
+            <p class="text-xs text-ink-muted dark:text-ink-dark-muted mt-0.5">{{ 'EmailSentFollowUp' | translate }}</p>
           </div>
-          <div class="flex-1 text-sm">
-            <p class="font-semibold">{{'EmailSentSuccessfully' | translate }}</p>
-            <p class="text-xs opacity-90">{{'EmailSentFollowUp' | translate }}</p>
-          </div>
-          <button
-            type="button"
-            (click)="closeNotificationEmailSent()"
-            class="text-emerald-900/60 hover:text-emerald-950 dark:text-emerald-200/60 dark:hover:text-emerald-100 p-1.5 rounded-lg transition-colors"
-            aria-label="Close">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+          <button type="button" (click)="closeNotificationEmailSent()" class="font-mono text-xs text-ink-subtle hover:text-ink" aria-label="Close">×</button>
         </div>
       }
 
       @if (sendEmailError) {
-        <div
-          class="animate-banner-in flex items-start sm:items-center gap-3 p-4 rounded-xl bg-red-500/10 dark:bg-red-500/15 text-red-950 dark:text-red-100 shadow-sm"
-          role="alert"
-          [@fadeInOut]>
-          <div class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center flex-none shadow-xs">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
+        <div class="pl-4 border-l-2 border-accent py-1 flex items-start justify-between gap-4" role="alert" [@fadeInOut]>
+          <div class="text-sm">
+            <p class="font-semibold text-accent dark:text-accent-dark">{{ 'EmailSentErrorTitle' | translate }}</p>
+            <p class="text-xs text-ink-muted dark:text-ink-dark-muted mt-0.5">{{ sendEmailError }}</p>
           </div>
-          <div class="flex-1 text-sm">
-            <p class="font-semibold">{{'EmailSentErrorTitle' | translate }}</p>
-            <p class="text-xs opacity-90">{{ sendEmailError }}</p>
-          </div>
-          <button
-            type="button"
-            (click)="sendEmailError = ''"
-            class="text-red-900/60 hover:text-red-950 dark:text-red-200/60 dark:hover:text-red-100 p-1.5 rounded-lg transition-colors"
-            aria-label="Close">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+          <button type="button" (click)="sendEmailError = ''" class="font-mono text-xs text-ink-subtle hover:text-ink" aria-label="Close">×</button>
         </div>
       }
 
-      <!-- RGPD / Privacy Policy Consent Checkbox & 1st Layer Info -->
-      <div class="flex flex-col gap-2 pt-1">
+      <!-- RGPD Consent -->
+      <div class="flex flex-col gap-3">
         <label class="flex items-start gap-3 cursor-pointer select-none">
           <input
             type="checkbox"
             formControlName="privacyPolicy"
-            class="mt-1 h-4 w-4 rounded text-accent dark:text-accent-dark focus:ring-accent border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated cursor-pointer" />
+            class="mt-1 h-4 w-4 rounded-none text-accent dark:text-accent-dark focus:ring-accent border-border-strong dark:border-border-dark-strong bg-transparent cursor-pointer" />
           <span class="text-xs text-ink-muted dark:text-ink-dark-muted leading-relaxed">
             {{ 'PrivacyConsent.agreeText' | translate }}
-            <a
-              [routerLink]="getPrivacyLink()"
-              target="_blank"
-              class="font-semibold text-accent dark:text-accent-dark underline hover:opacity-80">
+            <a [routerLink]="getPrivacyLink()" target="_blank" class="font-semibold text-accent dark:text-accent-dark underline">
               {{ 'PrivacyConsent.policyLink' | translate }}
             </a>
             <span class="text-accent">*</span>
           </span>
         </label>
         @if (contactForm.get('privacyPolicy')?.touched && contactForm.get('privacyPolicy')?.errors?.['required']) {
-          <p class="text-xs text-accent dark:text-accent-dark pl-7">
+          <p class="text-xs font-mono text-accent dark:text-accent-dark pl-7">
             {{ 'PrivacyConsent.requiredError' | translate }}
           </p>
         }
 
-        <!-- 1st Layer RGPD Disclosure -->
-        <div class="text-[11px] text-ink-muted/80 dark:text-ink-dark-muted/80 bg-surface-elevated/40 dark:bg-surface-dark-elevated/40 p-3 rounded-lg leading-relaxed mt-1">
-          <p class="font-semibold mb-1 text-ink dark:text-ink-dark">{{ 'PrivacyConsent.layerTitle' | translate }}</p>
+        <div class="pl-4 rule-l text-[11px] text-ink-subtle dark:text-ink-dark-muted leading-relaxed">
+          <p class="font-semibold text-ink dark:text-ink-dark mb-1">{{ 'PrivacyConsent.layerTitle' | translate }}</p>
           <ul class="space-y-0.5">
-            <li>• {{ 'PrivacyConsent.controller' | translate }}</li>
-            <li>• {{ 'PrivacyConsent.purpose' | translate }}</li>
-            <li>• {{ 'PrivacyConsent.legalBasis' | translate }}</li>
-            <li>• {{ 'PrivacyConsent.rights' | translate }}</li>
+            <li>{{ 'PrivacyConsent.controller' | translate }}</li>
+            <li>{{ 'PrivacyConsent.purpose' | translate }}</li>
+            <li>{{ 'PrivacyConsent.legalBasis' | translate }}</li>
+            <li>{{ 'PrivacyConsent.rights' | translate }}</li>
           </ul>
         </div>
       </div>
 
-      <!-- Submit Action Row -->
-      <div class="flex items-center gap-4 pt-2">
+      <!-- Sharp Swiss Submit Action -->
+      <div class="pt-2">
         <button
           type="submit"
           [disabled]="isSendingEmail"
-          class="pt-button min-h-[44px] px-6 py-2.5 text-sm font-medium rounded-xl bg-ink text-surface hover:bg-accent dark:bg-ink-dark dark:text-surface-dark dark:hover:bg-accent-dark transition-all inline-flex items-center justify-center gap-2.5 shadow-sm disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
+          class="pt-button px-8 py-3.5 font-mono text-xs uppercase tracking-[0.16em] font-medium bg-ink text-surface hover:bg-accent dark:bg-ink-dark dark:text-surface-dark dark:hover:bg-accent-dark inline-flex items-center justify-center gap-3 disabled:opacity-50">
           @if (isSendingEmail) {
-            <span class="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin"></span>
-            <span>{{'SendingMessage' | translate }}</span>
+            <span class="w-4 h-4 rounded-full border border-current border-t-transparent animate-spin"></span>
+            <span>{{ 'SendingMessage' | translate }}</span>
           } @else if (justSentEmail) {
-            <svg class="w-4 h-4 text-emerald-400 animate-checkmark" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-            </svg>
-            <span>{{'EmailSentSuccessfully' | translate }}</span>
+            <span>✓ {{ 'EmailSentSuccessfully' | translate }}</span>
           } @else {
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="22" y1="2" x2="11" y2="13"></line>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-            </svg>
-            <span>{{'SendMessage' | translate}}</span>
+            <span>{{ 'SendMessage' | translate }}</span>
+            <span aria-hidden="true">→</span>
           }
         </button>
       </div>

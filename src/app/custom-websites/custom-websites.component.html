@@ -1,496 +1,453 @@
-<div class="relative z-10 pt-32 sm:pt-36 pb-20 px-5 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-  <!-- Editorial Hero Header -->
-  <header class="max-w-3xl pb-12 sm:pb-14 border-b border-border/70 dark:border-border-dark/70">
-    <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark mb-4">
-      {{ 'CustomWebBadge' | translate }}
-    </p>
-
-    <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] text-ink dark:text-ink-dark mb-5 leading-[1.08]">
-      {{ 'CustomWebHeroTitle' | translate }}
-    </h1>
-
-    <p class="text-base sm:text-lg text-ink-muted dark:text-ink-dark-muted leading-relaxed mb-8">
-      {{ 'CustomWebHeroSubtitle' | translate }}
-    </p>
-
-    <div class="flex flex-wrap items-center gap-4">
-      <button
-        id="services-hero-cta"
-        type="button"
-        (click)="scrollToSection('solicitud')"
-        class="pt-button px-6 py-3 rounded-xl text-sm font-semibold bg-accent text-white hover:bg-accent-hover dark:bg-accent-dark dark:text-surface-dark dark:hover:bg-accent-dark-hover inline-flex items-center gap-2 shadow-editorial">
-        <span>{{ 'CustomWebSubmitButton' | translate }}</span>
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 5v14M5 12l7 7 7-7" />
-        </svg>
-      </button>
-
-      <button
-        type="button"
-        (click)="scrollToSection('proceso')"
-        class="pt-button px-5 py-3 rounded-xl text-sm font-medium bg-surface-elevated dark:bg-surface-dark-elevated border border-border dark:border-border-dark text-ink dark:text-ink-dark hover:border-ink/40 dark:hover:border-ink-dark/40 transition-colors">
-        {{ 'NavServicesProcess' | translate }}
-      </button>
+<div class="relative z-10 pt-32 sm:pt-36 pb-20 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+  <!-- Monumental Swiss Editorial Hero -->
+  <header class="pb-14 sm:pb-20">
+    <div class="reveal-up flex flex-wrap items-center justify-between gap-4 pb-6 font-mono text-[11px] uppercase tracking-[0.18em] text-accent dark:text-accent-dark">
+      <span>02 · {{ 'CustomWebBadge' | translate }}</span>
+      <span class="text-ink-subtle dark:text-ink-dark-muted">Novelda · Alicante · Remote</span>
     </div>
 
-    <p class="mt-7 font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
-      {{ 'CustomWebLocalNotice' | translate }}
-    </p>
+    <div class="w-full h-px bg-border dark:bg-border-dark rule-animated mb-10 sm:mb-14"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+      <div class="lg:col-span-9">
+        <h1 class="reveal-up reveal-d1 font-serif font-normal text-[3rem] sm:text-[4.75rem] lg:text-[6rem] leading-[0.95] tracking-[-0.02em] text-ink dark:text-ink-dark">
+          {{ 'CustomWebHeroTitle' | translate }}
+        </h1>
+      </div>
+
+      <div class="lg:col-span-3 reveal-up reveal-d2 flex flex-col items-start lg:items-end gap-4">
+        <button
+          id="services-hero-cta"
+          type="button"
+          (click)="scrollToSection('solicitud')"
+          class="pt-button w-full lg:w-auto px-7 py-3.5 font-mono text-xs uppercase tracking-[0.16em] font-medium bg-accent text-white hover:bg-accent-hover dark:bg-accent-dark dark:text-surface-dark dark:hover:bg-accent-dark-hover inline-flex items-center justify-center gap-3">
+          <span>{{ 'NavServicesQuote' | translate }}</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="reveal-up reveal-d3 mt-10 sm:mt-14 pt-8 rule-t grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
+      <p class="lg:col-span-4 font-mono text-xs text-ink-subtle dark:text-ink-dark-muted leading-relaxed">
+        {{ 'CustomWebLocalNotice' | translate }}
+      </p>
+      <p class="lg:col-span-8 text-lg sm:text-xl text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-3xl">
+        {{ 'CustomWebHeroSubtitle' | translate }}
+      </p>
+    </div>
   </header>
 
-  <!-- Section 1: Key Value Grid / Benefits -->
-  <section id="servicios-beneficios" class="pt-14 pb-16" aria-labelledby="services-benefits-heading">
-    <div class="mb-8">
-      <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark mb-1.5">
-        {{ 'NavServicesBenefits' | translate }}
-      </p>
-      <h2 id="services-benefits-heading" class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink dark:text-ink-dark">
-        {{ 'CustomWebBenefitsTitle' | translate }}
-      </h2>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      <article class="editorial-card p-6 sm:p-7 rounded-2xl flex flex-col gap-2.5">
-        <span class="font-mono text-xs font-semibold text-accent dark:text-accent-dark">01</span>
-        <h3 class="font-bold text-ink dark:text-ink-dark text-base sm:text-lg">{{ 'CustomWebFeature1Title' | translate }}</h3>
-        <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebFeature1Desc' | translate }}</p>
-      </article>
-
-      <article class="editorial-card p-6 sm:p-7 rounded-2xl flex flex-col gap-2.5">
-        <span class="font-mono text-xs font-semibold text-accent dark:text-accent-dark">02</span>
-        <h3 class="font-bold text-ink dark:text-ink-dark text-base sm:text-lg">{{ 'CustomWebFeature2Title' | translate }}</h3>
-        <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebFeature2Desc' | translate }}</p>
-      </article>
-
-      <article class="editorial-card p-6 sm:p-7 rounded-2xl flex flex-col gap-2.5">
-        <span class="font-mono text-xs font-semibold text-accent dark:text-accent-dark">03</span>
-        <h3 class="font-bold text-ink dark:text-ink-dark text-base sm:text-lg">{{ 'CustomWebFeature3Title' | translate }}</h3>
-        <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebFeature3Desc' | translate }}</p>
-      </article>
-
-      <article class="editorial-card p-6 sm:p-7 rounded-2xl flex flex-col gap-2.5">
-        <span class="font-mono text-xs font-semibold text-accent dark:text-accent-dark">04</span>
-        <h3 class="font-bold text-ink dark:text-ink-dark text-base sm:text-lg">{{ 'CustomWebFeature4Title' | translate }}</h3>
-        <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebFeature4Desc' | translate }}</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- Section 2: Interactive Request Form -->
-  <section id="solicitud" class="py-4" aria-labelledby="services-form-heading">
-    @if (submitSuccess) {
-      <div class="mb-12 p-8 sm:p-10 rounded-2xl editorial-card border-emerald-600/30 dark:border-emerald-400/30 text-center animate-fade-in">
-        <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
-          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <h2 class="text-2xl font-bold text-ink dark:text-ink-dark mb-2">
-          {{ 'CustomWebSuccessTitle' | translate }}
+  <!-- Section 01: Value Proposition (Asymmetric 2-col, zero cards) -->
+  <section id="servicios-beneficios" class="py-16 sm:py-24 rule-t" aria-labelledby="services-benefits-heading">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-32 flex flex-col gap-3">
+        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">01</span>
+        <h2 id="services-benefits-heading" class="font-serif font-normal text-4xl sm:text-5xl leading-[1.02] tracking-[-0.015em] text-ink dark:text-ink-dark">
+          {{ 'CustomWebBenefitsTitle' | translate }}
         </h2>
-        <p class="text-ink-muted dark:text-ink-dark-muted max-w-xl mx-auto mb-6 text-sm sm:text-base leading-relaxed">
-          {{ 'CustomWebSuccessDesc' | translate }}
+      </div>
+
+      <div class="lg:col-span-8 divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
+        <article class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-2 font-serif italic text-3xl text-accent dark:text-accent-dark">01</span>
+          <div class="sm:col-span-10 flex flex-col gap-2">
+            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebFeature1Title' | translate }}</h3>
+            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebFeature1Desc' | translate }}</p>
+          </div>
+        </article>
+
+        <article class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-2 font-serif italic text-3xl text-accent dark:text-accent-dark">02</span>
+          <div class="sm:col-span-10 flex flex-col gap-2">
+            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebFeature2Title' | translate }}</h3>
+            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebFeature2Desc' | translate }}</p>
+          </div>
+        </article>
+
+        <article class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-2 font-serif italic text-3xl text-accent dark:text-accent-dark">03</span>
+          <div class="sm:col-span-10 flex flex-col gap-2">
+            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebFeature3Title' | translate }}</h3>
+            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebFeature3Desc' | translate }}</p>
+          </div>
+        </article>
+
+        <article class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-2 font-serif italic text-3xl text-accent dark:text-accent-dark">04</span>
+          <div class="sm:col-span-10 flex flex-col gap-2">
+            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebFeature4Title' | translate }}</h3>
+            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebFeature4Desc' | translate }}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 02: Interactive Quote Request Form (Asymmetric 2-col, zero cards) -->
+  <section id="solicitud" class="py-16 sm:py-24 rule-t" aria-labelledby="services-form-heading">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-32 flex flex-col gap-4">
+        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">02</span>
+        <h2 id="services-form-heading" class="font-serif font-normal text-4xl sm:text-5xl leading-[1.02] tracking-[-0.015em] text-ink dark:text-ink-dark">
+          {{ 'CustomWebFormTitle' | translate }}
+        </h2>
+        <p class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted leading-relaxed pt-2">
+          {{ 'CustomWebGuarantees' | translate }}
         </p>
-        <div class="flex flex-wrap items-center justify-center gap-4">
-          <button
-            type="button"
-            (click)="submitSuccess = false"
-            class="pt-button px-5 py-2.5 rounded-xl bg-surface dark:bg-surface-dark border border-border dark:border-border-dark text-ink dark:text-ink-dark text-sm font-semibold hover:border-ink/40 transition">
-            {{ 'CustomWebSendAnother' | translate }}
-          </button>
-          <a
-            [routerLink]="i18n.hubRoute"
-            class="pt-button px-5 py-2.5 rounded-xl bg-accent text-white dark:bg-accent-dark dark:text-surface-dark text-sm font-semibold hover:opacity-90 transition inline-flex items-center no-underline">
-            {{ 'Legal.BackToHome' | translate }}
-          </a>
-        </div>
       </div>
-    }
 
-    @if (errorMessage) {
-      <div class="mb-8 p-4 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-700 dark:text-rose-400 text-sm flex items-start gap-3">
-        <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-        </svg>
-        <div>
-          <p class="font-bold">{{ 'EmailSentErrorTitle' | translate }}</p>
-          <p class="text-xs mt-0.5 opacity-90">{{ errorMessage }}</p>
-        </div>
-      </div>
-    }
-
-    @if (!submitSuccess) {
-      <div class="editorial-card p-6 sm:p-10 rounded-2xl mb-16">
-        <div class="pb-6 mb-8 border-b border-border/70 dark:border-border-dark/70">
-          <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark mb-1.5">
-            {{ 'NavServicesQuote' | translate }}
-          </p>
-          <h2 id="services-form-heading" class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink dark:text-ink-dark mb-2">
-            {{ 'CustomWebFormTitle' | translate }}
-          </h2>
-          <p class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted font-mono">
-            {{ 'CustomWebGuarantees' | translate }}
-          </p>
-        </div>
-
-        <form [formGroup]="requestForm" (ngSubmit)="onSubmit($event)" novalidate class="space-y-10">
-          <!-- Anti-bot Honeypot -->
-          <div aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0; pointer-events: none; height: 0; width: 0; z-index: -1;">
-            <label for="custom-web-website">Website</label>
-            <input id="custom-web-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <!-- Step 1: Project Type -->
-          <fieldset>
-            <legend class="block text-sm sm:text-base font-bold text-ink dark:text-ink-dark mb-3.5">
-              {{ 'CustomWebProjectTypeLabel' | translate }}
-            </legend>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      <div class="lg:col-span-8">
+        @if (submitSuccess) {
+          <div class="py-8 pl-6 border-l-2 border-emerald-600 dark:border-emerald-400 animate-fade-in">
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400 mb-3">
+              OK · 24H
+            </p>
+            <h3 class="font-serif text-3xl sm:text-4xl text-ink dark:text-ink-dark mb-3">
+              {{ 'CustomWebSuccessTitle' | translate }}
+            </h3>
+            <p class="text-base text-ink-muted dark:text-ink-dark-muted max-w-xl mb-8 leading-relaxed">
+              {{ 'CustomWebSuccessDesc' | translate }}
+            </p>
+            <div class="flex flex-wrap items-center gap-6">
               <button
-                id="project-type-landing"
                 type="button"
-                (click)="setProjectType('landing')"
-                [class.card-selected]="requestForm.get('projectType')?.value === 'landing'"
-                class="p-4 rounded-xl text-left transition-all flex flex-col justify-between bg-surface dark:bg-surface-dark border border-border dark:border-border-dark hover:border-ink/35 dark:hover:border-ink-dark/35">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-mono font-bold text-accent dark:text-accent-dark">01</span>
-                  <span class="w-4 h-4 rounded-full border border-border-strong dark:border-border-dark-strong flex items-center justify-center">
-                    @if (requestForm.get('projectType')?.value === 'landing') {
-                      <span class="w-2 h-2 rounded-full bg-accent dark:bg-accent-dark"></span>
-                    }
-                  </span>
-                </div>
-                <span class="font-semibold text-sm text-ink dark:text-ink-dark mb-1">{{ 'CustomWebTypeLanding' | translate }}</span>
-                <span class="text-xs text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebTypeLandingDesc' | translate }}</span>
+                (click)="submitSuccess = false"
+                class="swiss-link font-mono text-xs uppercase tracking-[0.14em] text-ink dark:text-ink-dark">
+                {{ 'CustomWebSendAnother' | translate }}
               </button>
-
-              <button
-                id="project-type-business"
-                type="button"
-                (click)="setProjectType('business')"
-                [class.card-selected]="requestForm.get('projectType')?.value === 'business'"
-                class="p-4 rounded-xl text-left transition-all flex flex-col justify-between bg-surface dark:bg-surface-dark border border-border dark:border-border-dark hover:border-ink/35 dark:hover:border-ink-dark/35">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-mono font-bold text-accent dark:text-accent-dark">02</span>
-                  <span class="w-4 h-4 rounded-full border border-border-strong dark:border-border-dark-strong flex items-center justify-center">
-                    @if (requestForm.get('projectType')?.value === 'business') {
-                      <span class="w-2 h-2 rounded-full bg-accent dark:bg-accent-dark"></span>
-                    }
-                  </span>
-                </div>
-                <span class="font-semibold text-sm text-ink dark:text-ink-dark mb-1">{{ 'CustomWebTypeBusiness' | translate }}</span>
-                <span class="text-xs text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebTypeBusinessDesc' | translate }}</span>
-              </button>
-
-              <button
-                id="project-type-ecommerce"
-                type="button"
-                (click)="setProjectType('ecommerce')"
-                [class.card-selected]="requestForm.get('projectType')?.value === 'ecommerce'"
-                class="p-4 rounded-xl text-left transition-all flex flex-col justify-between bg-surface dark:bg-surface-dark border border-border dark:border-border-dark hover:border-ink/35 dark:hover:border-ink-dark/35">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-mono font-bold text-accent dark:text-accent-dark">03</span>
-                  <span class="w-4 h-4 rounded-full border border-border-strong dark:border-border-dark-strong flex items-center justify-center">
-                    @if (requestForm.get('projectType')?.value === 'ecommerce') {
-                      <span class="w-2 h-2 rounded-full bg-accent dark:bg-accent-dark"></span>
-                    }
-                  </span>
-                </div>
-                <span class="font-semibold text-sm text-ink dark:text-ink-dark mb-1">{{ 'CustomWebTypeEcommerce' | translate }}</span>
-                <span class="text-xs text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebTypeEcommerceDesc' | translate }}</span>
-              </button>
-
-              <button
-                id="project-type-webapp"
-                type="button"
-                (click)="setProjectType('webapp')"
-                [class.card-selected]="requestForm.get('projectType')?.value === 'webapp'"
-                class="p-4 rounded-xl text-left transition-all flex flex-col justify-between bg-surface dark:bg-surface-dark border border-border dark:border-border-dark hover:border-ink/35 dark:hover:border-ink-dark/35">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-mono font-bold text-accent dark:text-accent-dark">04</span>
-                  <span class="w-4 h-4 rounded-full border border-border-strong dark:border-border-dark-strong flex items-center justify-center">
-                    @if (requestForm.get('projectType')?.value === 'webapp') {
-                      <span class="w-2 h-2 rounded-full bg-accent dark:bg-accent-dark"></span>
-                    }
-                  </span>
-                </div>
-                <span class="font-semibold text-sm text-ink dark:text-ink-dark mb-1">{{ 'CustomWebTypeApp' | translate }}</span>
-                <span class="text-xs text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebTypeAppDesc' | translate }}</span>
-              </button>
-
-              <button
-                id="project-type-redesign"
-                type="button"
-                (click)="setProjectType('redesign')"
-                [class.card-selected]="requestForm.get('projectType')?.value === 'redesign'"
-                class="p-4 rounded-xl text-left transition-all flex flex-col justify-between bg-surface dark:bg-surface-dark border border-border dark:border-border-dark hover:border-ink/35 dark:hover:border-ink-dark/35 sm:col-span-2">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-mono font-bold text-accent dark:text-accent-dark">05</span>
-                  <span class="w-4 h-4 rounded-full border border-border-strong dark:border-border-dark-strong flex items-center justify-center">
-                    @if (requestForm.get('projectType')?.value === 'redesign') {
-                      <span class="w-2 h-2 rounded-full bg-accent dark:bg-accent-dark"></span>
-                    }
-                  </span>
-                </div>
-                <span class="font-semibold text-sm text-ink dark:text-ink-dark mb-1">{{ 'CustomWebTypeRedesign' | translate }}</span>
-                <span class="text-xs text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebTypeRedesignDesc' | translate }}</span>
-              </button>
-            </div>
-          </fieldset>
-
-          <!-- Step 2: Project Details -->
-          <div>
-            <label for="custom-web-details" class="block text-sm sm:text-base font-bold text-ink dark:text-ink-dark mb-2">
-              {{ 'CustomWebDetailsLabel' | translate }} <span class="text-accent">*</span>
-            </label>
-            <textarea
-              id="custom-web-details"
-              rows="4"
-              formControlName="details"
-              [placeholder]="'CustomWebDetailsPlaceholder' | translate"
-              class="w-full px-4 py-3 rounded-xl bg-surface dark:bg-surface-dark border border-border dark:border-border-dark text-ink dark:text-ink-dark focus:border-accent dark:focus:border-accent-dark focus:ring-1 focus:ring-accent focus:outline-none text-sm leading-relaxed transition-colors"></textarea>
-            @if (requestForm.get('details')?.invalid && requestForm.get('details')?.touched) {
-              <p class="text-accent dark:text-accent-dark text-xs mt-1">{{ 'FieldRequired' | translate }}</p>
-            }
-          </div>
-
-          <!-- Step 3: Contact Info -->
-          <fieldset class="pt-1">
-            <legend class="block text-sm sm:text-base font-bold text-ink dark:text-ink-dark mb-4">
-              {{ 'CustomWebContactInfoLabel' | translate }}
-            </legend>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="custom-web-name" class="block text-xs font-semibold text-ink-muted dark:text-ink-dark-muted mb-1.5">
-                  {{ 'CustomWebNameLabel' | translate }} <span class="text-accent">*</span>
-                </label>
-                <input
-                  id="custom-web-name"
-                  type="text"
-                  formControlName="name"
-                  class="min-h-[44px] w-full px-3.5 py-2.5 rounded-lg bg-surface dark:bg-surface-dark border border-border dark:border-border-dark text-ink dark:text-ink-dark text-sm focus:border-accent dark:focus:border-accent-dark focus:ring-1 focus:ring-accent focus:outline-none transition-colors" />
-                @if (requestForm.get('name')?.invalid && requestForm.get('name')?.touched) {
-                  <p class="text-accent dark:text-accent-dark text-xs mt-1">{{ 'FieldRequired' | translate }}</p>
-                }
-              </div>
-
-              <div>
-                <label for="custom-web-email" class="block text-xs font-semibold text-ink-muted dark:text-ink-dark-muted mb-1.5">
-                  {{ 'CustomWebEmailLabel' | translate }} <span class="text-accent">*</span>
-                </label>
-                <input
-                  id="custom-web-email"
-                  type="email"
-                  formControlName="email"
-                  placeholder="tu@email.com"
-                  class="min-h-[44px] w-full px-3.5 py-2.5 rounded-lg bg-surface dark:bg-surface-dark border border-border dark:border-border-dark text-ink dark:text-ink-dark text-sm focus:border-accent dark:focus:border-accent-dark focus:ring-1 focus:ring-accent focus:outline-none transition-colors" />
-                @if (requestForm.get('email')?.invalid && requestForm.get('email')?.touched) {
-                  <p class="text-accent dark:text-accent-dark text-xs mt-1">{{ 'EmailInvalid' | translate }}</p>
-                }
-              </div>
-
-              <div>
-                <label for="custom-web-phone" class="block text-xs font-semibold text-ink-muted dark:text-ink-dark-muted mb-1.5">
-                  {{ 'CustomWebPhoneLabel' | translate }}
-                </label>
-                <input
-                  id="custom-web-phone"
-                  type="tel"
-                  formControlName="phone"
-                  placeholder="+34 600 000 000"
-                  class="min-h-[44px] w-full px-3.5 py-2.5 rounded-lg bg-surface dark:bg-surface-dark border border-border dark:border-border-dark text-ink dark:text-ink-dark text-sm focus:border-accent dark:focus:border-accent-dark focus:ring-1 focus:ring-accent focus:outline-none transition-colors" />
-              </div>
-
-              <div>
-                <label for="custom-web-company" class="block text-xs font-semibold text-ink-muted dark:text-ink-dark-muted mb-1.5">
-                  {{ 'CustomWebCompanyLabel' | translate }}
-                </label>
-                <input
-                  id="custom-web-company"
-                  type="text"
-                  formControlName="company"
-                  placeholder="Empresa SL / https://..."
-                  class="min-h-[44px] w-full px-3.5 py-2.5 rounded-lg bg-surface dark:bg-surface-dark border border-border dark:border-border-dark text-ink dark:text-ink-dark text-sm focus:border-accent dark:focus:border-accent-dark focus:ring-1 focus:ring-accent focus:outline-none transition-colors" />
-              </div>
-            </div>
-          </fieldset>
-
-          <!-- RGPD / Privacy Consent -->
-          <div class="flex flex-col gap-2.5 pt-1">
-            <label class="flex items-start gap-3 cursor-pointer select-none">
-              <input
-                id="custom-web-privacy"
-                type="checkbox"
-                formControlName="privacyPolicy"
-                class="mt-1 h-4 w-4 rounded text-accent dark:text-accent-dark focus:ring-accent border-border dark:border-border-dark bg-surface dark:bg-surface-dark cursor-pointer" />
-              <span class="text-xs text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-                {{ 'PrivacyConsent.agreeText' | translate }}
-                <a
-                  [routerLink]="getPrivacyLink()"
-                  target="_blank"
-                  class="font-semibold text-accent dark:text-accent-dark underline hover:opacity-80">
-                  {{ 'PrivacyConsent.policyLink' | translate }}
-                </a>
-                <span class="text-accent">*</span>
-              </span>
-            </label>
-            @if (requestForm.get('privacyPolicy')?.touched && requestForm.get('privacyPolicy')?.errors?.['required']) {
-              <p class="text-xs text-accent dark:text-accent-dark pl-7">
-                {{ 'PrivacyConsent.requiredError' | translate }}
-              </p>
-            }
-
-            <div class="text-[11px] text-ink-muted/85 dark:text-ink-dark-muted/85 bg-surface/70 dark:bg-surface-dark/70 p-3.5 rounded-lg leading-relaxed border border-border/60 dark:border-border-dark/60">
-              <p class="font-semibold mb-1 text-ink dark:text-ink-dark">{{ 'PrivacyConsent.layerTitle' | translate }}</p>
-              <ul class="space-y-0.5">
-                <li>• {{ 'PrivacyConsent.controller' | translate }}</li>
-                <li>• {{ 'PrivacyConsent.purpose' | translate }}</li>
-                <li>• {{ 'PrivacyConsent.legalBasis' | translate }}</li>
-                <li>• {{ 'PrivacyConsent.rights' | translate }}</li>
-              </ul>
+              <a
+                [routerLink]="i18n.hubRoute"
+                class="swiss-link font-mono text-xs uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+                {{ 'Legal.BackToHome' | translate }} →
+              </a>
             </div>
           </div>
+        }
 
-          <!-- Submit Button -->
-          <div class="pt-2">
-            <button
-              id="custom-web-submit"
-              type="submit"
-              [disabled]="isSubmitting"
-              class="pt-button w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base text-white bg-accent hover:bg-accent-hover dark:bg-accent-dark dark:text-surface-dark dark:hover:bg-accent-dark-hover shadow-editorial disabled:opacity-50 transition-all flex items-center justify-center gap-2">
-              @if (isSubmitting) {
-                <svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <span>{{ 'CustomWebSubmittingButton' | translate }}</span>
-              } @else {
-                <span>{{ 'CustomWebSubmitButton' | translate }}</span>
+        @if (errorMessage) {
+          <div class="mb-8 pl-4 border-l-2 border-accent py-1 text-sm">
+            <p class="font-semibold text-accent dark:text-accent-dark">{{ 'EmailSentErrorTitle' | translate }}</p>
+            <p class="text-xs text-ink-muted dark:text-ink-dark-muted mt-0.5">{{ errorMessage }}</p>
+          </div>
+        }
+
+        @if (!submitSuccess) {
+          <form [formGroup]="requestForm" (ngSubmit)="onSubmit($event)" novalidate class="space-y-12">
+            <!-- Anti-bot Honeypot -->
+            <div aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0; pointer-events: none; height: 0; width: 0; z-index: -1;">
+              <label for="custom-web-website">Website</label>
+              <input id="custom-web-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- Step 1: Project Type (Hairline-ruled selectable list, zero cards) -->
+            <fieldset>
+              <legend class="font-mono text-xs uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted mb-4">
+                {{ 'CustomWebProjectTypeLabel' | translate }}
+              </legend>
+              <div class="divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
+                <button
+                  id="project-type-landing"
+                  type="button"
+                  (click)="setProjectType('landing')"
+                  [class.row-selected]="requestForm.get('projectType')?.value === 'landing'"
+                  class="type-row w-full py-4 text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                  <div class="flex items-baseline gap-4">
+                    <span class="font-mono text-xs text-accent dark:text-accent-dark">01</span>
+                    <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'CustomWebTypeLanding' | translate }}</span>
+                  </div>
+                  <span class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted sm:text-right max-w-md">{{ 'CustomWebTypeLandingDesc' | translate }}</span>
+                </button>
+
+                <button
+                  id="project-type-business"
+                  type="button"
+                  (click)="setProjectType('business')"
+                  [class.row-selected]="requestForm.get('projectType')?.value === 'business'"
+                  class="type-row w-full py-4 text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                  <div class="flex items-baseline gap-4">
+                    <span class="font-mono text-xs text-accent dark:text-accent-dark">02</span>
+                    <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'CustomWebTypeBusiness' | translate }}</span>
+                  </div>
+                  <span class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted sm:text-right max-w-md">{{ 'CustomWebTypeBusinessDesc' | translate }}</span>
+                </button>
+
+                <button
+                  id="project-type-ecommerce"
+                  type="button"
+                  (click)="setProjectType('ecommerce')"
+                  [class.row-selected]="requestForm.get('projectType')?.value === 'ecommerce'"
+                  class="type-row w-full py-4 text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                  <div class="flex items-baseline gap-4">
+                    <span class="font-mono text-xs text-accent dark:text-accent-dark">03</span>
+                    <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'CustomWebTypeEcommerce' | translate }}</span>
+                  </div>
+                  <span class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted sm:text-right max-w-md">{{ 'CustomWebTypeEcommerceDesc' | translate }}</span>
+                </button>
+
+                <button
+                  id="project-type-webapp"
+                  type="button"
+                  (click)="setProjectType('webapp')"
+                  [class.row-selected]="requestForm.get('projectType')?.value === 'webapp'"
+                  class="type-row w-full py-4 text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                  <div class="flex items-baseline gap-4">
+                    <span class="font-mono text-xs text-accent dark:text-accent-dark">04</span>
+                    <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'CustomWebTypeApp' | translate }}</span>
+                  </div>
+                  <span class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted sm:text-right max-w-md">{{ 'CustomWebTypeAppDesc' | translate }}</span>
+                </button>
+
+                <button
+                  id="project-type-redesign"
+                  type="button"
+                  (click)="setProjectType('redesign')"
+                  [class.row-selected]="requestForm.get('projectType')?.value === 'redesign'"
+                  class="type-row w-full py-4 text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                  <div class="flex items-baseline gap-4">
+                    <span class="font-mono text-xs text-accent dark:text-accent-dark">05</span>
+                    <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'CustomWebTypeRedesign' | translate }}</span>
+                  </div>
+                  <span class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted sm:text-right max-w-md">{{ 'CustomWebTypeRedesignDesc' | translate }}</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <!-- Step 2: Project Details -->
+            <div>
+              <label for="custom-web-details" class="block font-mono text-xs uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted mb-2">
+                {{ 'CustomWebDetailsLabel' | translate }} <span class="text-accent">*</span>
+              </label>
+              <textarea
+                id="custom-web-details"
+                rows="4"
+                formControlName="details"
+                [placeholder]="'CustomWebDetailsPlaceholder' | translate"
+                class="swiss-input text-base leading-relaxed resize-y"></textarea>
+              @if (requestForm.get('details')?.invalid && requestForm.get('details')?.touched) {
+                <p class="font-mono text-accent dark:text-accent-dark text-xs mt-1">{{ 'FieldRequired' | translate }}</p>
               }
-            </button>
+            </div>
+
+            <!-- Step 3: Contact Info -->
+            <fieldset>
+              <legend class="font-mono text-xs uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted mb-6">
+                {{ 'CustomWebContactInfoLabel' | translate }}
+              </legend>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
+                <div>
+                  <label for="custom-web-name" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+                    {{ 'CustomWebNameLabel' | translate }} <span class="text-accent">*</span>
+                  </label>
+                  <input id="custom-web-name" type="text" formControlName="name" class="swiss-input text-base" />
+                  @if (requestForm.get('name')?.invalid && requestForm.get('name')?.touched) {
+                    <p class="font-mono text-accent dark:text-accent-dark text-xs mt-1">{{ 'FieldRequired' | translate }}</p>
+                  }
+                </div>
+
+                <div>
+                  <label for="custom-web-email" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+                    {{ 'CustomWebEmailLabel' | translate }} <span class="text-accent">*</span>
+                  </label>
+                  <input id="custom-web-email" type="email" formControlName="email" placeholder="tu@email.com" class="swiss-input text-base" />
+                  @if (requestForm.get('email')?.invalid && requestForm.get('email')?.touched) {
+                    <p class="font-mono text-accent dark:text-accent-dark text-xs mt-1">{{ 'EmailInvalid' | translate }}</p>
+                  }
+                </div>
+
+                <div>
+                  <label for="custom-web-phone" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+                    {{ 'CustomWebPhoneLabel' | translate }}
+                  </label>
+                  <input id="custom-web-phone" type="tel" formControlName="phone" placeholder="+34 600 000 000" class="swiss-input text-base" />
+                </div>
+
+                <div>
+                  <label for="custom-web-company" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+                    {{ 'CustomWebCompanyLabel' | translate }}
+                  </label>
+                  <input id="custom-web-company" type="text" formControlName="company" placeholder="Empresa SL / https://..." class="swiss-input text-base" />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- RGPD / Privacy Consent -->
+            <div class="flex flex-col gap-3">
+              <label class="flex items-start gap-3 cursor-pointer select-none">
+                <input
+                  id="custom-web-privacy"
+                  type="checkbox"
+                  formControlName="privacyPolicy"
+                  class="mt-1 h-4 w-4 rounded-none text-accent dark:text-accent-dark focus:ring-accent border-border-strong dark:border-border-dark-strong bg-transparent cursor-pointer" />
+                <span class="text-xs text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+                  {{ 'PrivacyConsent.agreeText' | translate }}
+                  <a [routerLink]="getPrivacyLink()" target="_blank" class="font-semibold text-accent dark:text-accent-dark underline">
+                    {{ 'PrivacyConsent.policyLink' | translate }}
+                  </a>
+                  <span class="text-accent">*</span>
+                </span>
+              </label>
+              @if (requestForm.get('privacyPolicy')?.touched && requestForm.get('privacyPolicy')?.errors?.['required']) {
+                <p class="font-mono text-xs text-accent dark:text-accent-dark pl-7">
+                  {{ 'PrivacyConsent.requiredError' | translate }}
+                </p>
+              }
+
+              <div class="pl-4 rule-l text-[11px] text-ink-subtle dark:text-ink-dark-muted leading-relaxed">
+                <p class="font-semibold text-ink dark:text-ink-dark mb-1">{{ 'PrivacyConsent.layerTitle' | translate }}</p>
+                <ul class="space-y-0.5">
+                  <li>{{ 'PrivacyConsent.controller' | translate }}</li>
+                  <li>{{ 'PrivacyConsent.purpose' | translate }}</li>
+                  <li>{{ 'PrivacyConsent.legalBasis' | translate }}</li>
+                  <li>{{ 'PrivacyConsent.rights' | translate }}</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Sharp Swiss Submit Button -->
+            <div class="pt-2">
+              <button
+                id="custom-web-submit"
+                type="submit"
+                [disabled]="isSubmitting"
+                class="pt-button w-full sm:w-auto px-9 py-4 font-mono text-xs uppercase tracking-[0.16em] font-medium text-white bg-accent hover:bg-accent-hover dark:bg-accent-dark dark:text-surface-dark dark:hover:bg-accent-dark-hover disabled:opacity-50 inline-flex items-center justify-center gap-3">
+                @if (isSubmitting) {
+                  <span class="w-4 h-4 rounded-full border border-current border-t-transparent animate-spin"></span>
+                  <span>{{ 'CustomWebSubmittingButton' | translate }}</span>
+                } @else {
+                  <span>{{ 'CustomWebSubmitButton' | translate }}</span>
+                  <span aria-hidden="true">→</span>
+                }
+              </button>
+            </div>
+          </form>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: Engineering Process (Asymmetric 2-col, zero cards) -->
+  <section id="proceso" class="py-16 sm:py-24 rule-t" aria-labelledby="services-process-heading">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-32 flex flex-col gap-3">
+        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">03</span>
+        <h2 id="services-process-heading" class="font-serif font-normal text-4xl sm:text-5xl leading-[1.02] tracking-[-0.015em] text-ink dark:text-ink-dark">
+          {{ 'CustomWebProcessTitle' | translate }}
+        </h2>
+      </div>
+
+      <div class="lg:col-span-8 divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 01</span>
+          <div class="sm:col-span-10 flex flex-col gap-2">
+            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep1Title' | translate }}</h3>
+            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep1Desc' | translate }}</p>
           </div>
-        </form>
-      </div>
-    }
-  </section>
+        </div>
 
-  <!-- Section 3: Workflow / Process Steps -->
-  <section id="proceso" class="pt-12 pb-16 border-t border-border/70 dark:border-border-dark/70" aria-labelledby="services-process-heading">
-    <div class="mb-10">
-      <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark mb-1.5">
-        {{ 'NavServicesProcess' | translate }}
-      </p>
-      <h2 id="services-process-heading" class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink dark:text-ink-dark">
-        {{ 'CustomWebProcessTitle' | translate }}
-      </h2>
-    </div>
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 02</span>
+          <div class="sm:col-span-10 flex flex-col gap-2">
+            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep2Title' | translate }}</h3>
+            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep2Desc' | translate }}</p>
+          </div>
+        </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="editorial-card p-6 rounded-2xl flex flex-col gap-2">
-        <span class="font-mono text-xs font-bold text-accent dark:text-accent-dark">01</span>
-        <h3 class="font-bold text-ink dark:text-ink-dark text-base">{{ 'CustomWebStep1Title' | translate }}</h3>
-        <p class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep1Desc' | translate }}</p>
-      </div>
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 03</span>
+          <div class="sm:col-span-10 flex flex-col gap-2">
+            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep3Title' | translate }}</h3>
+            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep3Desc' | translate }}</p>
+          </div>
+        </div>
 
-      <div class="editorial-card p-6 rounded-2xl flex flex-col gap-2">
-        <span class="font-mono text-xs font-bold text-accent dark:text-accent-dark">02</span>
-        <h3 class="font-bold text-ink dark:text-ink-dark text-base">{{ 'CustomWebStep2Title' | translate }}</h3>
-        <p class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep2Desc' | translate }}</p>
-      </div>
-
-      <div class="editorial-card p-6 rounded-2xl flex flex-col gap-2">
-        <span class="font-mono text-xs font-bold text-accent dark:text-accent-dark">03</span>
-        <h3 class="font-bold text-ink dark:text-ink-dark text-base">{{ 'CustomWebStep3Title' | translate }}</h3>
-        <p class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep3Desc' | translate }}</p>
-      </div>
-
-      <div class="editorial-card p-6 rounded-2xl flex flex-col gap-2">
-        <span class="font-mono text-xs font-bold text-accent dark:text-accent-dark">04</span>
-        <h3 class="font-bold text-ink dark:text-ink-dark text-base">{{ 'CustomWebStep4Title' | translate }}</h3>
-        <p class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep4Desc' | translate }}</p>
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 04</span>
+          <div class="sm:col-span-10 flex flex-col gap-2">
+            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep4Title' | translate }}</h3>
+            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep4Desc' | translate }}</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 4: Interactive FAQ Accordion (Local SEO & GEO) -->
-  <section id="faq" class="pt-12 pb-16 border-t border-border/70 dark:border-border-dark/70" aria-labelledby="services-faq-heading">
-    <div class="max-w-2xl mb-10">
-      <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark mb-1.5">
-        FAQ
-      </p>
-      <h2 id="services-faq-heading" class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink dark:text-ink-dark mb-2.5">
-        {{ 'CustomWebFaqTitle' | translate }}
-      </h2>
-      <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-        {{ 'CustomWebFaqSubtitle' | translate }}
-      </p>
-    </div>
+  <!-- Section 04: FAQ Accordion (Asymmetric 2-col, pure 1px hairline rows) -->
+  <section id="faq" class="py-16 sm:py-24 rule-t" aria-labelledby="services-faq-heading">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-32 flex flex-col gap-3">
+        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">04 · FAQ</span>
+        <h2 id="services-faq-heading" class="font-serif font-normal text-4xl sm:text-5xl leading-[1.02] tracking-[-0.015em] text-ink dark:text-ink-dark">
+          {{ 'CustomWebFaqTitle' | translate }}
+        </h2>
+        <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed pt-1">
+          {{ 'CustomWebFaqSubtitle' | translate }}
+        </p>
+      </div>
 
-    <div class="space-y-3 max-w-3xl">
-      <details class="editorial-card rounded-2xl group" open>
-        <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none font-semibold text-base text-ink dark:text-ink-dark">
-          <span>{{ 'CustomWebFaq1Q' | translate }}</span>
-          <span class="faq-chevron font-mono text-lg text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
-        </summary>
-        <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-          {{ 'CustomWebFaq1A' | translate }}
-        </div>
-      </details>
+      <div class="lg:col-span-8 divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
+        <details class="group py-6" open>
+          <summary class="flex items-baseline justify-between gap-6 cursor-pointer list-none font-semibold text-base sm:text-lg text-ink dark:text-ink-dark">
+            <span>{{ 'CustomWebFaq1Q' | translate }}</span>
+            <span class="faq-chevron font-mono text-xl text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
+          </summary>
+          <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+            {{ 'CustomWebFaq1A' | translate }}
+          </p>
+        </details>
 
-      <details class="editorial-card rounded-2xl group">
-        <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none font-semibold text-base text-ink dark:text-ink-dark">
-          <span>{{ 'CustomWebFaq2Q' | translate }}</span>
-          <span class="faq-chevron font-mono text-lg text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
-        </summary>
-        <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-          {{ 'CustomWebFaq2A' | translate }}
-        </div>
-      </details>
+        <details class="group py-6">
+          <summary class="flex items-baseline justify-between gap-6 cursor-pointer list-none font-semibold text-base sm:text-lg text-ink dark:text-ink-dark">
+            <span>{{ 'CustomWebFaq2Q' | translate }}</span>
+            <span class="faq-chevron font-mono text-xl text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
+          </summary>
+          <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+            {{ 'CustomWebFaq2A' | translate }}
+          </p>
+        </details>
 
-      <details class="editorial-card rounded-2xl group">
-        <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none font-semibold text-base text-ink dark:text-ink-dark">
-          <span>{{ 'CustomWebFaq3Q' | translate }}</span>
-          <span class="faq-chevron font-mono text-lg text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
-        </summary>
-        <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-          {{ 'CustomWebFaq3A' | translate }}
-        </div>
-      </details>
+        <details class="group py-6">
+          <summary class="flex items-baseline justify-between gap-6 cursor-pointer list-none font-semibold text-base sm:text-lg text-ink dark:text-ink-dark">
+            <span>{{ 'CustomWebFaq3Q' | translate }}</span>
+            <span class="faq-chevron font-mono text-xl text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
+          </summary>
+          <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+            {{ 'CustomWebFaq3A' | translate }}
+          </p>
+        </details>
 
-      <details class="editorial-card rounded-2xl group">
-        <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none font-semibold text-base text-ink dark:text-ink-dark">
-          <span>{{ 'CustomWebFaq4Q' | translate }}</span>
-          <span class="faq-chevron font-mono text-lg text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
-        </summary>
-        <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-          {{ 'CustomWebFaq4A' | translate }}
-        </div>
-      </details>
+        <details class="group py-6">
+          <summary class="flex items-baseline justify-between gap-6 cursor-pointer list-none font-semibold text-base sm:text-lg text-ink dark:text-ink-dark">
+            <span>{{ 'CustomWebFaq4Q' | translate }}</span>
+            <span class="faq-chevron font-mono text-xl text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
+          </summary>
+          <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+            {{ 'CustomWebFaq4A' | translate }}
+          </p>
+        </details>
 
-      <details class="editorial-card rounded-2xl group">
-        <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none font-semibold text-base text-ink dark:text-ink-dark">
-          <span>{{ 'CustomWebFaq5Q' | translate }}</span>
-          <span class="faq-chevron font-mono text-lg text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
-        </summary>
-        <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-          {{ 'CustomWebFaq5A' | translate }}
-        </div>
-      </details>
+        <details class="group py-6">
+          <summary class="flex items-baseline justify-between gap-6 cursor-pointer list-none font-semibold text-base sm:text-lg text-ink dark:text-ink-dark">
+            <span>{{ 'CustomWebFaq5Q' | translate }}</span>
+            <span class="faq-chevron font-mono text-xl text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
+          </summary>
+          <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+            {{ 'CustomWebFaq5A' | translate }}
+          </p>
+        </details>
+      </div>
     </div>
   </section>
 
-  <!-- Subtle Cross-Link to Technical Portfolio -->
-  <aside class="pt-8 border-t border-border/70 dark:border-border-dark/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <!-- Cross-Link to Technical Portfolio -->
+  <aside class="pt-10 rule-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <p class="text-sm text-ink-muted dark:text-ink-dark-muted">
       {{ 'CustomWebPortfolioCrossLinkText' | translate }}
     </p>
     <a
       [routerLink]="i18n.portfolioRoute"
-      class="inline-flex items-center gap-2 text-sm font-semibold text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors no-underline shrink-0">
+      class="swiss-link font-mono text-xs uppercase tracking-[0.16em] font-medium text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark shrink-0">
       <span>{{ 'CustomWebPortfolioCrossLinkCta' | translate }}</span>
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14M13 5l7 7-7 7" />
-      </svg>
+      <span aria-hidden="true">→</span>
     </a>
   </aside>
 </div>

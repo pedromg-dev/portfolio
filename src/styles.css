@@ -2,41 +2,72 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-canvas: oklch(0.962 0.010 82);
+  --bg-wash: oklch(0.920 0.022 65 / 0.55);
+  --bg-wash-accent: oklch(0.54 0.19 29 / 0.055);
+  --ink-primary: oklch(0.165 0.010 70);
+  --ink-secondary: oklch(0.42 0.012 70);
+  --ink-tertiary: oklch(0.52 0.012 70);
+  --rule-hairline: oklch(0.165 0.010 70 / 0.15);
+  --rule-strong: oklch(0.165 0.010 70 / 0.38);
+  --accent-signal: oklch(0.54 0.19 29);
+  --accent-signal-hover: oklch(0.46 0.19 29);
+  --masthead-bg: oklch(0.962 0.010 82 / 0.88);
+}
+
+html.dark {
+  --bg-canvas: oklch(0.145 0.008 65);
+  --bg-wash: oklch(0.22 0.018 55 / 0.50);
+  --bg-wash-accent: oklch(0.68 0.18 32 / 0.075);
+  --ink-primary: oklch(0.955 0.009 80);
+  --ink-secondary: oklch(0.68 0.012 78);
+  --ink-tertiary: oklch(0.56 0.012 76);
+  --rule-hairline: oklch(0.955 0.009 80 / 0.14);
+  --rule-strong: oklch(0.955 0.009 80 / 0.36);
+  --accent-signal: oklch(0.68 0.18 32);
+  --accent-signal-hover: oklch(0.75 0.18 32);
+  --masthead-bg: oklch(0.145 0.008 65 / 0.88);
+}
+
 @layer base {
   html {
-    font-family: 'Plus Jakarta Sans', 'Helvetica Neue', Helvetica, system-ui, sans-serif;
-    color: oklch(0.18 0.015 65);
-    background-color: oklch(0.985 0.006 75);
+    font-family: 'Manrope', 'Helvetica Neue', system-ui, sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
     overflow-x: clip;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
   }
 
-  html.dark {
-    color: oklch(0.96 0.008 75);
-    background-color: oklch(0.15 0.01 65);
-  }
-
   body {
-    @apply bg-surface text-ink dark:bg-surface-dark dark:text-ink-dark transition-colors duration-300;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     margin: 0;
     overflow-x: clip;
     overflow-y: visible;
     text-wrap: pretty;
-    background-image: radial-gradient(
-      ellipse 80% 45% at 50% -10%,
-      oklch(0.935 0.014 70 / 0.65),
-      transparent 70%
-    );
+    transition: background-color 300ms ease, color 300ms ease;
+    background-image:
+      radial-gradient(ellipse 75% 42% at 18% 0%, var(--bg-wash), transparent 68%),
+      radial-gradient(ellipse 55% 35% at 88% 8%, var(--bg-wash-accent), transparent 65%);
+    background-attachment: fixed;
   }
 
-  html.dark body {
-    background-image: radial-gradient(
-      ellipse 80% 45% at 50% -10%,
-      oklch(0.21 0.015 60 / 0.55),
-      transparent 70%
-    );
+  /* Archival paper tactile grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  html.dark body::before {
+    opacity: 0.045;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -48,27 +79,14 @@
   }
 
   a {
-    color: oklch(0.18 0.015 65);
-    text-decoration-color: oklch(0.50 0.14 42);
-    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    color: var(--ink-primary);
+    text-decoration-color: var(--accent-signal);
+    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, opacity 180ms ease;
   }
 
   a:hover {
-    color: oklch(0.50 0.14 42);
+    color: var(--accent-signal);
   }
-
-  html.dark a {
-    color: oklch(0.96 0.008 75);
-    text-decoration-color: oklch(0.74 0.14 42);
-  }
-
-  html.dark a:hover {
-    color: oklch(0.74 0.14 42);
-  }
-}
-
-.pt-section {
-  padding-top: 64px;
 }
 
 html,
@@ -84,79 +102,143 @@ body::-webkit-scrollbar {
   height: 0;
 }
 
+/* Swiss Editorial 1px Rules */
+.rule-t {
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.rule-b {
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.rule-l {
+  border-left: 1px solid var(--rule-hairline);
+}
+
+/* Orchestrated Page Load Reveals (CSS-only) */
+@keyframes editorialRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ruleDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.reveal-up {
+  opacity: 0;
+  animation: editorialRise 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-d1 { animation-delay: 70ms; }
+.reveal-d2 { animation-delay: 150ms; }
+.reveal-d3 { animation-delay: 240ms; }
+.reveal-d4 { animation-delay: 330ms; }
+.reveal-d5 { animation-delay: 420ms; }
+
+.rule-animated {
+  transform-origin: left center;
+  animation: ruleDraw 850ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .rule-animated {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Swiss Editorial Underline Link */
+.swiss-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.swiss-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.32);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+}
+
+.swiss-link:hover::after {
+  transform: scaleX(1);
+  background-color: var(--accent-signal);
+}
+
+/* Sharp Architectural Swiss Button */
 .pt-button {
   cursor: pointer;
-  min-height: 44px;
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 150ms ease;
+  min-height: 46px;
+  border-radius: 0;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Editorial surface utility for consistent cards */
-.editorial-card {
-  background-color: oklch(0.965 0.008 75 / 0.92);
-  border: 1px solid oklch(0.88 0.012 75);
-  box-shadow: 0 1px 2px oklch(0.18 0.015 65 / 0.04), 0 8px 24px -18px oklch(0.18 0.015 65 / 0.12);
+.pt-button:active {
+  transform: translateY(1px);
 }
 
-html.dark .editorial-card {
-  background-color: oklch(0.195 0.012 65 / 0.92);
-  border-color: oklch(0.28 0.014 65);
-  box-shadow: 0 1px 2px oklch(0 0 0 / 0.25), 0 8px 24px -18px oklch(0 0 0 / 0.5);
-}
-
-/* Navbar: floating editorial bar -> pinned full-width on scroll */
-.pt-header {
-  padding: 14px 16px 0 16px;
-  transition: padding 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.pt-header .pt-sidebar {
+/* Architectural Underline Form Inputs (zero boxes) */
+.swiss-input {
   width: 100%;
-  max-width: 76rem;
-  border-radius: 0.875rem;
-  border: 1px solid oklch(0.88 0.012 75 / 0.85);
-  transition: max-width 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 300ms ease, background-color 300ms ease, border-color 300ms ease;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+  padding: 0.75rem 0;
+  color: var(--ink-primary);
+  transition: border-color 200ms ease;
 }
-html.dark .pt-header .pt-sidebar {
-  border-color: oklch(0.28 0.014 65 / 0.85);
+
+.swiss-input::placeholder {
+  color: var(--ink-tertiary);
 }
-.pt-header.is-scrolled {
+
+.swiss-input:focus {
+  outline: none;
+  border-bottom-color: var(--accent-signal);
+  box-shadow: 0 1px 0 0 var(--accent-signal);
+}
+
+/* Full-width Swiss Masthead Header */
+.pt-header {
   padding: 0;
 }
-.pt-header.is-scrolled .pt-sidebar {
+
+.pt-header .pt-sidebar {
   width: 100%;
-  max-width: 100vw;
+  max-width: 100%;
   border-radius: 0;
-  border-left-width: 0;
-  border-right-width: 0;
-  border-top-width: 0;
-  box-shadow: 0 6px 24px -14px oklch(0.18 0.015 65 / 0.22);
-}
-html.dark .pt-header.is-scrolled .pt-sidebar {
-  box-shadow: 0 6px 24px -14px oklch(0 0 0 / 0.65);
+  background-color: var(--masthead-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule-hairline);
 }
 
-/* Hero bottom fade into general surface background */
-.hero-fade-bottom {
-  background: linear-gradient(
-    to bottom,
-    oklch(0.945 0.012 75 / 0) 0%,
-    oklch(0.985 0.006 75 / 0.5) 60%,
-    oklch(0.985 0.006 75) 100%
-  );
-}
-
-html.dark .hero-fade-bottom {
-  background: linear-gradient(
-    to bottom,
-    oklch(0.10 0.008 65 / 0) 0%,
-    oklch(0.15 0.01 65 / 0.5) 60%,
-    oklch(0.15 0.01 65) 100%
-  );
-}
-
-/* Portrait fade mask to softly blend the chest/torso into the hero background */
+/* Portrait subtle architectural framing */
 .hero-portrait-mask {
-  mask-image: linear-gradient(to bottom, black 96%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 96%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 94%, transparent 100%);
 }

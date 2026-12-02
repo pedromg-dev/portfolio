@@ -6,5 +6,6 @@ import { Component, Input } from '@angular/core';
   styleUrl: './section-with-header.component.css'
 })
 export class SectionWithHeaderComponent {
-   @Input() id: string | undefined;
+  @Input() id: string | undefined;
+  @Input() index: string | undefined;
 }

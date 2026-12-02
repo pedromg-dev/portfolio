@@ -1,83 +1,62 @@
-<app-section-with-header id="skills">
+<app-section-with-header id="skills" index="02">
   <div headerSection>
-    <h2>{{'TechnicalSkills' | translate }}</h2>
+    <h2>{{ 'TechnicalSkills' | translate }}</h2>
   </div>
-  <div bodySection class="flex flex-col gap-8">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="p-5 sm:p-6 rounded-2xl editorial-card hover:shadow-sm transition-all flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark">{{ 'Skills.Backend.Title' | translate }}</span>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">C#</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">.NET 10</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">.NET 8</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">.NET Core 6</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">ASP.NET Core</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">ASP.NET MVC</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">RESTful &amp; Minimal APIs</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Microservices</span>
-        </div>
+  <div bodySection class="flex flex-col gap-10">
+    <!-- Swiss Typographic Index (Zero cards, zero 3-column bento grids) -->
+    <div class="divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
+      <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+        <span class="sm:col-span-4 font-mono text-xs uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+          {{ 'Skills.Backend.Title' | translate }}
+        </span>
+        <p class="sm:col-span-8 text-sm sm:text-base text-ink dark:text-ink-dark leading-relaxed">
+          C# · .NET 10 · .NET 8 · .NET Core 6 · ASP.NET Core · ASP.NET MVC · RESTful &amp; Minimal APIs · Microservices
+        </p>
       </div>
 
-      <div class="p-5 sm:p-6 rounded-2xl editorial-card hover:shadow-sm transition-all flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark">{{ 'Skills.Architecture.Title' | translate }}</span>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Clean Architecture</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">CQRS</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">MediatR</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">SOLID Principles</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Domain-Driven Design (DDD)</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Dependency Injection</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">ERP Modernization</span>
-        </div>
+      <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+        <span class="sm:col-span-4 font-mono text-xs uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+          {{ 'Skills.Architecture.Title' | translate }}
+        </span>
+        <p class="sm:col-span-8 text-sm sm:text-base text-ink dark:text-ink-dark leading-relaxed">
+          Clean Architecture · CQRS · MediatR · SOLID Principles · Domain-Driven Design (DDD) · Dependency Injection · ERP Modernization
+        </p>
       </div>
 
-      <div class="p-5 sm:p-6 rounded-2xl editorial-card hover:shadow-sm transition-all flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark">{{ 'Skills.Frontend.Title' | translate }}</span>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Blazor (Server &amp; WASM)</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Angular (SPA)</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">TypeScript</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">JavaScript (ES6+)</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">HTML5 &amp; CSS3</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Tailwind &amp; Bootstrap</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Xamarin &amp; Ionic</span>
-        </div>
+      <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+        <span class="sm:col-span-4 font-mono text-xs uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+          {{ 'Skills.Frontend.Title' | translate }}
+        </span>
+        <p class="sm:col-span-8 text-sm sm:text-base text-ink dark:text-ink-dark leading-relaxed">
+          Blazor (Server &amp; WASM) · Angular (SPA) · TypeScript · JavaScript (ES6+) · HTML5 &amp; CSS3 · Tailwind &amp; Bootstrap · Xamarin &amp; Ionic
+        </p>
       </div>
 
-      <div class="p-5 sm:p-6 rounded-2xl editorial-card hover:shadow-sm transition-all flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark">{{ 'Skills.Data.Title' | translate }}</span>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">SQL Server (T-SQL)</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Oracle (PL/SQL)</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Azure CosmosDB (NoSQL)</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Entity Framework Core</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Dapper ORM</span>
-        </div>
+      <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+        <span class="sm:col-span-4 font-mono text-xs uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+          {{ 'Skills.Data.Title' | translate }}
+        </span>
+        <p class="sm:col-span-8 text-sm sm:text-base text-ink dark:text-ink-dark leading-relaxed">
+          SQL Server (T-SQL) · Oracle (PL/SQL) · Azure CosmosDB (NoSQL) · Entity Framework Core · Dapper ORM
+        </p>
       </div>
 
-      <div class="p-5 sm:p-6 rounded-2xl editorial-card hover:shadow-sm transition-all flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark">{{ 'Skills.Cloud.Title' | translate }}</span>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Microsoft Azure</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">AWS</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">TeamCity</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Octopus Deploy</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Zero-Downtime CI/CD</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">IIS &amp; Git</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Agile / Scrum</span>
-        </div>
+      <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+        <span class="sm:col-span-4 font-mono text-xs uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+          {{ 'Skills.Cloud.Title' | translate }}
+        </span>
+        <p class="sm:col-span-8 text-sm sm:text-base text-ink dark:text-ink-dark leading-relaxed">
+          Microsoft Azure · AWS · TeamCity · Octopus Deploy · Zero-Downtime CI/CD · IIS &amp; Git · Agile / Scrum
+        </p>
       </div>
 
-      <div class="p-5 sm:p-6 rounded-2xl editorial-card hover:shadow-sm transition-all flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark">{{ 'Skills.Testing.Title' | translate }}</span>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">xUnit</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Unit &amp; Integration Testing</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Performance Profiling</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Query Optimization</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Legacy Code Refactoring</span>
-          <span class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark shadow-xs">Code Reviews</span>
-        </div>
+      <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+        <span class="sm:col-span-4 font-mono text-xs uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+          {{ 'Skills.Testing.Title' | translate }}
+        </span>
+        <p class="sm:col-span-8 text-sm sm:text-base text-ink dark:text-ink-dark leading-relaxed">
+          xUnit · Unit &amp; Integration Testing · Performance Profiling · Query Optimization · Legacy Code Refactoring · Code Reviews
+        </p>
       </div>
     </div>
 

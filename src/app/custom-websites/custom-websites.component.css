@@ -14,19 +14,25 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.35s ease-out forwards;
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.card-selected {
-  border-color: oklch(0.50 0.14 42) !important;
-  background-color: oklch(0.50 0.14 42 / 0.07) !important;
-  box-shadow: 0 0 0 1px oklch(0.50 0.14 42 / 0.65);
+/* Hairline-ruled selectable project type row (zero card, Swiss left accent bar) */
+.type-row {
+  position: relative;
+  border-left: 2px solid transparent;
+  padding-left: 0;
+  transition: padding-left 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, color 200ms ease;
 }
 
-:host-context(html.dark) .card-selected {
-  border-color: oklch(0.74 0.14 42) !important;
-  background-color: oklch(0.74 0.14 42 / 0.12) !important;
-  box-shadow: 0 0 0 1px oklch(0.74 0.14 42 / 0.7);
+.type-row:hover {
+  padding-left: 0.75rem;
+  border-left-color: var(--rule-strong);
+}
+
+.type-row.row-selected {
+  padding-left: 1rem;
+  border-left-color: var(--accent-signal);
 }
 
 /* Native accordion details chevron rotation */
@@ -39,5 +45,5 @@ details[open] .faq-chevron {
 }
 
 .faq-chevron {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
