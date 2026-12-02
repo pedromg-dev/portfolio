@@ -1,58 +1,58 @@
-<footer class="relative z-10 w-full mt-24 sm:mt-32 rule-t">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 rule-b">
+<footer class="swiss-footer relative z-10 w-full mt-24 sm:mt-32">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-18">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 footer-rule-b">
       <!-- Left: Colophon Identity -->
       <div class="md:col-span-5 flex flex-col gap-2">
         <a
           [routerLink]="i18n.hubRoute"
-          class="font-mono text-xs uppercase tracking-[0.18em] text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark no-underline">
+          class="font-mono text-xs uppercase tracking-[0.18em] no-underline w-fit">
           pedromg.dev
         </a>
-        <p class="text-sm text-ink-muted dark:text-ink-dark-muted max-w-sm leading-relaxed">
+        <p class="footer-muted text-sm max-w-sm leading-relaxed">
           Pedro Antonio Moya García · Novelda (Alicante), España
         </p>
       </div>
 
       <!-- Center: Site Pillars -->
       <nav class="md:col-span-4 flex flex-col gap-2" aria-label="Navegación principal">
-        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+        <span class="footer-muted font-mono text-[11px] uppercase tracking-[0.16em] mb-1">
           {{ 'NavPillarsLabel' | translate }}
         </span>
-        <a [routerLink]="i18n.hubRoute" class="text-sm text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark no-underline w-fit">
+        <a [routerLink]="i18n.hubRoute" class="text-sm no-underline w-fit">
           {{ 'NavHome' | translate }}
         </a>
-        <a [routerLink]="i18n.portfolioRoute" class="text-sm text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark no-underline w-fit">
+        <a [routerLink]="i18n.portfolioRoute" class="text-sm no-underline w-fit">
           01 · {{ 'NavPortfolio' | translate }}
         </a>
-        <a [routerLink]="i18n.servicesRoute" class="text-sm text-accent dark:text-accent-dark hover:opacity-80 no-underline w-fit">
+        <a [routerLink]="i18n.servicesRoute" class="text-sm !text-accent-dark hover:opacity-85 no-underline w-fit">
           02 · {{ 'NavRequestWebsite' | translate }}
         </a>
       </nav>
 
       <!-- Right: Legal -->
       <nav class="md:col-span-3 flex flex-col gap-2" aria-label="Enlaces legales">
-        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+        <span class="footer-muted font-mono text-[11px] uppercase tracking-[0.16em] mb-1">
           Legal
         </span>
-        <a [routerLink]="i18n.legalRoute('legal')" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark no-underline w-fit">
+        <a [routerLink]="i18n.legalRoute('legal')" class="footer-muted text-sm no-underline w-fit">
           {{ 'Footer.LegalNotice' | translate }}
         </a>
-        <a [routerLink]="i18n.legalRoute('privacy')" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark no-underline w-fit">
+        <a [routerLink]="i18n.legalRoute('privacy')" class="footer-muted text-sm no-underline w-fit">
           {{ 'Footer.PrivacyPolicy' | translate }}
         </a>
-        <a [routerLink]="i18n.legalRoute('cookies')" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark no-underline w-fit">
+        <a [routerLink]="i18n.legalRoute('cookies')" class="footer-muted text-sm no-underline w-fit">
           {{ 'Footer.CookiesPolicy' | translate }}
         </a>
         <button
           type="button"
           (click)="openCookiePreferences()"
-          class="text-left text-sm text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark w-fit">
+          class="footer-muted text-left text-sm w-fit transition-colors">
           {{ 'Footer.CookieSettings' | translate }}
         </button>
       </nav>
     </div>
 
-    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] text-ink-subtle dark:text-ink-dark-muted">
+    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] footer-muted">
       <span>© {{ currentYear }} Pedro Antonio Moya García. {{ 'Footer.AllRightsReserved' | translate }}</span>
       <span>38.3833° N, 0.7667° W · ES / EN</span>
     </div>

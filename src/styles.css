@@ -13,7 +13,12 @@
   --rule-strong: oklch(0.165 0.010 70 / 0.38);
   --accent-signal: oklch(0.54 0.19 29);
   --accent-signal-hover: oklch(0.46 0.19 29);
-  --masthead-bg: oklch(0.962 0.010 82 / 0.88);
+  --masthead-bg: oklch(0.912 0.015 78 / 0.94);
+  --masthead-rule: oklch(0.165 0.010 70 / 0.22);
+  --footer-bg: oklch(0.155 0.010 68);
+  --footer-ink: oklch(0.955 0.009 80);
+  --footer-ink-muted: oklch(0.70 0.012 78);
+  --footer-rule: oklch(0.955 0.009 80 / 0.14);
 }
 
 html.dark {
@@ -27,7 +32,12 @@ html.dark {
   --rule-strong: oklch(0.955 0.009 80 / 0.36);
   --accent-signal: oklch(0.68 0.18 32);
   --accent-signal-hover: oklch(0.75 0.18 32);
-  --masthead-bg: oklch(0.145 0.008 65 / 0.88);
+  --masthead-bg: oklch(0.102 0.008 65 / 0.94);
+  --masthead-rule: oklch(0.955 0.009 80 / 0.18);
+  --footer-bg: oklch(0.095 0.007 65);
+  --footer-ink: oklch(0.955 0.009 80);
+  --footer-ink-muted: oklch(0.66 0.012 78);
+  --footer-rule: oklch(0.955 0.009 80 / 0.14);
 }
 
 @layer base {
@@ -232,13 +242,42 @@ body::-webkit-scrollbar {
   max-width: 100%;
   border-radius: 0;
   background-color: var(--masthead-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--rule-hairline);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--masthead-rule);
 }
 
 /* Portrait subtle architectural framing */
 .hero-portrait-mask {
   mask-image: linear-gradient(to bottom, black 94%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, black 94%, transparent 100%);
+}
+
+/* Dark Editorial Colophon Footer */
+.swiss-footer {
+  background-color: var(--footer-bg);
+  color: var(--footer-ink);
+  border-top: 1px solid var(--footer-rule);
+}
+
+.swiss-footer .footer-rule-b {
+  border-bottom: 1px solid var(--footer-rule);
+}
+
+.swiss-footer .footer-muted {
+  color: var(--footer-ink-muted);
+}
+
+.swiss-footer a {
+  color: var(--footer-ink);
+}
+
+.swiss-footer a.footer-muted,
+.swiss-footer button.footer-muted {
+  color: var(--footer-ink-muted);
+}
+
+.swiss-footer a:hover,
+.swiss-footer button:hover {
+  color: oklch(0.68 0.18 32);
 }

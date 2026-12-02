@@ -1,3 +1,35 @@
+.subnav-item {
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 220ms ease;
+}
+
+.subnav-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background-color: var(--accent-signal);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.subnav-item:hover::after {
+    transform: scaleX(0.45);
+}
+
+.subnav-item.is-active {
+    color: var(--ink-primary);
+    font-weight: 600;
+}
+
+.subnav-item.is-active::after {
+    transform: scaleX(1);
+}
+
 .menu {
     transition: color 220ms ease, transform 200ms ease;
 }

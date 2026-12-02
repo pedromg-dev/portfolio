@@ -8,6 +8,9 @@ import { SeoService } from '../seo.service';
 
 export type ActiveArea = 'hub' | 'portfolio' | 'services' | 'legal';
 
+const PORTFOLIO_SECTIONS = ['about-me', 'skills', 'work-experience', 'projects', 'contact'];
+const SERVICES_SECTIONS = ['servicios-beneficios', 'solicitud', 'proceso', 'faq'];
+
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
@@ -17,8 +20,11 @@ export class SidebarComponent implements OnInit, OnDestroy {
   isOpen: boolean = false;
   isScrolled: boolean = false;
   activeArea: ActiveArea = 'hub';
+  activeSection: string = '';
+
   private cleanupScroll?: () => void;
   private routerSub?: Subscription;
+  private scrollSpyLockUntil: number = 0;
 
   constructor(
     public translate: TranslateService,
@@ -37,8 +43,12 @@ export class SidebarComponent implements OnInit, OnDestroy {
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe(() => {
         this.isOpen = false;
+        this.activeSection = '';
         this.syncActiveArea();
         this.cdr.markForCheck();
+        if (isPlatformBrowser(this.platformId)) {
+          setTimeout(() => this.updateActiveSectionFromScroll(), 80);
+        }
       });
 
     if (!isPlatformBrowser(this.platformId)) {
@@ -46,6 +56,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
     }
 
     this.isScrolled = window.scrollY > 30;
+    this.updateActiveSectionFromScroll();
 
     this.ngZone.runOutsideAngular(() => {
       let ticking = false;
@@ -53,7 +64,13 @@ export class SidebarComponent implements OnInit, OnDestroy {
         if (!ticking) {
           window.requestAnimationFrame(() => {
             const nextScrolled = this.isScrolled ? window.scrollY > 16 : window.scrollY > 36;
-            if (this.isScrolled !== nextScrolled) {
+            const prevSection = this.activeSection;
+
+            if (Date.now() >= this.scrollSpyLockUntil) {
+              this.computeActiveSection();
+            }
+
+            if (this.isScrolled !== nextScrolled || prevSection !== this.activeSection) {
               this.isScrolled = nextScrolled;
               this.cdr.detectChanges();
             }
@@ -83,15 +100,68 @@ export class SidebarComponent implements OnInit, OnDestroy {
 
   scrollToSection(sectionId: string): void {
     this.isOpen = false;
+    this.activeSection = sectionId;
+    this.scrollSpyLockUntil = Date.now() + 700;
+
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
+
     const element = this.document.getElementById(sectionId);
     if (element) {
       const offset = this.activeArea === 'portfolio' || this.activeArea === 'services' ? 112 : 80;
       const top = element.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: 'smooth' });
     }
+  }
+
+  private getSectionIdsForArea(): string[] {
+    if (this.activeArea === 'portfolio') {
+      return PORTFOLIO_SECTIONS;
+    }
+    if (this.activeArea === 'services') {
+      return SERVICES_SECTIONS;
+    }
+    return [];
+  }
+
+  private updateActiveSectionFromScroll(): void {
+    const prev = this.activeSection;
+    this.computeActiveSection();
+    if (prev !== this.activeSection) {
+      this.cdr.detectChanges();
+    }
+  }
+
+  private computeActiveSection(): void {
+    const ids = this.getSectionIdsForArea();
+    if (ids.length === 0) {
+      this.activeSection = '';
+      return;
+    }
+
+    // If scrolled to the very bottom of the document, highlight the last section
+    const docEl = this.document.documentElement;
+    if (window.innerHeight + window.scrollY >= docEl.scrollHeight - 40) {
+      this.activeSection = ids[ids.length - 1];
+      return;
+    }
+
+    const threshold = 165;
+    let current = '';
+
+    for (const id of ids) {
+      const el = this.document.getElementById(id);
+      if (!el) {
+        continue;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= threshold) {
+        current = id;
+      }
+    }
+
+    this.activeSection = current;
   }
 
   private syncActiveArea(): void {
