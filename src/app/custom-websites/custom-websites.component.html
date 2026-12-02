@@ -371,11 +371,56 @@
     </div>
   </section>
 
-  <!-- Section 04: FAQ Accordion (Asymmetric 2-col, pure 1px hairline rows) -->
+  <!-- Section 04: Local & Remote Coverage (Aligns visible content with LocalBusiness Schema) -->
+  <section id="cobertura" class="py-16 sm:py-24 rule-t" aria-labelledby="services-local-heading">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-32 flex flex-col gap-3">
+        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">04 · NOVELDA / ONLINE</span>
+        <h2 id="services-local-heading" class="font-serif font-normal text-4xl sm:text-5xl leading-[1.02] tracking-[-0.015em] text-ink dark:text-ink-dark">
+          {{ 'CustomWebLocalSectionTitle' | translate }}
+        </h2>
+        <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed pt-1">
+          {{ 'CustomWebLocalSectionSubtitle' | translate }}
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+            Novelda · Alicante
+          </span>
+          <div class="sm:col-span-9 flex flex-col gap-2">
+            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">
+              {{ 'CustomWebLocalInPersonTitle' | translate }}
+            </h3>
+            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+              {{ 'CustomWebLocalInPersonDesc' | translate }}
+            </p>
+          </div>
+        </div>
+
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted">
+            España · Remote
+          </span>
+          <div class="sm:col-span-9 flex flex-col gap-2">
+            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">
+              {{ 'CustomWebLocalRemoteTitle' | translate }}
+            </h3>
+            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+              {{ 'CustomWebLocalRemoteDesc' | translate }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 05: FAQ Accordion (Asymmetric 2-col, pure 1px hairline rows) -->
   <section id="faq" class="py-16 sm:py-24 rule-t" aria-labelledby="services-faq-heading">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
       <div class="lg:col-span-4 lg:sticky lg:top-32 flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">04 · FAQ</span>
+        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">05 · FAQ</span>
         <h2 id="services-faq-heading" class="font-serif font-normal text-4xl sm:text-5xl leading-[1.02] tracking-[-0.015em] text-ink dark:text-ink-dark">
           {{ 'CustomWebFaqTitle' | translate }}
         </h2>

@@ -88,11 +88,11 @@ export class SeoService {
 
     if (kind === 'portfolio') {
       const pageTitle = isEs
-        ? 'Portfolio Técnico | Pedro Antonio Moya García — Senior Full-Stack .NET & Angular'
-        : 'Engineering Portfolio | Pedro Antonio Moya García — Senior Full-Stack .NET & Angular';
+        ? 'Portfolio de Pedro Antonio Moya García — Desarrollador Senior Full-Stack .NET & Angular'
+        : 'Pedro Antonio Moya García Portfolio — Senior Full-Stack .NET & Angular Developer';
       const description = isEs
-        ? 'Desarrollador Senior Full-Stack .NET con más de 6 años de experiencia internacional (Países Bajos, Alemania y España) en C#, .NET 10, Clean Architecture, CQRS, Microservicios, Blazor, Angular, Azure y AWS.'
-        : 'Senior Full-Stack .NET Developer with 6+ years of international experience (Netherlands, Germany, Spain) specializing in C#, .NET 10, Clean Architecture, CQRS, Microservices, Blazor, Angular, Azure & AWS.';
+        ? 'Portfolio técnico de Pedro Antonio Moya García, Desarrollador Senior Full-Stack .NET con más de 6 años de experiencia internacional (Países Bajos, Alemania y España) en C#, .NET 10, Clean Architecture, CQRS, Microservicios, Blazor, Angular, Azure y AWS.'
+        : 'Engineering portfolio of Pedro Antonio Moya García, Senior Full-Stack .NET Developer with 6+ years of international experience (Netherlands, Germany, Spain) in C#, .NET 10, Clean Architecture, CQRS, Microservices, Blazor, Angular, Azure & AWS.';
       const canonical = `${SITE_URL}/${lang}/portfolio`;
 
       this.setCoreMeta({
@@ -118,11 +118,11 @@ export class SeoService {
 
     if (kind === 'services') {
       const pageTitle = isEs
-        ? 'Solicitar Página Web a Medida en Novelda y Online | Pedro Moya'
-        : 'Request a Custom Website in Novelda & Worldwide | Pedro Moya';
+        ? 'Páginas Web en Novelda y a Medida | Desarrollador Web — Pedro Moya'
+        : 'Custom Websites in Novelda & Online | Web Developer — Pedro Moya';
       const description = isEs
-        ? 'Diseño y desarrollo de páginas web a medida para empresas, pymes y autónomos. Atención presencial en Novelda (Alicante) y servicio 100% online en toda España. Webs rápidas, seguras y optimizadas para Google.'
-        : 'Bespoke website design and development for businesses and independent professionals. In-person collaboration in Novelda (Alicante) and 100% remote across Spain and worldwide. Fast, secure, and SEO-optimized.';
+        ? 'Desarrollador web en Novelda (Alicante) y online. Diseño y desarrollo de páginas web a medida para empresas, pymes y autónomos: webs rápidas, seguras y optimizadas para posicionar en Google.'
+        : 'Independent web developer in Novelda (Alicante) and 100% remote. Bespoke, fast, SEO-ready websites and web applications engineered for businesses and independent professionals.';
       const keywords = isEs
         ? 'solicitar pagina web, paginas web a medida, paginas web novelda, diseño web novelda, crear pagina web empresa, desarrollador web novelda, paginas web elda, paginas web elche, paginas web alicante, desarrollo web espana, diseno web profesional'
         : 'request custom website, bespoke website development, custom website novelda, web developer alicante, business website development, freelance web engineer spain, seo web design';
