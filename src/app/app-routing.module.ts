@@ -1,6 +1,7 @@
 import { inject, NgModule } from '@angular/core';
 import { CanActivateFn, Router, RouterModule, Routes } from '@angular/router';
-import { detectLang, isLang } from './i18n.service';
+import { detectLang, getServicesSlug, isLang } from './i18n.service';
+import { LandingHubComponent } from './landing-hub/landing-hub.component';
 import { HomeComponent } from './home/home.component';
 import { CustomWebsitesComponent } from './custom-websites/custom-websites.component';
 import { LegalComponent } from './legal/legal.component';
@@ -13,16 +14,23 @@ const validLangGuard: CanActivateFn = (route) =>
     ? true
     : inject(Router).createUrlTree(['/', detectLang()]);
 
+const redirectLegacyCustomWebsites: CanActivateFn = (route) => {
+  const langParam = route.parent?.paramMap.get('lang');
+  const lang = isLang(langParam) ? langParam : detectLang();
+  return inject(Router).createUrlTree(['/', lang, getServicesSlug(lang)]);
+};
+
 const routes: Routes = [
-  { path: '', pathMatch: 'full', canActivate: [redirectToDetectedLang] },
+  { path: '', pathMatch: 'full', canActivate: [redirectToDetectedLang], component: LandingHubComponent },
   {
     path: ':lang',
     canActivate: [validLangGuard],
     children: [
-      { path: '', component: HomeComponent, pathMatch: 'full' },
-      { path: 'custom-websites', component: CustomWebsitesComponent },
+      { path: '', component: LandingHubComponent, pathMatch: 'full' },
+      { path: 'portfolio', component: HomeComponent },
       { path: 'solicitar-web', component: CustomWebsitesComponent },
       { path: 'request-website', component: CustomWebsitesComponent },
+      { path: 'custom-websites', canActivate: [redirectLegacyCustomWebsites], component: CustomWebsitesComponent },
       { path: 'aviso-legal', component: LegalComponent },
       { path: 'legal-notice', component: LegalComponent },
       { path: 'privacidad', component: LegalComponent },
@@ -31,7 +39,7 @@ const routes: Routes = [
       { path: 'cookies-policy', component: LegalComponent }
     ]
   },
-  { path: '**', canActivate: [redirectToDetectedLang] }
+  { path: '**', canActivate: [redirectToDetectedLang], component: LandingHubComponent }
 ];
 
 @NgModule({

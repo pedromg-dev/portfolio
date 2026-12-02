@@ -1,7 +1,7 @@
 /es
 /en
-/es/custom-websites
-/en/custom-websites
+/es/portfolio
+/en/portfolio
 /es/solicitar-web
 /en/request-website
 /es/aviso-legal

@@ -233,5 +233,48 @@
     "CookiesTitle": "Política de Cookies",
     "LegalNoticeBadge": "LSSI-CE Ley 34/2002",
     "LegalNoticeTitle": "Aviso Legal"
+  },
+  "NavHome": "Inicio",
+  "NavPortfolio": "Portfolio",
+  "NavPillarsLabel": "Secciones principales",
+  "NavOnThisPage": "En esta página",
+  "NavServicesBenefits": "Qué incluye",
+  "NavServicesQuote": "Solicitar presupuesto",
+  "NavServicesProcess": "Cómo trabajo",
+  "NavServicesFaq": "Preguntas frecuentes",
+  "PortfolioServicesHint": "¿Buscas una página web para tu empresa o negocio?",
+  "CustomWebBenefitsTitle": "Ingeniería aplicada a resultados reales",
+  "CustomWebPortfolioCrossLinkText": "¿Buscas mi perfil técnico como Desarrollador Senior Full-Stack .NET y Angular?",
+  "CustomWebPortfolioCrossLinkCta": "Ver portfolio técnico",
+  "Hub": {
+    "Eyebrow": "Ingeniería de Software · Portfolio & Desarrollo Web",
+    "Subtitle": "Esta web reúne mis dos ámbitos de trabajo: mi trayectoria técnica como Desarrollador Senior Full-Stack .NET y mi servicio independiente de diseño y desarrollo de páginas web a medida para clientes.",
+    "MetaLocation": "Novelda (Alicante), España",
+    "MetaExperience": "+6 años en NL · DE · ES",
+    "MetaMode": "Presencial y 100% Online",
+    "ChooseEyebrow": "Dos espacios independientes",
+    "ChooseTitle": "¿Qué estás buscando hoy?",
+    "ChooseHint": "Accede directamente al área que mejor encaja con lo que necesitas.",
+    "Portfolio": {
+      "Tag": "Perfil Técnico",
+      "Audience": "Recruiters · CTOs · Equipos",
+      "Title": "Portfolio Senior Full-Stack .NET",
+      "Description": "Mi recorrido profesional, stack técnico, arquitectura de sistemas empresariales y experiencia internacional en Países Bajos, Alemania y España.",
+      "Point1": "C#, .NET 10, Clean Architecture, CQRS y microservicios",
+      "Point2": "Experiencia en TUI, Petrofac, Formel D y GTT",
+      "Point3": "Proyectos destacados y contacto técnico directo",
+      "Cta": "Explorar portfolio"
+    },
+    "Services": {
+      "Tag": "Clientes y Empresas",
+      "Audience": "Pymes · Autónomos · Negocios",
+      "Title": "Solicitar Página Web a Medida",
+      "Description": "Diseño y desarrollo webs rápidas, modernas y optimizadas para Google, con trato directo con el ingeniero y presupuesto cerrado.",
+      "Point1": "Landing pages, webs corporativas, e-commerce y apps web",
+      "Point2": "SEO técnico y Core Web Vitals desde el primer día",
+      "Point3": "Atención presencial en Novelda/Alicante y 100% remoto",
+      "Cta": "Solicitar mi web"
+    },
+    "BottomNote": "Trato directo sin intermediarios, tanto para oportunidades de ingeniería senior como para el desarrollo integral de tu página web."
   }
 }

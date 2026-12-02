@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.hub-pillar-card {
+  position: relative;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    background-color 220ms ease;
+}
+
+.hub-pillar-card:hover {
+  transform: translateY(-3px);
+}
+
+.hub-pillar-card:focus-visible {
+  outline: 2px solid oklch(0.50 0.14 42);
+  outline-offset: 3px;
+}
+
+:host-context(html.dark) .hub-pillar-card:focus-visible {
+  outline-color: oklch(0.74 0.14 42);
+}
+
+.hub-arrow {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-pillar-card:hover .hub-arrow {
+  transform: translateX(4px);
+}

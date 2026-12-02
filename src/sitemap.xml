@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Dual-Pillar Hub -->
   <url>
     <loc>https://www.pedromg.dev/es</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es" />
@@ -16,22 +17,44 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+
+  <!-- Pillar 1: Technical Engineering Portfolio -->
   <url>
-    <loc>https://www.pedromg.dev/es/custom-websites</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/custom-websites" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/custom-websites" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es/custom-websites" />
+    <loc>https://www.pedromg.dev/es/portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/en/portfolio" />
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.pedromg.dev/en/custom-websites</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/custom-websites" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/custom-websites" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es/custom-websites" />
+    <loc>https://www.pedromg.dev/en/portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/en/portfolio" />
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>1.0</priority>
   </url>
+
+  <!-- Pillar 2: Custom Website Development Services -->
+  <url>
+    <loc>https://www.pedromg.dev/es/solicitar-web</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/solicitar-web" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/request-website" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es/solicitar-web" />
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.pedromg.dev/en/request-website</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/solicitar-web" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/request-website" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es/solicitar-web" />
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Legal Pages -->
   <url>
     <loc>https://www.pedromg.dev/es/aviso-legal</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/aviso-legal" />

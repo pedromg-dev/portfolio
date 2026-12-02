@@ -18,13 +18,26 @@
 }
 
 .card-selected {
-  outline: 2px solid oklch(0.62 0.18 145) !important;
-  outline-offset: -2px;
-  background-color: oklch(0.62 0.18 145 / 0.12) !important;
+  border-color: oklch(0.50 0.14 42) !important;
+  background-color: oklch(0.50 0.14 42 / 0.07) !important;
+  box-shadow: 0 0 0 1px oklch(0.50 0.14 42 / 0.65);
 }
 
-:host-context(.dark) .card-selected {
-  outline: 2px solid oklch(0.75 0.18 145) !important;
-  outline-offset: -2px;
-  background-color: oklch(0.75 0.18 145 / 0.18) !important;
+:host-context(html.dark) .card-selected {
+  border-color: oklch(0.74 0.14 42) !important;
+  background-color: oklch(0.74 0.14 42 / 0.12) !important;
+  box-shadow: 0 0 0 1px oklch(0.74 0.14 42 / 0.7);
+}
+
+/* Native accordion details chevron rotation */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .faq-chevron {
+  transform: rotate(45deg);
+}
+
+.faq-chevron {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }

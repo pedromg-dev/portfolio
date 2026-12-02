@@ -1,8 +1,12 @@
 import { ChangeDetectorRef, Component, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Router } from '@angular/router';
-import { TranslateService } from "@ngx-translate/core";
+import { NavigationEnd, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { filter, Subscription } from 'rxjs';
 import { I18nService } from '../i18n.service';
+import { SeoService } from '../seo.service';
+
+export type ActiveArea = 'hub' | 'portfolio' | 'services' | 'legal';
 
 @Component({
   selector: 'app-sidebar',
@@ -10,22 +14,33 @@ import { I18nService } from '../i18n.service';
   styleUrls: ['./sidebar.component.css']
 })
 export class SidebarComponent implements OnInit, OnDestroy {
-  isEnglish: boolean = false;
   isOpen: boolean = false;
   isScrolled: boolean = false;
+  activeArea: ActiveArea = 'hub';
   private cleanupScroll?: () => void;
+  private routerSub?: Subscription;
 
   constructor(
     public translate: TranslateService,
-    private i18n: I18nService,
+    public i18n: I18nService,
+    private seo: SeoService,
     private router: Router,
     @Inject(DOCUMENT) private document: Document,
     @Inject(PLATFORM_ID) private platformId: object,
     private ngZone: NgZone,
     private cdr: ChangeDetectorRef
-  ) { }
+  ) {}
 
   ngOnInit(): void {
+    this.syncActiveArea();
+    this.routerSub = this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe(() => {
+        this.isOpen = false;
+        this.syncActiveArea();
+        this.cdr.markForCheck();
+      });
+
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
@@ -55,57 +70,40 @@ export class SidebarComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.cleanupScroll?.();
+    this.routerSub?.unsubscribe();
   }
 
   toggleMenu(): void {
     this.isOpen = !this.isOpen;
   }
 
-  goToCustomWebsites(): void {
+  closeMenu(): void {
     this.isOpen = false;
-    this.router.navigate(['/', this.i18n.currentLang, 'custom-websites']).then(() => {
-      if (isPlatformBrowser(this.platformId)) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
   }
 
-  navigateTo(index: string): void {
+  scrollToSection(sectionId: string): void {
     this.isOpen = false;
-
-    const isSpecialView = this.router.url.includes('custom-websites') ||
-                          this.router.url.includes('solicitar-web') ||
-                          this.router.url.includes('request-website');
-
-    if (isSpecialView) {
-      this.router.navigate(['/', this.i18n.currentLang]).then(() => {
-        this.scrollToTarget(index);
-      });
-      return;
-    }
-
-    this.scrollToTarget(index);
-  }
-
-  private scrollToTarget(index: string, attempts = 0): void {
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
-
-    if (index === 'hero') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    const element = this.document.getElementById(index);
+    const element = this.document.getElementById(sectionId);
     if (element) {
-      const top = element.getBoundingClientRect().top + window.scrollY - 72;
-      window.scrollTo({
-        top,
-        behavior: 'smooth'
-      });
-    } else if (attempts < 8) {
-      setTimeout(() => this.scrollToTarget(index, attempts + 1), 60);
+      const offset = this.activeArea === 'portfolio' || this.activeArea === 'services' ? 112 : 80;
+      const top = element.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+
+  private syncActiveArea(): void {
+    const kind = this.seo.resolvePageKind(this.router.url);
+    if (kind === 'portfolio') {
+      this.activeArea = 'portfolio';
+    } else if (kind === 'services') {
+      this.activeArea = 'services';
+    } else if (kind === 'hub') {
+      this.activeArea = 'hub';
+    } else {
+      this.activeArea = 'legal';
     }
   }
 }

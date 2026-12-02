@@ -10,25 +10,34 @@
     </div>
 
     <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-4 order-2 lg:order-1">
-      <span class="font-mono text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-md bg-surface dark:bg-surface-dark-elevated text-accent dark:text-accent-dark shadow-xs inline-flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-accent dark:bg-accent-dark flex-none" aria-hidden="true"></span>
-        {{'HeroLocationBadge' | translate}}
-      </span>
+      <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
+        {{ 'HeroLocationBadge' | translate }}
+      </p>
 
-      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink dark:text-ink-dark leading-[1.08]">
+      <h1 class="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.03em] text-ink dark:text-ink-dark leading-[1.06]">
         Pedro Antonio Moya García
       </h1>
 
-      <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold text-ink dark:text-ink-dark">
-        {{'FullStackDeveloper' | translate}}
+      <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-[-0.015em] text-ink/90 dark:text-ink-dark/90">
+        {{ 'FullStackDeveloper' | translate }}
       </h2>
 
-      <p class="font-mono text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted">
-        {{'HeroHeadlineTags' | translate}}
+      <p class="font-mono text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+        {{ 'HeroHeadlineTags' | translate }}
       </p>
 
       <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
         <app-social-media />
+      </div>
+
+      <div class="pt-4 mt-2 border-t border-border/60 dark:border-border-dark/60 w-full flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs text-ink-muted dark:text-ink-dark-muted">
+        <span>{{ 'PortfolioServicesHint' | translate }}</span>
+        <a
+          [routerLink]="i18n.servicesRoute"
+          class="font-semibold text-accent dark:text-accent-dark hover:underline inline-flex items-center gap-1">
+          <span>{{ 'NavRequestWebsite' | translate }}</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </div>

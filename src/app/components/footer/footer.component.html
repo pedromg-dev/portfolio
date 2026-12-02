@@ -1,48 +1,73 @@
-<footer class="relative z-10 w-full mt-24 pb-12 pt-14 border-t border-border/40 dark:border-border-dark/40 bg-surface/50 dark:bg-surface-dark/50 backdrop-blur-sm">
-  <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-
-    <!-- Left: Identity & Copyright -->
-    <div class="flex flex-col items-center md:items-start text-center md:text-left gap-1">
-      <div class="flex items-center gap-2">
-        <span class="font-mono text-sm font-bold tracking-tight text-ink dark:text-ink-dark">
-          pedromg.dev
-        </span>
-        <span class="text-xs text-ink-muted dark:text-ink-dark-muted font-mono">
-          · Novelda (Alicante), España
-        </span>
+<footer class="relative z-10 w-full mt-20 pb-12 pt-12 border-t border-border/70 dark:border-border-dark/70 bg-surface-elevated/50 dark:bg-surface-dark-elevated/40">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col gap-8">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <!-- Identity -->
+      <div class="flex flex-col items-start gap-1">
+        <div class="flex items-center gap-2">
+          <a
+            [routerLink]="i18n.hubRoute"
+            class="font-mono text-sm font-bold tracking-tight text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark no-underline">
+            pedromg.dev
+          </a>
+          <span class="text-xs text-ink-muted dark:text-ink-dark-muted font-mono">
+            · Novelda (Alicante), España
+          </span>
+        </div>
+        <p class="text-xs text-ink-muted dark:text-ink-dark-muted">
+          © {{ currentYear }} Pedro Antonio Moya García. {{ 'Footer.AllRightsReserved' | translate }}
+        </p>
       </div>
-      <p class="text-xs text-ink-muted dark:text-ink-dark-muted">
-        © {{ currentYear }} Pedro Antonio Moya García. {{ 'Footer.AllRightsReserved' | translate }}
-      </p>
+
+      <!-- Primary Site Pillars -->
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium" aria-label="Navegación principal">
+        <a
+          [routerLink]="i18n.hubRoute"
+          class="text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+          {{ 'NavHome' | translate }}
+        </a>
+        <span class="text-border-strong dark:text-border-dark-strong" aria-hidden="true">·</span>
+        <a
+          [routerLink]="i18n.portfolioRoute"
+          class="text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+          {{ 'NavPortfolio' | translate }}
+        </a>
+        <span class="text-border-strong dark:text-border-dark-strong" aria-hidden="true">·</span>
+        <a
+          [routerLink]="i18n.servicesRoute"
+          class="text-accent dark:text-accent-dark hover:opacity-80 transition-opacity no-underline">
+          {{ 'NavRequestWebsite' | translate }}
+        </a>
+      </nav>
     </div>
 
-    <!-- Right: Legal Navigation Links -->
-    <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-ink-muted dark:text-ink-dark-muted" aria-label="Enlaces legales">
-      <a
-        (click)="goToLegal('legal')"
-        class="cursor-pointer hover:text-accent dark:hover:text-accent-dark transition-colors">
-        {{ 'Footer.LegalNotice' | translate }}
-      </a>
-      <span class="text-border dark:text-border-dark" aria-hidden="true">·</span>
-      <a
-        (click)="goToLegal('privacy')"
-        class="cursor-pointer hover:text-accent dark:hover:text-accent-dark transition-colors">
-        {{ 'Footer.PrivacyPolicy' | translate }}
-      </a>
-      <span class="text-border dark:text-border-dark" aria-hidden="true">·</span>
-      <a
-        (click)="goToLegal('cookies')"
-        class="cursor-pointer hover:text-accent dark:hover:text-accent-dark transition-colors">
-        {{ 'Footer.CookiesPolicy' | translate }}
-      </a>
-      <span class="text-border dark:text-border-dark" aria-hidden="true">·</span>
-      <button
-        type="button"
-        (click)="openCookiePreferences()"
-        class="hover:text-accent dark:hover:text-accent-dark transition-colors underline-offset-2 hover:underline">
-        {{ 'Footer.CookieSettings' | translate }}
-      </button>
-    </nav>
-
+    <!-- Legal Navigation Links -->
+    <div class="pt-6 border-t border-border/50 dark:border-border-dark/50 flex flex-wrap items-center justify-between gap-4">
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-muted dark:text-ink-dark-muted" aria-label="Enlaces legales">
+        <a
+          [routerLink]="i18n.legalRoute('legal')"
+          class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+          {{ 'Footer.LegalNotice' | translate }}
+        </a>
+        <span class="text-border dark:text-border-dark" aria-hidden="true">·</span>
+        <a
+          [routerLink]="i18n.legalRoute('privacy')"
+          class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+          {{ 'Footer.PrivacyPolicy' | translate }}
+        </a>
+        <span class="text-border dark:text-border-dark" aria-hidden="true">·</span>
+        <a
+          [routerLink]="i18n.legalRoute('cookies')"
+          class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+          {{ 'Footer.CookiesPolicy' | translate }}
+        </a>
+        <span class="text-border dark:text-border-dark" aria-hidden="true">·</span>
+        <button
+          type="button"
+          (click)="openCookiePreferences()"
+          class="hover:text-accent dark:hover:text-accent-dark transition-colors underline-offset-2 hover:underline">
+          {{ 'Footer.CookieSettings' | translate }}
+        </button>
+      </nav>
+    </div>
   </div>
 </footer>

@@ -233,5 +233,48 @@
     "CookiesTitle": "Cookies Policy",
     "LegalNoticeBadge": "Legal Notice (LSSI-CE)",
     "LegalNoticeTitle": "Legal Notice"
+  },
+  "NavHome": "Home",
+  "NavPortfolio": "Portfolio",
+  "NavPillarsLabel": "Main areas",
+  "NavOnThisPage": "On this page",
+  "NavServicesBenefits": "What's included",
+  "NavServicesQuote": "Request quote",
+  "NavServicesProcess": "How I work",
+  "NavServicesFaq": "FAQ",
+  "PortfolioServicesHint": "Looking to commission a custom website for your business?",
+  "CustomWebBenefitsTitle": "Software engineering focused on real outcomes",
+  "CustomWebPortfolioCrossLinkText": "Looking for my technical CV as a Senior Full-Stack .NET & Angular Engineer?",
+  "CustomWebPortfolioCrossLinkCta": "View engineering portfolio",
+  "Hub": {
+    "Eyebrow": "Software Engineering · Portfolio & Custom Web Studio",
+    "Subtitle": "This site brings together my two core pillars: my engineering portfolio as a Senior Full-Stack .NET Developer and my independent custom website development service for businesses and founders.",
+    "MetaLocation": "Novelda (Alicante), Spain",
+    "MetaExperience": "6+ years across NL · DE · ES",
+    "MetaMode": "In-Person & 100% Remote",
+    "ChooseEyebrow": "Two dedicated spaces",
+    "ChooseTitle": "What brings you here today?",
+    "ChooseHint": "Jump straight into the area tailored to your goal.",
+    "Portfolio": {
+      "Tag": "Technical Profile",
+      "Audience": "Recruiters · CTOs · Teams",
+      "Title": "Senior Full-Stack .NET Portfolio",
+      "Description": "My engineering career, core stack, enterprise architecture experience, and international track record across the Netherlands, Germany, and Spain.",
+      "Point1": "C#, .NET 10, Clean Architecture, CQRS & microservices",
+      "Point2": "Track record at TUI, Petrofac, Formel D & GTT",
+      "Point3": "Featured projects and direct technical contact",
+      "Cta": "Explore portfolio"
+    },
+    "Services": {
+      "Tag": "Clients & Businesses",
+      "Audience": "SMEs · Founders · Brands",
+      "Title": "Request a Custom Website",
+      "Description": "Fast, modern, SEO-ready websites engineered from scratch with direct communication and transparent fixed-scope pricing.",
+      "Point1": "Landing pages, corporate websites, e-commerce & web apps",
+      "Point2": "Technical SEO and Core Web Vitals built in from day one",
+      "Point3": "In-person in Novelda/Alicante and 100% remote worldwide",
+      "Cta": "Request my website"
+    },
+    "BottomNote": "Direct communication with no middlemen — whether you are hiring for senior .NET engineering or commissioning a custom website."
   }
 }

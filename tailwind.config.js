@@ -56,6 +56,10 @@ module.exports = {
           900: 'oklch(0.15 0.01 65 / <alpha-value>)',
           950: 'oklch(0.12 0.01 65 / <alpha-value>)'
         }
+      },
+      boxShadow: {
+        'editorial': '0 1px 2px oklch(0.18 0.015 65 / 0.05), 0 8px 24px -16px oklch(0.18 0.015 65 / 0.14)',
+        'editorial-lg': '0 2px 6px oklch(0.18 0.015 65 / 0.06), 0 18px 40px -20px oklch(0.18 0.015 65 / 0.22)',
       }
     }
   },
