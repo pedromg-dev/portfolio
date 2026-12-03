@@ -4,14 +4,20 @@
   </div>
   <div bodySection class="flex flex-col gap-12">
     <!-- Editorial Studio Portrait Spread: Overlaid on mobile, left-portrait + right-oriented overlapping text on desktop -->
-    <figure class="about-studio-stage relative min-h-[420px] sm:min-h-[440px] md:min-h-[380px] flex flex-col justify-end md:justify-center">
-      <!-- Portrait Layer -->
-      <img
-        src="assets/images/my-profile-picture.png"
-        alt="Pedro Antonio Moya García"
-        class="pointer-events-none select-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[310px] sm:w-[350px] md:left-0 md:translate-x-0 md:w-[320px] lg:w-[350px] h-auto object-contain grayscale-[10%] contrast-[1.06]"
-        loading="lazy"
-        decoding="async" />
+    <figure appScrollReveal class="about-studio-stage relative min-h-[420px] sm:min-h-[440px] md:min-h-[380px] flex flex-col justify-end md:justify-center">
+      <!-- Parallax Portrait Layer -->
+      <div
+        [appParallax]="0.16"
+        [parallaxScale]="1.06"
+        [parallaxMax]="24"
+        class="pointer-events-none select-none absolute inset-0 flex items-end justify-center md:justify-start">
+        <img
+          src="assets/images/my-profile-picture.png"
+          alt="Pedro Antonio Moya García"
+          class="w-[310px] sm:w-[350px] md:w-[320px] lg:w-[350px] h-auto object-contain grayscale-[10%] contrast-[1.06]"
+          loading="lazy"
+          decoding="async" />
+      </div>
 
       <!-- Atmospheric Scrim -->
       <div class="about-studio-scrim pointer-events-none absolute inset-0" aria-hidden="true"></div>

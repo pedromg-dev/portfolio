@@ -36,6 +36,8 @@ import { CustomWebsitesComponent } from './custom-websites/custom-websites.compo
 import { CookieBannerComponent } from './components/cookie-banner/cookie-banner.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { LegalComponent } from './legal/legal.component';
+import { ParallaxDirective } from './directives/parallax.directive';
+import { ScrollRevealDirective } from './directives/scroll-reveal.directive';
 
 //Use this route in hosting (Production)
 // export function HttpLoaderFactory(http: HttpClient) {
@@ -76,6 +78,8 @@ export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
     CookieBannerComponent,
     FooterComponent,
     LegalComponent,
+    ParallaxDirective,
+    ScrollRevealDirective,
   ],
   imports: [
     BrowserModule,

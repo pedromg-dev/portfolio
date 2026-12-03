@@ -170,12 +170,26 @@ body::-webkit-scrollbar {
   animation: ruleDraw 850ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
 }
 
+/* Smooth Scroll-Triggered Editorial Reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1), transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-up,
-  .rule-animated {
+  .rule-animated,
+  .scroll-reveal {
     opacity: 1 !important;
     animation: none !important;
     transform: none !important;
+    transition: none !important;
   }
 }
 
