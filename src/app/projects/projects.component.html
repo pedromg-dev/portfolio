@@ -6,7 +6,7 @@
     <div class="divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
 
       <!-- 01. KAIA — Crecer en Conexión -->
-      <article appScrollReveal class="py-10 flex flex-col gap-5">
+      <article appScrollReveal appScrollFocus class="py-10 flex flex-col gap-5">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
           <span class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
             01 · {{ 'ProjectKaiaBadge' | translate }}
@@ -31,22 +31,23 @@
           </a>
         </h3>
 
-        <!-- Parallax Website Preview Frame (zero rounded card, crisp 1px architectural frame) -->
-        <a
-          href="https://www.kaiacrecerenconexion.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group block relative w-full aspect-[16/9] overflow-hidden border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated">
+        <!-- Parallax Website Preview Frame (zero rounded card, crisp 1px architectural frame, click to lightbox) -->
+        <button
+          type="button"
+          (click)="openProjectLightbox(0)"
+          [appEditorialCursor]="('LightboxExpand' | translate) + ' ↗'"
+          [attr.aria-label]="('LightboxExpand' | translate) + ' · ' + ('ProjectKaiaTitle' | translate)"
+          class="editorial-media-frame group block relative w-full aspect-[16/9] overflow-hidden border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated text-left">
           <img
             src="assets/images/project-kaia.png"
             alt="KAIA — Crecer en Conexión (kaiacrecerenconexion.com)"
             [appParallax]="0.18"
             [parallaxScale]="1.12"
             [parallaxMax]="28"
-            class="w-full h-full object-cover object-top transition-opacity duration-300 group-hover:opacity-95"
+            class="w-full h-full object-cover object-top"
             loading="lazy"
             decoding="async" />
-        </a>
+        </button>
 
         <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-2xl">
           {{ 'ProjectKaiaDescription' | translate }}
@@ -58,7 +59,7 @@
       </article>
 
       <!-- 02. Novelda Tech -->
-      <article appScrollReveal class="py-10 flex flex-col gap-5">
+      <article appScrollReveal appScrollFocus class="py-10 flex flex-col gap-5">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
           <span class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
             02 · {{ 'ProjectTechNoveldaBadge' | translate }}
@@ -83,22 +84,23 @@
           </a>
         </h3>
 
-        <!-- Parallax Website Preview Frame -->
-        <a
-          href="https://tech.novelda.es"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group block relative w-full aspect-[16/9] overflow-hidden border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated">
+        <!-- Parallax Website Preview Frame (click to lightbox) -->
+        <button
+          type="button"
+          (click)="openProjectLightbox(1)"
+          [appEditorialCursor]="('LightboxExpand' | translate) + ' ↗'"
+          [attr.aria-label]="('LightboxExpand' | translate) + ' · ' + ('ProjectTechNoveldaTitle' | translate)"
+          class="editorial-media-frame group block relative w-full aspect-[16/9] overflow-hidden border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated text-left">
           <img
             src="assets/images/project-tech-novelda.png"
             alt="Novelda Tech 2026 (tech.novelda.es)"
             [appParallax]="0.18"
             [parallaxScale]="1.12"
             [parallaxMax]="28"
-            class="w-full h-full object-cover object-top transition-opacity duration-300 group-hover:opacity-95"
+            class="w-full h-full object-cover object-top"
             loading="lazy"
             decoding="async" />
-        </a>
+        </button>
 
         <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-2xl">
           {{ 'ProjectTechNoveldaDescription' | translate }}
@@ -110,7 +112,7 @@
       </article>
 
       <!-- 03. Plataforma N1+ -->
-      <article appScrollReveal class="py-10 flex flex-col gap-4">
+      <article appScrollReveal appScrollFocus class="py-10 flex flex-col gap-4">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <span class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
             03 · {{ 'ProjectN1Badge' | translate }}
@@ -129,7 +131,7 @@
       </article>
 
       <!-- 04. Foodapet -->
-      <article appScrollReveal class="py-10 flex flex-col gap-4">
+      <article appScrollReveal appScrollFocus class="py-10 flex flex-col gap-4">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <span class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
             04 · {{ 'ProjectFoodapetBadge' | translate }}

@@ -4,6 +4,20 @@
   </div>
   <div bodySection>
     <form [formGroup]="contactForm" (ngSubmit)="onSubmit($event)" class="flex flex-col gap-10" novalidate>
+      <!-- Minimalist Compose Header Strip (Gabriel Valdivia-inspired, 0px Swiss 1px rule) -->
+      <div class="pb-4 rule-b flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs">
+          <span class="uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">{{ 'ContactComposeTo' | translate }}</span>
+          <span class="text-ink dark:text-ink-dark font-medium">Pedro Antonio Moya García · pedromg.dev</span>
+        </div>
+        <button
+          type="button"
+          (click)="copyContactUrl()"
+          class="font-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 border border-border-strong dark:border-border-dark-strong text-ink-muted dark:text-ink-dark-muted hover:border-accent hover:text-accent dark:hover:border-accent-dark dark:hover:text-accent-dark transition-colors">
+          {{ copiedContactLink ? ('CopiedLabel' | translate) + ' ✓' : ('CopyUrlLabel' | translate) }}
+        </button>
+      </div>
+
       <!-- Gemini AI Email Draft Assistant (Zero card, clean 1px ruled strip) -->
       <div class="pb-8 rule-b flex flex-col gap-4">
         <div class="flex items-baseline justify-between gap-2">

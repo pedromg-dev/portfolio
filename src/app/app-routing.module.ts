@@ -1,5 +1,14 @@
 import { inject, NgModule } from '@angular/core';
-import { CanActivateFn, Router, RouterModule, Routes } from '@angular/router';
+import {
+  CanActivateFn,
+  provideRouter,
+  Router,
+  RouterModule,
+  Routes,
+  withEnabledBlockingInitialNavigation,
+  withInMemoryScrolling,
+  withViewTransitions
+} from '@angular/router';
 import { detectLang, getServicesSlug, isLang } from './i18n.service';
 import { LandingHubComponent } from './landing-hub/landing-hub.component';
 import { HomeComponent } from './home/home.component';
@@ -43,11 +52,13 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [
-    RouterModule.forRoot(routes, {
-      initialNavigation: 'enabledBlocking',
-      scrollPositionRestoration: 'top'
-    })
+  providers: [
+    provideRouter(
+      routes,
+      withEnabledBlockingInitialNavigation(),
+      withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+      withViewTransitions({ skipInitialTransition: true })
+    )
   ],
   exports: [RouterModule]
 })

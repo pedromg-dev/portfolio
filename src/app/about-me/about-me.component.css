@@ -48,3 +48,17 @@
     );
   }
 }
+
+.about-studio-spotlight {
+  opacity: 0;
+  transition: opacity 320ms ease;
+  background: radial-gradient(
+    260px circle at var(--spot-x, 30%) var(--spot-y, 40%),
+    oklch(0.95 0.02 75 / 0.14),
+    transparent 70%
+  );
+}
+
+.about-studio-stage.is-lit .about-studio-spotlight {
+  opacity: 1;
+}

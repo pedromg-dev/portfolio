@@ -134,10 +134,14 @@ body::-webkit-scrollbar {
 }
 
 /* Orchestrated Page Load Reveals (CSS-only) */
+:root {
+  --ease-editorial: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 @keyframes editorialRise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -156,30 +160,116 @@ body::-webkit-scrollbar {
 
 .reveal-up {
   opacity: 0;
-  animation: editorialRise 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: editorialRise 540ms var(--ease-editorial) forwards;
 }
 
-.reveal-d1 { animation-delay: 70ms; }
-.reveal-d2 { animation-delay: 150ms; }
-.reveal-d3 { animation-delay: 240ms; }
-.reveal-d4 { animation-delay: 330ms; }
-.reveal-d5 { animation-delay: 420ms; }
+.reveal-d1 { animation-delay: 60ms; }
+.reveal-d2 { animation-delay: 130ms; }
+.reveal-d3 { animation-delay: 200ms; }
+.reveal-d4 { animation-delay: 270ms; }
+.reveal-d5 { animation-delay: 340ms; }
 
 .rule-animated {
   transform-origin: left center;
-  animation: ruleDraw 850ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+  animation: ruleDraw 760ms var(--ease-editorial) 100ms both;
 }
 
 /* Smooth Scroll-Triggered Editorial Reveal */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1), transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(16px);
+  transition: opacity 560ms var(--ease-editorial), transform 620ms var(--ease-editorial);
 }
 
 .scroll-reveal.is-revealed {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Exponential Edge Fade Masks (Gabriel Valdivia-inspired) */
+.edge-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 4%,
+    black 11%,
+    black 89%,
+    rgba(0, 0, 0, 0.45) 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 4%,
+    black 11%,
+    black 89%,
+    rgba(0, 0, 0, 0.45) 96%,
+    transparent 100%
+  );
+}
+
+/* Custom Editorial Pointer Badge (Desktop fine-pointer only) */
+.has-editorial-cursor,
+.has-editorial-cursor * {
+  cursor: none !important;
+}
+
+.editorial-cursor-badge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  padding: 0.45rem 0.8rem;
+  background-color: var(--ink-primary);
+  color: var(--bg-canvas);
+  border: 1px solid var(--rule-strong);
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 180ms ease-out;
+}
+
+.editorial-cursor-badge.is-visible {
+  opacity: 1;
+}
+
+/* Editorial Media Frame Hover Physics */
+.editorial-media-frame {
+  transition: border-color 240ms ease, transform 560ms var(--ease-editorial);
+}
+
+.editorial-media-frame:hover {
+  border-color: var(--rule-strong);
+}
+
+.editorial-media-frame img {
+  transition: transform 560ms var(--ease-editorial), opacity 260ms ease;
+}
+
+.editorial-media-frame:hover img {
+  opacity: 0.96;
+}
+
+/* Native View Transitions API Continuity */
+.vt-masthead-title {
+  view-transition-name: masthead-title;
+}
+
+::view-transition-group(masthead-title) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -190,6 +280,12 @@ body::-webkit-scrollbar {
     animation: none !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
   }
 }
 
@@ -298,6 +394,97 @@ body::-webkit-scrollbar {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--masthead-rule);
+}
+
+/* Desktop Scroll-Morphing Masthead (Gabriel Valdivia-inspired, 0px Swiss geometry) */
+.masthead-row {
+  min-height: 60px;
+  transition: min-height 240ms var(--ease-editorial);
+}
+
+.pt-sidebar.is-scrolled .masthead-row {
+  min-height: 52px;
+}
+
+.desktop-inline-links {
+  transition: opacity 200ms ease-out, transform 240ms var(--ease-editorial);
+  transform-origin: center;
+}
+
+.desktop-inline-links.is-collapsed {
+  opacity: 0;
+  transform: scale(0.88) translateY(-4px);
+  pointer-events: none;
+}
+
+.desktop-compact-toggle {
+  opacity: 0;
+  transform: scale(0.86);
+  pointer-events: none;
+  background-color: var(--masthead-bg);
+  transition: opacity 200ms ease-out, transform 280ms var(--ease-editorial), border-color 180ms ease;
+}
+
+.desktop-compact-toggle.is-visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.compact-bars {
+  position: relative;
+  width: 14px;
+  height: 10px;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.compact-bar {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transition: transform 280ms var(--ease-editorial);
+}
+
+.desktop-compact-toggle.is-open .compact-bar-top {
+  transform: translateY(4.25px) rotate(45deg);
+}
+
+.desktop-compact-toggle.is-open .compact-bar-bottom {
+  transform: translateY(-4.25px) rotate(-45deg);
+}
+
+.desktop-subnav-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 260ms var(--ease-editorial), opacity 200ms ease-out;
+}
+
+.desktop-subnav-collapse.is-collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.compact-popover {
+  background-color: var(--masthead-bg);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--rule-strong);
+  animation: popoverIn 220ms var(--ease-editorial) both;
 }
 
 /* Portrait subtle architectural framing */

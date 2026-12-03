@@ -292,5 +292,19 @@
       "Cta": "Solicitar página web"
     },
     "BottomNote": "Trato directo sin intermediarios, tanto para oportunidades de ingeniería senior como para el desarrollo integral de tu página web."
+  },
+  "NavIndex": "Índice",
+  "NavServicesWork": "Trabajos",
+  "LightboxExpand": "Ampliar",
+  "ContactComposeTo": "Para",
+  "CopyUrlLabel": "Copiar enlace",
+  "CopiedLabel": "Copiado",
+  "Showcase": {
+    "Eyebrow": "Trabajos Recientes",
+    "Title": "Webs reales diseñadas y desarrolladas a medida",
+    "NoveldaSlide1": "Portada editorial, registro de asistentes y arquitectura visual clara para el evento tecnológico de Novelda.",
+    "NoveldaSlide2": "Bloques de programa, modo claro/oscuro y experiencia optimizada tanto en escritorio como en móvil.",
+    "KaiaSlide1": "Identidad digital cálida, presentación clara de servicios y navegación intuitiva orientada a conversión.",
+    "KaiaSlide2": "Estructura modular con catálogo de servicios, contenido bilingüe y posicionamiento SEO local."
   }
 }

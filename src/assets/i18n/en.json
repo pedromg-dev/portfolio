@@ -292,5 +292,19 @@
       "Cta": "Request my website"
     },
     "BottomNote": "Direct communication with no middlemen — whether you are hiring for senior .NET engineering or commissioning a custom website."
+  },
+  "NavIndex": "Index",
+  "NavServicesWork": "Work",
+  "LightboxExpand": "Expand",
+  "ContactComposeTo": "To",
+  "CopyUrlLabel": "Copy link",
+  "CopiedLabel": "Copied",
+  "Showcase": {
+    "Eyebrow": "Selected Client Work",
+    "Title": "Real websites designed and engineered from scratch",
+    "NoveldaSlide1": "Editorial landing page, attendee registration flow, and clear visual hierarchy for Novelda's tech event.",
+    "NoveldaSlide2": "Structured schedule blocks, light/dark theme support, and responsive craft across desktop and mobile.",
+    "KaiaSlide1": "Warm digital identity, clear service presentation, and conversion-focused navigation.",
+    "KaiaSlide2": "Modular service architecture, bilingual ES/EN content, and built-in local SEO."
   }
 }

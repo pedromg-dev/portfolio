@@ -38,6 +38,9 @@ import { FooterComponent } from './components/footer/footer.component';
 import { LegalComponent } from './legal/legal.component';
 import { ParallaxDirective } from './directives/parallax.directive';
 import { ScrollRevealDirective } from './directives/scroll-reveal.directive';
+import { ScrollFocusDirective } from './directives/scroll-focus.directive';
+import { EditorialCursorDirective } from './directives/editorial-cursor.directive';
+import { MediaLightboxComponent } from './components/media-lightbox/media-lightbox.component';
 
 //Use this route in hosting (Production)
 // export function HttpLoaderFactory(http: HttpClient) {
@@ -80,6 +83,9 @@ export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
     LegalComponent,
     ParallaxDirective,
     ScrollRevealDirective,
+    ScrollFocusDirective,
+    EditorialCursorDirective,
+    MediaLightboxComponent,
   ],
   imports: [
     BrowserModule,

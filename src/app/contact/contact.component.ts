@@ -41,6 +41,7 @@ export class ContactComponent implements OnInit {
   sendEmailError: string = '';
   isGeneratingAI: boolean = false;
   aiError: string = '';
+  copiedContactLink: boolean = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -51,6 +52,19 @@ export class ContactComponent implements OnInit {
 
   ngOnInit(): void {
     this.formLoadedAt = Date.now();
+  }
+
+  copyContactUrl(): void {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText('https://pedromg.dev').then(() => {
+        this.copiedContactLink = true;
+        this.cdr.detectChanges();
+        setTimeout(() => {
+          this.copiedContactLink = false;
+          this.cdr.detectChanges();
+        }, 2000);
+      }).catch(() => {});
+    }
   }
 
   applyQuickPrompt(presetKey: string): void {

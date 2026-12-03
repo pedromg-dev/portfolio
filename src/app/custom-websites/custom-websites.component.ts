@@ -1,10 +1,24 @@
-import { ChangeDetectorRef, Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Inject, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nService } from '../i18n.service';
+import { LightboxItem, LightboxService } from '../services/lightbox.service';
+
+export interface ShowcaseSlide {
+  id: string;
+  projectKey: string;
+  captionKey: string;
+  badgeKey: string;
+  tags: string[];
+  url: string;
+  displayUrl: string;
+  desktopSrc: string;
+  mobileSrc: string;
+  alt: string;
+}
 
 @Component({
   selector: 'app-custom-websites',
@@ -12,7 +26,61 @@ import { I18nService } from '../i18n.service';
   styleUrl: './custom-websites.component.css'
 })
 export class CustomWebsitesComponent implements OnInit {
+  @ViewChild('showcaseTrack') showcaseTrack?: ElementRef<HTMLDivElement>;
+
   formLoadedAt: number = Date.now();
+  activeSlideIndex: number = 0;
+
+  readonly showcaseSlides: ShowcaseSlide[] = [
+    {
+      id: 'tech-novelda-1',
+      projectKey: 'ProjectTechNoveldaTitle',
+      captionKey: 'Showcase.NoveldaSlide1',
+      badgeKey: 'ProjectTechNoveldaBadge',
+      tags: ['WordPress', 'Reservas', 'SEO Local'],
+      url: 'https://tech.novelda.es',
+      displayUrl: 'tech.novelda.es',
+      desktopSrc: 'assets/images/showcase/tech-novelda-desktop-1.png',
+      mobileSrc: 'assets/images/showcase/tech-novelda-mobile-1.png',
+      alt: 'Novelda Tech 2026 — Vista principal'
+    },
+    {
+      id: 'tech-novelda-2',
+      projectKey: 'ProjectTechNoveldaTitle',
+      captionKey: 'Showcase.NoveldaSlide2',
+      badgeKey: 'ProjectTechNoveldaBadge',
+      tags: ['Modo Oscuro', 'Agenda', 'Responsive'],
+      url: 'https://tech.novelda.es',
+      displayUrl: 'tech.novelda.es',
+      desktopSrc: 'assets/images/showcase/tech-novelda-desktop-2.png',
+      mobileSrc: 'assets/images/showcase/tech-novelda-mobile-2.png',
+      alt: 'Novelda Tech 2026 — Secciones y programa'
+    },
+    {
+      id: 'kaia-1',
+      projectKey: 'ProjectKaiaTitle',
+      captionKey: 'Showcase.KaiaSlide1',
+      badgeKey: 'ProjectKaiaBadge',
+      tags: ['Web Corporativa', 'E-Commerce', 'ES / EN'],
+      url: 'https://www.kaiacrecerenconexion.com',
+      displayUrl: 'kaiacrecerenconexion.com',
+      desktopSrc: 'assets/images/showcase/kaia-desktop-1.png',
+      mobileSrc: 'assets/images/showcase/kaia-mobile-1.png',
+      alt: 'KAIA — Crecer en Conexión — Vista principal'
+    },
+    {
+      id: 'kaia-2',
+      projectKey: 'ProjectKaiaTitle',
+      captionKey: 'Showcase.KaiaSlide2',
+      badgeKey: 'ProjectKaiaBadge',
+      tags: ['Diseño a Medida', 'SEO Local', 'Conversión'],
+      url: 'https://www.kaiacrecerenconexion.com',
+      displayUrl: 'kaiacrecerenconexion.com',
+      desktopSrc: 'assets/images/showcase/kaia-desktop-2.png',
+      mobileSrc: 'assets/images/showcase/kaia-mobile-2.png',
+      alt: 'KAIA — Crecer en Conexión — Servicios y catálogo'
+    }
+  ];
 
   requestForm: FormGroup = this.fb.group({
     projectType: ['business', Validators.required],
@@ -34,6 +102,7 @@ export class CustomWebsitesComponent implements OnInit {
     private http: HttpClient,
     public translate: TranslateService,
     public i18n: I18nService,
+    private lightbox: LightboxService,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
     @Inject(PLATFORM_ID) private platformId: object
@@ -44,6 +113,75 @@ export class CustomWebsitesComponent implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
+  }
+
+  get formattedSlideIndex(): string {
+    return String(this.activeSlideIndex + 1).padStart(2, '0');
+  }
+
+  get formattedSlideTotal(): string {
+    return String(this.showcaseSlides.length).padStart(2, '0');
+  }
+
+  onShowcaseScroll(): void {
+    const track = this.showcaseTrack?.nativeElement;
+    if (!track) {
+      return;
+    }
+    const slides = track.querySelectorAll<HTMLElement>('.showcase-slide');
+    if (!slides.length) {
+      return;
+    }
+    const trackCenter = track.scrollLeft + track.clientWidth * 0.5;
+    let closestIdx = 0;
+    let closestDist = Number.POSITIVE_INFINITY;
+
+    slides.forEach((slide, idx) => {
+      const slideCenter = slide.offsetLeft + slide.offsetWidth * 0.5;
+      const dist = Math.abs(slideCenter - trackCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = idx;
+      }
+    });
+
+    if (closestIdx !== this.activeSlideIndex) {
+      this.activeSlideIndex = closestIdx;
+    }
+  }
+
+  scrollToShowcaseSlide(index: number): void {
+    const track = this.showcaseTrack?.nativeElement;
+    if (!track) {
+      return;
+    }
+    const bounded = Math.max(0, Math.min(this.showcaseSlides.length - 1, index));
+    const slides = track.querySelectorAll<HTMLElement>('.showcase-slide');
+    const target = slides[bounded];
+    if (!target) {
+      return;
+    }
+    const left = target.offsetLeft - (track.clientWidth - target.offsetWidth) * 0.5;
+    track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    this.activeSlideIndex = bounded;
+  }
+
+  stepShowcase(delta: number): void {
+    const next = (this.activeSlideIndex + delta + this.showcaseSlides.length) % this.showcaseSlides.length;
+    this.scrollToShowcaseSlide(next);
+  }
+
+  openShowcaseLightbox(startIndex: number): void {
+    const items: LightboxItem[] = this.showcaseSlides.map((slide) => ({
+      src: slide.desktopSrc,
+      mobileSrc: slide.mobileSrc,
+      alt: slide.alt,
+      title: this.translate.instant(slide.projectKey),
+      subtitle: this.translate.instant(slide.captionKey),
+      href: slide.url,
+      hrefLabel: this.translate.instant('VisitWebsite')
+    }));
+    this.lightbox.open(items, startIndex);
   }
 
   setProjectType(type: string): void {

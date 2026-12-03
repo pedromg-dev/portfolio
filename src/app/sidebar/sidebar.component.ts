@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -9,7 +9,7 @@ import { SeoService } from '../seo.service';
 export type ActiveArea = 'hub' | 'portfolio' | 'services' | 'legal';
 
 const PORTFOLIO_SECTIONS = ['about-me', 'skills', 'work-experience', 'projects', 'contact'];
-const SERVICES_SECTIONS = ['servicios-beneficios', 'solicitud', 'proceso', 'faq'];
+const SERVICES_SECTIONS = ['trabajos', 'servicios-beneficios', 'solicitud', 'proceso', 'faq'];
 
 @Component({
   selector: 'app-sidebar',
@@ -18,6 +18,7 @@ const SERVICES_SECTIONS = ['servicios-beneficios', 'solicitud', 'proceso', 'faq'
 })
 export class SidebarComponent implements OnInit, OnDestroy {
   isOpen: boolean = false;
+  isCompactMenuOpen: boolean = false;
   isScrolled: boolean = false;
   activeArea: ActiveArea = 'hub';
   activeSection: string = '';
@@ -43,6 +44,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe(() => {
         this.isOpen = false;
+        this.isCompactMenuOpen = false;
         this.activeSection = '';
         this.syncActiveArea();
         this.cdr.markForCheck();
@@ -55,7 +57,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.isScrolled = window.scrollY > 30;
+    this.isScrolled = window.scrollY > 64;
     this.updateActiveSectionFromScroll();
 
     this.ngZone.runOutsideAngular(() => {
@@ -63,7 +65,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
       const onScroll = () => {
         if (!ticking) {
           window.requestAnimationFrame(() => {
-            const nextScrolled = this.isScrolled ? window.scrollY > 16 : window.scrollY > 36;
+            const nextScrolled = this.isScrolled ? window.scrollY > 36 : window.scrollY > 72;
             const prevSection = this.activeSection;
 
             if (Date.now() >= this.scrollSpyLockUntil) {
@@ -72,6 +74,9 @@ export class SidebarComponent implements OnInit, OnDestroy {
 
             if (this.isScrolled !== nextScrolled || prevSection !== this.activeSection) {
               this.isScrolled = nextScrolled;
+              if (!nextScrolled && this.isCompactMenuOpen) {
+                this.isCompactMenuOpen = false;
+              }
               this.cdr.detectChanges();
             }
             ticking = false;
@@ -90,16 +95,30 @@ export class SidebarComponent implements OnInit, OnDestroy {
     this.routerSub?.unsubscribe();
   }
 
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.isCompactMenuOpen || this.isOpen) {
+      this.isCompactMenuOpen = false;
+      this.isOpen = false;
+    }
+  }
+
   toggleMenu(): void {
     this.isOpen = !this.isOpen;
   }
 
+  toggleCompactMenu(): void {
+    this.isCompactMenuOpen = !this.isCompactMenuOpen;
+  }
+
   closeMenu(): void {
     this.isOpen = false;
+    this.isCompactMenuOpen = false;
   }
 
   scrollToSection(sectionId: string): void {
     this.isOpen = false;
+    this.isCompactMenuOpen = false;
     this.activeSection = sectionId;
     this.scrollSpyLockUntil = Date.now() + 700;
 

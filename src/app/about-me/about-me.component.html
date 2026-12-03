@@ -4,7 +4,16 @@
   </div>
   <div bodySection class="flex flex-col gap-12">
     <!-- Editorial Studio Portrait Spread: Overlaid on mobile, left-portrait + right-oriented overlapping text on desktop -->
-    <figure appScrollReveal class="about-studio-stage relative min-h-[420px] sm:min-h-[440px] md:min-h-[380px] flex flex-col justify-end md:justify-center">
+    <figure
+      appScrollReveal
+      (mousemove)="onStageMove($event)"
+      (mouseleave)="onStageLeave($event)"
+      (click)="openPortraitLightbox()"
+      [appEditorialCursor]="('LightboxExpand' | translate) + ' ↗'"
+      class="about-studio-stage relative min-h-[420px] sm:min-h-[440px] md:min-h-[380px] flex flex-col justify-end md:justify-center cursor-pointer">
+      <!-- Subtle pointer-tracked editorial studio light -->
+      <div class="about-studio-spotlight pointer-events-none absolute inset-0 z-[5]" aria-hidden="true"></div>
+
       <!-- Parallax Portrait Layer -->
       <div
         [appParallax]="0.16"

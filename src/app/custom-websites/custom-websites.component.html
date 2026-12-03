@@ -37,6 +37,129 @@
     </div>
   </header>
 
+  <!-- Full-Bleed Showcase Carousel (Gabriel Valdivia-inspired scroll-snap strip, desktop + mobile captures) -->
+  <section id="trabajos" class="py-12 sm:py-16 rule-t" aria-labelledby="services-showcase-heading">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8 sm:mb-10">
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">
+          00 · {{ 'Showcase.Eyebrow' | translate }}
+        </span>
+        <h2 id="services-showcase-heading" class="font-serif font-normal text-3xl sm:text-5xl leading-[1.04] tracking-[-0.015em] text-ink dark:text-ink-dark">
+          {{ 'Showcase.Title' | translate }}
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted mr-2">
+          {{ formattedSlideIndex }} / {{ formattedSlideTotal }}
+        </span>
+        <button
+          type="button"
+          (click)="stepShowcase(-1)"
+          aria-label="Anterior proyecto"
+          class="showcase-arrow w-10 h-10 inline-flex items-center justify-center border border-border-strong dark:border-border-dark-strong font-mono text-sm text-ink dark:text-ink-dark hover:border-accent hover:text-accent dark:hover:border-accent-dark dark:hover:text-accent-dark transition-colors">
+          ←
+        </button>
+        <button
+          type="button"
+          (click)="stepShowcase(1)"
+          aria-label="Siguiente proyecto"
+          class="showcase-arrow w-10 h-10 inline-flex items-center justify-center border border-border-strong dark:border-border-dark-strong font-mono text-sm text-ink dark:text-ink-dark hover:border-accent hover:text-accent dark:hover:border-accent-dark dark:hover:text-accent-dark transition-colors">
+          →
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-bleed viewport strip -->
+    <div class="showcase-viewport">
+      <div
+        #showcaseTrack
+        (scroll)="onShowcaseScroll()"
+        class="showcase-track flex items-stretch gap-5 sm:gap-8 overflow-x-auto pb-2"
+        tabindex="0"
+        aria-label="Carrusel de proyectos realizados">
+        @for (slide of showcaseSlides; track slide.id; let idx = $index) {
+          <article class="showcase-slide shrink-0 flex flex-col">
+            <button
+              type="button"
+              (click)="openShowcaseLightbox(idx)"
+              [appEditorialCursor]="('LightboxExpand' | translate) + ' ↗'"
+              [attr.aria-label]="('LightboxExpand' | translate) + ' · ' + (slide.projectKey | translate)"
+              class="showcase-frame editorial-media-frame group relative w-full overflow-hidden border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated text-left">
+              <picture class="block w-full h-full">
+                <source media="(max-width: 767px)" [srcset]="slide.mobileSrc" />
+                <img
+                  [src]="slide.desktopSrc"
+                  [alt]="slide.alt"
+                  class="w-full h-full object-cover object-top"
+                  loading="lazy"
+                  decoding="async" />
+              </picture>
+
+              <!-- Editorial bottom scrim overlay -->
+              <div class="showcase-scrim pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+              <!-- Top-left slide marker -->
+              <div class="pointer-events-none absolute top-4 inset-x-5 flex items-center justify-between gap-2 z-10">
+                <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] px-2.5 py-1 bg-surface-dark/80 text-ink-dark border border-white/15 backdrop-blur-md">
+                  0{{ idx + 1 }} · {{ slide.displayUrl }}
+                </span>
+              </div>
+
+              <!-- Bottom metadata overlay (Gabriel Valdivia strip style, 0px Swiss geometry) -->
+              <div class="absolute bottom-0 inset-x-0 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 z-10">
+                <div class="flex flex-col gap-1.5 max-w-xl">
+                  <h3 class="font-serif font-normal text-2xl sm:text-3xl lg:text-4xl leading-[1.06] text-white">
+                    {{ slide.projectKey | translate }}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
+                    {{ slide.captionKey | translate }}
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  @for (tag of slide.tags; track tag) {
+                    <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] px-2.5 py-1 bg-white/10 text-white/95 border border-white/20 backdrop-blur-md">
+                      {{ tag }}
+                    </span>
+                  }
+                </div>
+              </div>
+            </button>
+
+            <!-- Crisp architectural footer row below each slide -->
+            <div class="pt-3 flex items-center justify-between gap-4">
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted">
+                {{ slide.badgeKey | translate }}
+              </span>
+              <a
+                [href]="slide.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="swiss-link font-mono text-[11px] uppercase tracking-[0.14em] text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark">
+                <span>{{ 'VisitWebsite' | translate }}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+
+    <!-- Minimalist 1px Progress Bar Segments -->
+    <div class="mt-6 flex items-center gap-2">
+      @for (slide of showcaseSlides; track slide.id; let idx = $index) {
+        <button
+          type="button"
+          (click)="scrollToShowcaseSlide(idx)"
+          [attr.aria-label]="'Slide ' + (idx + 1)"
+          class="h-[2px] flex-1 transition-colors duration-300"
+          [ngClass]="activeSlideIndex === idx ? 'bg-accent dark:bg-accent-dark' : 'bg-border dark:bg-border-dark hover:bg-border-strong dark:hover:bg-border-dark-strong'">
+        </button>
+      }
+    </div>
+  </section>
+
   <!-- Section 01: Value Proposition (Asymmetric 2-col, zero cards) -->
   <section id="servicios-beneficios" class="py-16 sm:py-24 rule-t" aria-labelledby="services-benefits-heading">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -48,7 +171,7 @@
       </div>
 
       <div appScrollReveal class="lg:col-span-8 divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
-        <article class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+        <article appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
           <span class="sm:col-span-2 font-serif italic text-3xl text-accent dark:text-accent-dark">01</span>
           <div class="sm:col-span-10 flex flex-col gap-2">
             <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebFeature1Title' | translate }}</h3>
@@ -56,7 +179,7 @@
           </div>
         </article>
 
-        <article class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+        <article appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
           <span class="sm:col-span-2 font-serif italic text-3xl text-accent dark:text-accent-dark">02</span>
           <div class="sm:col-span-10 flex flex-col gap-2">
             <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebFeature2Title' | translate }}</h3>
@@ -64,7 +187,7 @@
           </div>
         </article>
 
-        <article class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+        <article appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
           <span class="sm:col-span-2 font-serif italic text-3xl text-accent dark:text-accent-dark">03</span>
           <div class="sm:col-span-10 flex flex-col gap-2">
             <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebFeature3Title' | translate }}</h3>
@@ -72,7 +195,7 @@
           </div>
         </article>
 
-        <article class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+        <article appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
           <span class="sm:col-span-2 font-serif italic text-3xl text-accent dark:text-accent-dark">04</span>
           <div class="sm:col-span-10 flex flex-col gap-2">
             <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebFeature4Title' | translate }}</h3>
@@ -367,7 +490,7 @@
       </div>
 
       <div appScrollReveal class="lg:col-span-8 divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
-        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+        <div appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
           <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 01</span>
           <div class="sm:col-span-10 flex flex-col gap-2">
             <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep1Title' | translate }}</h3>
@@ -375,7 +498,7 @@
           </div>
         </div>
 
-        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+        <div appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
           <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 02</span>
           <div class="sm:col-span-10 flex flex-col gap-2">
             <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep2Title' | translate }}</h3>
@@ -383,7 +506,7 @@
           </div>
         </div>
 
-        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+        <div appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
           <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 03</span>
           <div class="sm:col-span-10 flex flex-col gap-2">
             <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep3Title' | translate }}</h3>
@@ -391,7 +514,7 @@
           </div>
         </div>
 
-        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+        <div appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
           <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 04</span>
           <div class="sm:col-span-10 flex flex-col gap-2">
             <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep4Title' | translate }}</h3>

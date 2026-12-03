@@ -10,7 +10,7 @@
 
     <!-- Pure Typographic Swiss Editorial Masthead (matching Portfolio hero) -->
     <div class="flex flex-col items-start gap-5 sm:gap-6 max-w-4xl">
-      <h1 class="reveal-up reveal-d1 font-serif font-normal text-[3.25rem] sm:text-[5rem] lg:text-[6.5rem] leading-[0.95] tracking-[-0.02em] text-ink dark:text-ink-dark">
+      <h1 class="vt-masthead-title reveal-up reveal-d1 font-serif font-normal text-[3.25rem] sm:text-[5rem] lg:text-[6.5rem] leading-[0.95] tracking-[-0.02em] text-ink dark:text-ink-dark">
         Pedro Antonio<br>
         <span class="italic text-accent dark:text-accent-dark">Moya García</span>
       </h1>
@@ -41,6 +41,7 @@
         [appParallax]="0.07"
         [parallaxMax]="18"
         [parallaxDesktopOnly]="true"
+        [appEditorialCursor]="'01 · ' + ('NavPortfolio' | translate) + ' →'"
         class="hub-column reveal-up reveal-d4 group block py-12 sm:py-16 lg:pr-14 no-underline text-left">
         <div class="flex items-baseline justify-between gap-4 mb-8">
           <span class="font-serif italic text-4xl sm:text-5xl text-ink-subtle/70 dark:text-ink-dark-muted/60 leading-none">
@@ -93,6 +94,7 @@
         [appParallax]="-0.07"
         [parallaxMax]="18"
         [parallaxDesktopOnly]="true"
+        [appEditorialCursor]="'02 · ' + ('NavRequestWebsite' | translate) + ' →'"
         class="hub-column reveal-up reveal-d5 group block py-12 sm:py-16 lg:pl-14 no-underline text-left">
         <div class="flex items-baseline justify-between gap-4 mb-8">
           <span class="font-serif italic text-4xl sm:text-5xl text-accent dark:text-accent-dark leading-none">
