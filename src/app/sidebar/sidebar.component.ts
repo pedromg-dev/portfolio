@@ -17,7 +17,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
 
   constructor(
     public translate: TranslateService,
-    private i18n: I18nService,
+    public i18n: I18nService,
     private router: Router,
     @Inject(DOCUMENT) private document: Document,
     @Inject(PLATFORM_ID) private platformId: object,

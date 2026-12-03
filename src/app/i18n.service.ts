@@ -87,9 +87,22 @@ export class I18nService {
     this.translate.use(lang).subscribe(() => {
       this.document.documentElement.lang = lang;
 
-      const isCustomWeb = this.router.url.includes('custom-websites') ||
-                          this.router.url.includes('solicitar-web') ||
-                          this.router.url.includes('request-website');
+      const path = this.router.url.split(/[?#]/)[0];
+      const isCustomWeb = path.includes('custom-websites') ||
+                          path.includes('solicitar-web') ||
+                          path.includes('request-website');
+      const isLegal = path.includes('aviso-legal') ||
+                      path.includes('legal-notice') ||
+                      path.includes('privacidad') ||
+                      path.includes('privacy-policy') ||
+                      path.includes('cookies');
+
+      if (isLegal) {
+        const cleanPath = path.startsWith('/') ? path : `/${path}`;
+        this.meta.updateTag({ name: 'robots', content: 'noindex, follow' });
+        this.setLink('canonical', `${SITE_URL}${cleanPath}`);
+        return;
+      }
 
       const title = this.translate.instant(isCustomWeb ? 'CustomWebSeoTitle' : 'SeoTitle');
       const description = this.translate.instant(isCustomWeb ? 'CustomWebSeoDescription' : 'SeoDescription');
@@ -97,6 +110,13 @@ export class I18nService {
 
       this.title.setTitle(title);
       this.meta.updateTag({ name: 'description', content: description });
+      this.meta.updateTag({
+        name: 'robots',
+        content: isCustomWeb
+          ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+          : 'index, follow'
+      });
+      this.meta.updateTag({ property: 'og:type', content: isCustomWeb ? 'website' : 'profile' });
       this.meta.updateTag({ property: 'og:title', content: title });
       this.meta.updateTag({ property: 'og:description', content: description });
       this.meta.updateTag({ property: 'og:url', content: url });
@@ -114,7 +134,7 @@ export class I18nService {
         this.setLink('canonical', url);
         this.setLink('alternate', `${SITE_URL}/es`, 'es');
         this.setLink('alternate', `${SITE_URL}/en`, 'en');
-        this.setLink('alternate', SITE_URL + '/', 'x-default');
+        this.setLink('alternate', `${SITE_URL}/en`, 'x-default');
       }
     });
   }

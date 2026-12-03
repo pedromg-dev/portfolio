@@ -21,8 +21,8 @@ const routes: Routes = [
     children: [
       { path: '', component: HomeComponent, pathMatch: 'full' },
       { path: 'custom-websites', component: CustomWebsitesComponent },
-      { path: 'solicitar-web', component: CustomWebsitesComponent },
-      { path: 'request-website', component: CustomWebsitesComponent },
+      { path: 'solicitar-web', redirectTo: 'custom-websites', pathMatch: 'full' },
+      { path: 'request-website', redirectTo: 'custom-websites', pathMatch: 'full' },
       { path: 'aviso-legal', component: LegalComponent },
       { path: 'legal-notice', component: LegalComponent },
       { path: 'privacidad', component: LegalComponent },
