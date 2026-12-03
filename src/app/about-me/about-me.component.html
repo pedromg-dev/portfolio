@@ -3,11 +3,45 @@
     <h2>{{ 'AboutMe' | translate }}</h2>
   </div>
   <div bodySection class="flex flex-col gap-12">
-    <div class="flex flex-col gap-5 text-base sm:text-lg leading-[1.75] text-ink-muted dark:text-ink-dark-muted">
-      <p>{{ 'AboutMeContentLine1' | translate }}</p>
+    <!-- Editorial Studio Portrait Spread: Overlaid on mobile, left-portrait + right-oriented overlapping text on desktop -->
+    <figure class="about-studio-stage relative min-h-[420px] sm:min-h-[440px] md:min-h-[380px] flex flex-col justify-end md:justify-center">
+      <!-- Portrait Layer -->
+      <img
+        src="assets/images/my-profile-picture.png"
+        alt="Pedro Antonio Moya García"
+        class="pointer-events-none select-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[310px] sm:w-[350px] md:left-0 md:translate-x-0 md:w-[320px] lg:w-[350px] h-auto object-contain grayscale-[10%] contrast-[1.06]"
+        loading="lazy"
+        decoding="async" />
+
+      <!-- Atmospheric Scrim -->
+      <div class="about-studio-scrim pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      <!-- Top-left editorial marker (like magazine slide indicator) -->
+      <div class="relative z-10 flex items-center justify-between px-6 sm:px-8 pt-6 md:absolute md:top-6 md:inset-x-8 md:p-0">
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2EFE9]/75">
+          01 / {{ 'AboutMe' | translate }}
+        </span>
+        <span class="w-6 h-[2px] bg-[#E85D44]" aria-hidden="true"></span>
+      </div>
+
+      <!-- Overlaid Editorial Copy (Centered-bottom/left on mobile, right-oriented overlapping portrait on desktop) -->
+      <figcaption class="relative z-10 mt-auto md:mt-0 px-6 sm:px-8 pb-8 pt-28 md:py-14 md:pl-[38%] lg:pl-[40%] md:pr-10 flex flex-col gap-4">
+        <span class="w-7 h-[2px] bg-[#F2EFE9]/85 hidden md:block" aria-hidden="true"></span>
+        <p class="text-[1.05rem] sm:text-lg md:text-[1.125rem] font-medium leading-[1.6] tracking-[-0.01em] text-[#F5F2EB]">
+          {{ 'AboutMeContentLine1' | translate }}
+        </p>
+        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E85D44] pt-1">
+          Pedro Antonio Moya García · NL · DE · ES
+        </p>
+      </figcaption>
+    </figure>
+
+    <!-- Continuing Editorial Prose -->
+    <div class="text-base sm:text-lg leading-[1.8] text-ink-muted dark:text-ink-dark-muted">
       <p>{{ 'AboutMeContentLine2' | translate }}</p>
     </div>
 
+    <!-- Education & Languages Hairline Index -->
     <div class="pt-8 rule-t flex flex-col gap-6">
       <h3 class="font-mono text-xs uppercase tracking-[0.18em] text-ink-subtle dark:text-ink-dark-muted">
         {{ 'EducationTitle' | translate }}
