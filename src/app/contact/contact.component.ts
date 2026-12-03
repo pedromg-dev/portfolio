@@ -55,16 +55,43 @@ export class ContactComponent implements OnInit {
   }
 
   copyContactUrl(): void {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText('https://pedromg.dev').then(() => {
-        this.copiedContactLink = true;
+    const url = 'https://www.pedromg.dev';
+    const markCopied = () => {
+      this.copiedContactLink = true;
+      this.cdr.detectChanges();
+      setTimeout(() => {
+        this.copiedContactLink = false;
         this.cdr.detectChanges();
-        setTimeout(() => {
-          this.copiedContactLink = false;
-          this.cdr.detectChanges();
-        }, 2000);
-      }).catch(() => {});
+      }, 2200);
+    };
+
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).then(markCopied).catch(() => {
+        this.fallbackCopyText(url);
+        markCopied();
+      });
+    } else {
+      this.fallbackCopyText(url);
+      markCopied();
     }
+  }
+
+  private fallbackCopyText(text: string): void {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } catch {
+      // ignore
+    }
+    document.body.removeChild(ta);
   }
 
   applyQuickPrompt(presetKey: string): void {

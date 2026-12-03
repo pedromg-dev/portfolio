@@ -13,9 +13,9 @@ let focusRafId: number | null = null;
 function updateAllScrollFocus(): void {
   focusRafId = null;
   const vh = window.innerHeight || 800;
-  // Reading focus band sits slightly above center (46% of viewport height)
-  const focusCenter = vh * 0.46;
-  const bandHalfHeight = vh * 0.48;
+  // Tighter reading focus band so active vs. peripheral rows have crisp editorial contrast
+  const focusCenter = vh * 0.45;
+  const bandHalfHeight = vh * 0.34;
 
   for (const entry of activeFocusEntries) {
     const rect = entry.el.getBoundingClientRect();
@@ -26,19 +26,17 @@ function updateAllScrollFocus(): void {
       continue;
     }
 
-    // If the element is taller than the focus band and spans across focusCenter, keep full opacity
-    if (rect.top <= focusCenter && rect.bottom >= focusCenter) {
+    const elemCenter = rect.top + rect.height * 0.5;
+    const dist = Math.abs(elemCenter - focusCenter);
+
+    // Elements spanning across the focus center stay near full readability
+    if (rect.height > vh * 0.45 && rect.top <= focusCenter && rect.bottom >= focusCenter) {
       entry.el.style.opacity = '1';
       continue;
     }
 
-    const nearestEdgeDist = rect.top > focusCenter
-      ? rect.top - focusCenter
-      : focusCenter - rect.bottom;
-
-    const normalized = Math.min(1, Math.max(0, nearestEdgeDist / bandHalfHeight));
-    // Smooth ease-out curve so items reach full readability briskly
-    const eased = 1 - Math.pow(normalized, 1.35);
+    const normalized = Math.min(1, Math.max(0, dist / bandHalfHeight));
+    const eased = 1 - Math.pow(normalized, 1.25);
     const opacity = entry.minOpacity + (1 - entry.minOpacity) * eased;
 
     entry.el.style.opacity = opacity.toFixed(3);
@@ -77,7 +75,7 @@ function cleanupFocusListenerIfEmpty(): void {
   selector: '[appScrollFocus]'
 })
 export class ScrollFocusDirective implements OnInit, OnDestroy {
-  @Input('appScrollFocus') minOpacityInput: number | '' = 0.44;
+  @Input('appScrollFocus') minOpacityInput: number | '' = 0.30;
 
   private entry?: FocusEntry;
 
@@ -98,7 +96,7 @@ export class ScrollFocusDirective implements OnInit, OnDestroy {
     const el = this.elRef.nativeElement;
     const parsedMin = typeof this.minOpacityInput === 'number'
       ? this.minOpacityInput
-      : 0.44;
+      : 0.30;
 
     el.style.willChange = 'opacity';
     el.style.transition = 'opacity 140ms linear';
