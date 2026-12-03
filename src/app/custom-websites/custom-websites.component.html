@@ -16,9 +16,8 @@
           id="services-hero-cta"
           type="button"
           (click)="scrollToSection('solicitud')"
-          class="pt-button w-full sm:w-auto px-7 py-3.5 text-sm font-medium bg-accent text-white hover:bg-accent-hover dark:bg-accent-dark dark:text-black dark:hover:bg-accent-dark-hover inline-flex items-center justify-center gap-2.5">
-          <span>{{ 'NavServicesQuote' | translate }}</span>
-          <span aria-hidden="true">↓</span>
+          class="pt-button w-full sm:w-auto px-7 py-3 text-sm font-medium bg-ink text-surface hover:bg-accent dark:bg-ink-dark dark:text-surface-dark dark:hover:bg-accent-dark dark:hover:text-white">
+          {{ 'NavServicesQuote' | translate }}
         </button>
         <span class="font-mono text-[12px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
           Novelda · Alicante · Remote
@@ -27,30 +26,28 @@
     </div>
   </header>
 
-  <!-- Full-Bleed Showcase Carousel (2 unique projects: mobile captures on mobile, web captures on desktop) -->
+  <!-- Full-Bleed Showcase Carousel (2 unique projects: mobile captures on mobile, web captures on desktop, zero boxes/overlays) -->
   <section id="trabajos" class="py-10 md:py-16" aria-labelledby="services-showcase-heading">
     <div class="flex flex-wrap items-end justify-between gap-4 mb-6 md:mb-8">
       <h2 id="services-showcase-heading" class="text-[26px] md:text-[38px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark">
         {{ 'Showcase.Title' | translate }}
       </h2>
 
-      <div class="flex items-center gap-2.5">
-        <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted mr-1">
+      <div class="flex items-center gap-5 font-mono text-xs uppercase tracking-[-0.02em]">
+        <button
+          type="button"
+          (click)="stepShowcase(-1)"
+          class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">
+          {{ 'ShowcasePrev' | translate }}
+        </button>
+        <span class="text-ink-subtle dark:text-ink-dark-muted">
           {{ formattedSlideIndex }} / {{ formattedSlideTotal }}
         </span>
         <button
           type="button"
-          (click)="stepShowcase(-1)"
-          aria-label="Anterior proyecto"
-          class="gv-floating-btn inline-flex items-center justify-center text-sm">
-          ←
-        </button>
-        <button
-          type="button"
           (click)="stepShowcase(1)"
-          aria-label="Siguiente proyecto"
-          class="gv-floating-btn inline-flex items-center justify-center text-sm">
-          →
+          class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">
+          {{ 'ShowcaseNext' | translate }}
         </button>
       </div>
     </div>
@@ -68,9 +65,9 @@
             <button
               type="button"
               (click)="openShowcaseLightbox(idx)"
-              [appEditorialCursor]="('LightboxExpand' | translate) + ' ↗'"
+              [appEditorialCursor]="'LightboxExpand' | translate"
               [attr.aria-label]="('LightboxExpand' | translate) + ' · ' + (slide.projectKey | translate)"
-              class="showcase-frame editorial-media-frame group relative w-full overflow-hidden border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated text-left">
+              class="showcase-frame editorial-media-frame group relative w-full overflow-hidden bg-surface-elevated dark:bg-surface-dark-elevated text-left">
               <picture class="block w-full h-full">
                 <source media="(max-width: 767px)" [srcset]="slide.mobileSrc" />
                 <img
@@ -80,59 +77,43 @@
                   loading="lazy"
                   decoding="async" />
               </picture>
-
-              <!-- Editorial bottom scrim overlay -->
-              <div class="showcase-scrim pointer-events-none absolute inset-0" aria-hidden="true"></div>
-
-              <!-- Bottom metadata overlay (Gabriel Valdivia hero strip style) -->
-              <div class="absolute bottom-0 inset-x-0 p-5 md:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4 z-10">
-                <div class="flex flex-col gap-1.5 max-w-xl">
-                  <h3 class="text-[22px] md:text-[32px] font-normal leading-[1.15] tracking-[-0.025em] text-white">
-                    {{ slide.projectKey | translate }}
-                  </h3>
-                  <p class="text-[13px] md:text-[15px] text-white/80 leading-relaxed">
-                    {{ slide.captionKey | translate }}
-                  </p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  @for (tag of slide.tags; track tag) {
-                    <span class="rounded-full font-mono text-[11px] uppercase tracking-[-0.02em] px-3.5 py-1.5 bg-white/15 text-white border border-white/20 backdrop-blur-md">
-                      {{ tag }}
-                    </span>
-                  }
-                </div>
-              </div>
             </button>
 
-            <!-- Clean footer row below each slide -->
-            <div class="pt-4 flex items-center justify-between gap-4">
-              <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted truncate">
-                {{ slide.displayUrl }}
-              </span>
-              <a
-                [href]="slide.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="gv-pill whitespace-nowrap shrink-0 no-underline">
-                <span>{{ 'VisitWebsite' | translate }}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+            <!-- Clean linear metadata below each slide (no pills, no arrows) -->
+            <div class="pt-5 flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="text-[20px] md:text-[26px] font-normal leading-[1.2] tracking-[-0.025em] text-ink dark:text-ink-dark">
+                  {{ slide.projectKey | translate }}
+                </h3>
+                <a
+                  [href]="slide.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="whitespace-nowrap shrink-0 text-sm text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+                  {{ 'VisitWebsite' | translate }}
+                </a>
+              </div>
+              <p class="text-[14px] md:text-[16px] text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-2xl">
+                {{ slide.captionKey | translate }}
+              </p>
+              <p class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+                {{ slide.displayUrl }} · {{ slide.tags.join(' · ') }}
+              </p>
             </div>
           </article>
         }
       </div>
     </div>
 
-    <!-- Minimal Progress Pills -->
+    <!-- Minimal Hairline Progress -->
     <div class="mt-6 flex items-center gap-2 max-w-xs">
       @for (slide of showcaseSlides; track slide.id; let idx = $index) {
         <button
           type="button"
           (click)="scrollToShowcaseSlide(idx)"
           [attr.aria-label]="'Slide ' + (idx + 1)"
-          class="h-[3px] rounded-full flex-1 transition-colors duration-300"
-          [ngClass]="activeSlideIndex === idx ? 'bg-accent dark:bg-accent-dark' : 'bg-border dark:bg-border-dark'">
+          class="h-[2px] flex-1 transition-colors duration-300"
+          [ngClass]="activeSlideIndex === idx ? 'bg-ink dark:bg-ink-dark' : 'bg-border dark:bg-border-dark'">
         </button>
       }
     </div>
@@ -183,7 +164,7 @@
     </div>
   </section>
 
-  <!-- Section 02: Interactive Quote Request Form (Gabriel Valdivia rounded sheet) -->
+  <!-- Section 02: Interactive Quote Request Form (Linear, directly on canvas, zero wrapping box) -->
   <section id="solicitud" class="py-16 md:py-28 rule-t" aria-labelledby="services-form-heading">
     <div class="grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-12 items-start">
       <div class="lg:col-span-2 lg:sticky lg:top-24 flex flex-col gap-3">
@@ -195,7 +176,7 @@
         </p>
       </div>
 
-      <div class="lg:col-span-4 rounded-3xl gv-surface p-6 md:p-10">
+      <div class="lg:col-span-4">
         @if (submitSuccess) {
           <div class="py-8 pl-6 border-l-2 border-emerald-600 dark:border-emerald-400 animate-fade-in">
             <p class="font-mono text-xs uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400 mb-3">
@@ -427,26 +408,19 @@
 
             <!-- Validation summary when user attempts submit with missing required fields -->
             @if (requestForm.invalid && requestForm.touched) {
-              <div class="swiss-error-banner font-mono text-xs flex items-center gap-2.5" role="alert">
-                <span aria-hidden="true">!</span>
-                <span>{{ 'FormValidationSummary' | translate }}</span>
+              <div class="swiss-error-banner font-mono text-xs" role="alert">
+                {{ 'FormValidationSummary' | translate }}
               </div>
             }
 
-            <!-- Sharp Swiss Submit Button -->
+            <!-- Minimal Submit Button (Zero icons or arrows) -->
             <div class="pt-2">
               <button
                 id="custom-web-submit"
                 type="submit"
                 [disabled]="isSubmitting"
-                class="pt-button w-full sm:w-auto px-9 py-4 font-mono text-xs uppercase tracking-[0.16em] font-medium text-white bg-accent hover:bg-accent-hover dark:bg-accent-dark dark:text-surface-dark dark:hover:bg-accent-dark-hover disabled:opacity-50 inline-flex items-center justify-center gap-3">
-                @if (isSubmitting) {
-                  <span class="w-4 h-4 rounded-full border border-current border-t-transparent animate-spin"></span>
-                  <span>{{ 'CustomWebSubmittingButton' | translate }}</span>
-                } @else {
-                  <span>{{ 'CustomWebSubmitButton' | translate }}</span>
-                  <span aria-hidden="true">→</span>
-                }
+                class="pt-button w-full sm:w-auto px-8 py-3 text-sm font-medium text-surface bg-ink hover:bg-accent dark:bg-ink-dark dark:text-surface-dark dark:hover:bg-accent-dark dark:hover:text-white disabled:opacity-50">
+                {{ isSubmitting ? ('CustomWebSubmittingButton' | translate) : ('CustomWebSubmitButton' | translate) }}
               </button>
             </div>
           </form>

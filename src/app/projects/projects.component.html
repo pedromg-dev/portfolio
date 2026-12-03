@@ -10,9 +10,9 @@
         <button
           type="button"
           (click)="openProjectLightbox(0)"
-          [appEditorialCursor]="('LightboxExpand' | translate) + ' ↗'"
+          [appEditorialCursor]="'LightboxExpand' | translate"
           [attr.aria-label]="('LightboxExpand' | translate) + ' · ' + ('ProjectKaiaTitle' | translate)"
-          class="editorial-media-frame group block relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated text-left">
+          class="editorial-media-frame group block relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-surface-elevated dark:bg-surface-dark-elevated text-left">
           <img
             src="assets/images/showcase/kaia-desktop-1.png"
             alt="KAIA — Crecer en Conexión (kaiacrecerenconexion.com)"
@@ -35,9 +35,8 @@
             href="https://www.kaiacrecerenconexion.com"
             target="_blank"
             rel="noopener noreferrer"
-            class="gv-pill whitespace-nowrap shrink-0 no-underline">
-            <span>{{ 'VisitWebsite' | translate }}</span>
-            <span aria-hidden="true">↗</span>
+            class="whitespace-nowrap shrink-0 text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+            {{ 'VisitWebsite' | translate }}
           </a>
         </div>
 
@@ -45,12 +44,9 @@
           {{ 'ProjectKaiaDescription' | translate }}
         </p>
 
-        <div class="flex flex-wrap gap-2">
-          <span class="gv-pill">Web Corporativa</span>
-          <span class="gv-pill">E-Commerce</span>
-          <span class="gv-pill">SEO Local</span>
-          <span class="gv-pill">ES / EN</span>
-        </div>
+        <p class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+          Web Corporativa · E-Commerce · SEO Local · ES / EN
+        </p>
       </article>
 
       <!-- 02. Novelda Tech -->
@@ -58,9 +54,9 @@
         <button
           type="button"
           (click)="openProjectLightbox(1)"
-          [appEditorialCursor]="('LightboxExpand' | translate) + ' ↗'"
+          [appEditorialCursor]="'LightboxExpand' | translate"
           [attr.aria-label]="('LightboxExpand' | translate) + ' · ' + ('ProjectTechNoveldaTitle' | translate)"
-          class="editorial-media-frame group block relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated text-left">
+          class="editorial-media-frame group block relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-surface-elevated dark:bg-surface-dark-elevated text-left">
           <img
             src="assets/images/showcase/tech-novelda-desktop-1.png"
             alt="Novelda Tech 2026 (tech.novelda.es)"
@@ -83,9 +79,8 @@
             href="https://tech.novelda.es"
             target="_blank"
             rel="noopener noreferrer"
-            class="gv-pill whitespace-nowrap shrink-0 no-underline">
-            <span>{{ 'VisitWebsite' | translate }}</span>
-            <span aria-hidden="true">↗</span>
+            class="whitespace-nowrap shrink-0 text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+            {{ 'VisitWebsite' | translate }}
           </a>
         </div>
 
@@ -93,15 +88,12 @@
           {{ 'ProjectTechNoveldaDescription' | translate }}
         </p>
 
-        <div class="flex flex-wrap gap-2">
-          <span class="gv-pill">WordPress</span>
-          <span class="gv-pill">Reservas</span>
-          <span class="gv-pill">Modo Claro / Oscuro</span>
-          <span class="gv-pill">SEO Local</span>
-        </div>
+        <p class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+          WordPress · Reservas · Modo Claro / Oscuro · SEO Local
+        </p>
       </article>
 
-      <!-- 03. Plataforma N1+ (Zero PNG icons) -->
+      <!-- 03. Plataforma N1+ -->
       <article appScrollReveal appScrollFocus class="flex flex-col gap-4 pb-12 rule-b">
         <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
           {{ 'ProjectN1Badge' | translate }}
@@ -112,14 +104,12 @@
         <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5] max-w-2xl">
           {{ 'ProjectN1Description' | translate }}
         </p>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <span class="gv-pill">.NET</span>
-          <span class="gv-pill">Angular</span>
-          <span class="gv-pill">Web &amp; Mobile</span>
-        </div>
+        <p class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+          .NET · Angular · Web &amp; Mobile
+        </p>
       </article>
 
-      <!-- 04. Foodapet (Zero PNG icons) -->
+      <!-- 04. Foodapet -->
       <article appScrollReveal appScrollFocus class="flex flex-col gap-4">
         <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
           {{ 'ProjectFoodapetBadge' | translate }}
@@ -130,11 +120,9 @@
         <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5] max-w-2xl">
           {{ 'ProjectFoodapetDescription' | translate }}
         </p>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <span class="gv-pill">.NET Backend</span>
-          <span class="gv-pill">C#</span>
-          <span class="gv-pill">Ionic Hybrid</span>
-        </div>
+        <p class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+          .NET Backend · C# · Ionic Hybrid
+        </p>
       </article>
 
     </div>

@@ -1,12 +1,12 @@
 @if (state.isOpen && currentItem) {
   <div
-    class="lightbox-backdrop fixed inset-0 z-50 flex flex-col justify-between bg-surface/95 dark:bg-surface-dark/95"
+    class="lightbox-backdrop fixed inset-0 z-50 flex flex-col justify-between bg-surface/96 dark:bg-surface-dark/96"
     role="dialog"
     aria-modal="true"
     [attr.aria-label]="currentItem.title"
     (click)="onBackdropClick($event)">
 
-    <!-- Top Floating Bar -->
+    <!-- Top Linear Bar (Pure typography, zero icon buttons) -->
     <div class="w-full px-5 md:px-10 py-5 flex items-center justify-between gap-4">
       <div class="flex items-baseline gap-3 min-w-0">
         @if (state.items.length > 1) {
@@ -19,39 +19,27 @@
         </p>
       </div>
 
-      <div class="flex items-center gap-3 shrink-0">
+      <div class="flex items-center gap-6 shrink-0 font-mono text-xs uppercase tracking-[-0.02em]">
         @if (currentItem.href) {
           <a
             [href]="currentItem.href"
             target="_blank"
             rel="noopener noreferrer"
-            class="gv-pill no-underline">
-            <span>{{ currentItem.hrefLabel || ('VisitWebsite' | translate) }}</span>
-            <span aria-hidden="true">↗</span>
+            class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+            {{ currentItem.hrefLabel || ('VisitWebsite' | translate) }}
           </a>
         }
         <button
           type="button"
           (click)="lightbox.close()"
-          aria-label="Close"
-          class="gv-floating-btn inline-flex items-center justify-center text-lg">
-          ×
+          class="text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors">
+          {{ 'LightboxClose' | translate }}
         </button>
       </div>
     </div>
 
     <!-- Center Media Stage -->
     <div class="relative flex-1 flex items-center justify-center px-5 md:px-16 py-4 min-h-0" (click)="onBackdropClick($event)">
-      @if (state.items.length > 1) {
-        <button
-          type="button"
-          (click)="lightbox.prev()"
-          aria-label="Previous"
-          class="gv-floating-btn hidden md:inline-flex items-center justify-center absolute left-8 top-1/2 -translate-y-1/2 text-base">
-          ←
-        </button>
-      }
-
       <figure class="lightbox-figure max-w-6xl max-h-full flex flex-col items-center justify-center">
         <picture class="block max-h-[78vh]">
           @if (currentItem.mobileSrc) {
@@ -60,27 +48,21 @@
           <img
             [src]="currentItem.src"
             [alt]="currentItem.alt"
-            class="max-h-[78vh] w-auto max-w-full object-contain rounded-2xl border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated" />
+            class="max-h-[78vh] w-auto max-w-full object-contain rounded-2xl bg-surface-elevated dark:bg-surface-dark-elevated" />
         </picture>
       </figure>
-
-      @if (state.items.length > 1) {
-        <button
-          type="button"
-          (click)="lightbox.next()"
-          aria-label="Next"
-          class="gv-floating-btn hidden md:inline-flex items-center justify-center absolute right-8 top-1/2 -translate-y-1/2 text-base">
-          →
-        </button>
-      }
     </div>
 
-    <!-- Mobile Bottom Controls -->
+    <!-- Bottom Navigation Row (Pure typography) -->
     @if (state.items.length > 1) {
-      <div class="md:hidden px-5 py-4 flex items-center justify-between">
-        <button type="button" (click)="lightbox.prev()" class="gv-pill">← Prev</button>
-        <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">{{ formattedIndex }} / {{ formattedTotal }}</span>
-        <button type="button" (click)="lightbox.next()" class="gv-pill">Next →</button>
+      <div class="px-5 md:px-10 py-5 flex items-center justify-between font-mono text-xs uppercase tracking-[-0.02em]">
+        <button type="button" (click)="lightbox.prev()" class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">
+          {{ 'ShowcasePrev' | translate }}
+        </button>
+        <span class="text-ink-subtle dark:text-ink-dark-muted">{{ formattedIndex }} / {{ formattedTotal }}</span>
+        <button type="button" (click)="lightbox.next()" class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">
+          {{ 'ShowcaseNext' | translate }}
+        </button>
       </div>
     }
   </div>

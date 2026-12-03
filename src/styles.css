@@ -147,39 +147,10 @@ body::-webkit-scrollbar {
   transform: translateY(0);
 }
 
-/* Surface helpers */
-.gv-surface {
-  background-color: var(--bg-alt);
-  border: 1px solid var(--rule-hairline);
-}
-
-.gv-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  border-radius: 9999px;
-  padding: 0.45rem 0.95rem;
-  font-family: 'SFMono-Regular', 'SF Mono', 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  background-color: var(--bg-alt);
-  border: 1px solid var(--rule-hairline);
-  color: var(--ink-secondary);
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
-}
-
-.gv-pill:hover {
-  background-color: var(--bg-alt-hover);
-  color: var(--ink-strong);
-}
-
-/* Gabriel-style subtle link (no broken partial underline) */
+/* Pure linear typographic link */
 .swiss-link {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
   text-decoration: none;
   color: var(--ink-secondary);
   transition: color 150ms ease;
@@ -189,27 +160,28 @@ body::-webkit-scrollbar {
   color: var(--ink-strong);
 }
 
-/* Pill Primary Action Button */
+/* Minimalist Action Button (No icons) */
 .pt-button {
   cursor: pointer;
-  min-height: 46px;
+  min-height: 44px;
   border-radius: 9999px;
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 200ms var(--ease-editorial), opacity 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease, transform 200ms var(--ease-editorial);
 }
 
 .pt-button:active {
   transform: scale(0.98);
 }
 
-/* Clean Minimalist Form Inputs */
+/* Linear Borderless Form Inputs (1px bottom hairline directly on canvas) */
 .swiss-input {
   width: 100%;
-  background-color: var(--input-bg);
-  border: 1px solid var(--rule-hairline);
-  border-radius: 12px;
-  padding: 0.85rem 1rem;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+  padding: 0.75rem 0;
   color: var(--ink-strong);
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 160ms ease;
 }
 
 .swiss-input::placeholder {
@@ -217,19 +189,17 @@ body::-webkit-scrollbar {
 }
 
 .swiss-input:hover {
-  border-color: var(--rule-strong);
+  border-bottom-color: var(--ink-secondary);
 }
 
 .swiss-input:focus {
   outline: none;
-  background-color: var(--input-bg-focus);
-  border-color: var(--accent-signal);
+  border-bottom-color: var(--accent-signal);
 }
 
 .swiss-input.ng-invalid.ng-touched,
 .swiss-input.swiss-input-invalid {
-  border-color: var(--error-signal);
-  background-color: var(--error-bg);
+  border-bottom-color: var(--error-signal);
 }
 
 .swiss-field-error {
@@ -237,17 +207,12 @@ body::-webkit-scrollbar {
   font-family: 'SFMono-Regular', 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 0.75rem;
   margin-top: 0.35rem;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
 }
 
 .swiss-error-banner {
-  border: 1px solid var(--error-signal);
-  border-radius: 12px;
-  background-color: var(--error-bg);
+  border-left: 2px solid var(--error-signal);
+  padding: 0.5rem 0 0.5rem 0.85rem;
   color: var(--error-signal);
-  padding: 0.85rem 1rem;
 }
 
 /* Custom Floating Cursor Pill (Desktop fine-pointer only) */

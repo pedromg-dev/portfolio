@@ -12,13 +12,12 @@
       {{ 'HeroLocationBadge' | translate }} · {{ 'HeroHeadlineTags' | translate }}
     </p>
 
-    <div class="reveal-up reveal-d3 flex flex-wrap items-center gap-3 pt-2">
+    <div class="reveal-up reveal-d3 flex flex-wrap items-center gap-6 pt-2 text-[16px]">
       <app-social-media />
       <a
         [routerLink]="i18n.servicesRoute"
-        class="gv-pill !text-accent dark:!text-accent-dark no-underline">
-        <span>{{ 'NavRequestWebsite' | translate }}</span>
-        <span aria-hidden="true">→</span>
+        class="text-accent dark:text-accent-dark hover:opacity-80 transition-opacity no-underline">
+        {{ 'NavRequestWebsite' | translate }}
       </a>
     </div>
   </div>
