@@ -160,6 +160,20 @@ export class CustomWebsitesComponent implements OnInit {
     this.lightbox.open(items, startIndex);
   }
 
+  openFaqIndices = new Set<number>([0]);
+
+  toggleFaq(index: number): void {
+    if (this.openFaqIndices.has(index)) {
+      this.openFaqIndices.delete(index);
+    } else {
+      this.openFaqIndices.add(index);
+    }
+  }
+
+  isFaqOpen(index: number): boolean {
+    return this.openFaqIndices.has(index);
+  }
+
   setProjectType(type: string): void {
     this.requestForm.patchValue({ projectType: type });
   }

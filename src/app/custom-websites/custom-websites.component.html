@@ -231,9 +231,9 @@
                   (click)="setProjectType('landing')"
                   [class.row-selected]="requestForm.get('projectType')?.value === 'landing'"
                   class="type-row w-full text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
-                  <div class="flex items-baseline gap-4">
-                    <span class="font-mono text-xs text-accent dark:text-accent-dark">01</span>
-                    <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'CustomWebTypeLanding' | translate }}</span>
+                  <div class="type-option-label inline-flex items-baseline gap-3.5 shrink-0">
+                    <span class="type-option-num font-mono text-xs">01</span>
+                    <span class="type-option-title font-medium text-base">{{ 'CustomWebTypeLanding' | translate }}</span>
                   </div>
                   <span class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted sm:text-right max-w-md">{{ 'CustomWebTypeLandingDesc' | translate }}</span>
                 </button>
@@ -244,9 +244,9 @@
                   (click)="setProjectType('business')"
                   [class.row-selected]="requestForm.get('projectType')?.value === 'business'"
                   class="type-row w-full text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
-                  <div class="flex items-baseline gap-4">
-                    <span class="font-mono text-xs text-accent dark:text-accent-dark">02</span>
-                    <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'CustomWebTypeBusiness' | translate }}</span>
+                  <div class="type-option-label inline-flex items-baseline gap-3.5 shrink-0">
+                    <span class="type-option-num font-mono text-xs">02</span>
+                    <span class="type-option-title font-medium text-base">{{ 'CustomWebTypeBusiness' | translate }}</span>
                   </div>
                   <span class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted sm:text-right max-w-md">{{ 'CustomWebTypeBusinessDesc' | translate }}</span>
                 </button>
@@ -257,9 +257,9 @@
                   (click)="setProjectType('ecommerce')"
                   [class.row-selected]="requestForm.get('projectType')?.value === 'ecommerce'"
                   class="type-row w-full text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
-                  <div class="flex items-baseline gap-4">
-                    <span class="font-mono text-xs text-accent dark:text-accent-dark">03</span>
-                    <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'CustomWebTypeEcommerce' | translate }}</span>
+                  <div class="type-option-label inline-flex items-baseline gap-3.5 shrink-0">
+                    <span class="type-option-num font-mono text-xs">03</span>
+                    <span class="type-option-title font-medium text-base">{{ 'CustomWebTypeEcommerce' | translate }}</span>
                   </div>
                   <span class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted sm:text-right max-w-md">{{ 'CustomWebTypeEcommerceDesc' | translate }}</span>
                 </button>
@@ -270,9 +270,9 @@
                   (click)="setProjectType('webapp')"
                   [class.row-selected]="requestForm.get('projectType')?.value === 'webapp'"
                   class="type-row w-full text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
-                  <div class="flex items-baseline gap-4">
-                    <span class="font-mono text-xs text-accent dark:text-accent-dark">04</span>
-                    <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'CustomWebTypeApp' | translate }}</span>
+                  <div class="type-option-label inline-flex items-baseline gap-3.5 shrink-0">
+                    <span class="type-option-num font-mono text-xs">04</span>
+                    <span class="type-option-title font-medium text-base">{{ 'CustomWebTypeApp' | translate }}</span>
                   </div>
                   <span class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted sm:text-right max-w-md">{{ 'CustomWebTypeAppDesc' | translate }}</span>
                 </button>
@@ -283,9 +283,9 @@
                   (click)="setProjectType('redesign')"
                   [class.row-selected]="requestForm.get('projectType')?.value === 'redesign'"
                   class="type-row w-full text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
-                  <div class="flex items-baseline gap-4">
-                    <span class="font-mono text-xs text-accent dark:text-accent-dark">05</span>
-                    <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'CustomWebTypeRedesign' | translate }}</span>
+                  <div class="type-option-label inline-flex items-baseline gap-3.5 shrink-0">
+                    <span class="type-option-num font-mono text-xs">05</span>
+                    <span class="type-option-title font-medium text-base">{{ 'CustomWebTypeRedesign' | translate }}</span>
                   </div>
                   <span class="text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted sm:text-right max-w-md">{{ 'CustomWebTypeRedesignDesc' | translate }}</span>
                 </button>
@@ -534,55 +534,28 @@
       </div>
 
       <div class="lg:col-span-8 divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
-        <details class="group py-6" open>
-          <summary class="flex items-baseline justify-between gap-6 cursor-pointer list-none font-semibold text-base sm:text-lg text-ink dark:text-ink-dark">
-            <span>{{ 'CustomWebFaq1Q' | translate }}</span>
-            <span class="faq-chevron font-mono text-xl text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
-          </summary>
-          <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-            {{ 'CustomWebFaq1A' | translate }}
-          </p>
-        </details>
-
-        <details class="group py-6">
-          <summary class="flex items-baseline justify-between gap-6 cursor-pointer list-none font-semibold text-base sm:text-lg text-ink dark:text-ink-dark">
-            <span>{{ 'CustomWebFaq2Q' | translate }}</span>
-            <span class="faq-chevron font-mono text-xl text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
-          </summary>
-          <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-            {{ 'CustomWebFaq2A' | translate }}
-          </p>
-        </details>
-
-        <details class="group py-6">
-          <summary class="flex items-baseline justify-between gap-6 cursor-pointer list-none font-semibold text-base sm:text-lg text-ink dark:text-ink-dark">
-            <span>{{ 'CustomWebFaq3Q' | translate }}</span>
-            <span class="faq-chevron font-mono text-xl text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
-          </summary>
-          <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-            {{ 'CustomWebFaq3A' | translate }}
-          </p>
-        </details>
-
-        <details class="group py-6">
-          <summary class="flex items-baseline justify-between gap-6 cursor-pointer list-none font-semibold text-base sm:text-lg text-ink dark:text-ink-dark">
-            <span>{{ 'CustomWebFaq4Q' | translate }}</span>
-            <span class="faq-chevron font-mono text-xl text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
-          </summary>
-          <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-            {{ 'CustomWebFaq4A' | translate }}
-          </p>
-        </details>
-
-        <details class="group py-6">
-          <summary class="flex items-baseline justify-between gap-6 cursor-pointer list-none font-semibold text-base sm:text-lg text-ink dark:text-ink-dark">
-            <span>{{ 'CustomWebFaq5Q' | translate }}</span>
-            <span class="faq-chevron font-mono text-xl text-accent dark:text-accent-dark shrink-0" aria-hidden="true">+</span>
-          </summary>
-          <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-            {{ 'CustomWebFaq5A' | translate }}
-          </p>
-        </details>
+        @for (faqNum of [1, 2, 3, 4, 5]; track faqNum; let i = $index) {
+          <div class="py-6">
+            <button
+              type="button"
+              (click)="toggleFaq(i)"
+              [attr.aria-expanded]="isFaqOpen(i)"
+              class="w-full text-left flex items-baseline justify-between gap-6 cursor-pointer font-normal text-base sm:text-lg text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors">
+              <span>{{ 'CustomWebFaq' + faqNum + 'Q' | translate }}</span>
+              <span
+                class="faq-chevron font-mono text-xl text-ink-subtle dark:text-ink-dark-muted shrink-0"
+                [class.is-open]="isFaqOpen(i)"
+                aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" [class.is-open]="isFaqOpen(i)">
+              <div class="overflow-hidden">
+                <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+                  {{ 'CustomWebFaq' + faqNum + 'A' | translate }}
+                </p>
+              </div>
+            </div>
+          </div>
+        }
       </div>
     </div>
   </section>
