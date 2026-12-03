@@ -6,32 +6,34 @@
 
   <div class="w-full h-px bg-border dark:bg-border-dark rule-animated mb-8 sm:mb-14"></div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-    <div class="lg:col-span-8 flex flex-col items-start gap-5 sm:gap-6 order-2 lg:order-1">
-      <h1 class="reveal-up reveal-d1 font-serif font-normal text-[2.75rem] sm:text-[5rem] lg:text-[6.25rem] tracking-[-0.02em] text-ink dark:text-ink-dark leading-[1.04] sm:leading-[0.95]">
+  <!-- Responsive Editorial Cover: Mobile overlaid portrait / Desktop asymmetric hero (single H1) -->
+  <div class="flex flex-col items-center text-center lg:grid lg:grid-cols-12 lg:gap-12 lg:items-end lg:text-left">
+    <div class="order-1 lg:order-2 lg:col-span-4 w-full flex justify-center lg:justify-end reveal-up reveal-d1">
+      <div class="relative w-full max-w-[320px] lg:max-w-none lg:w-64 xl:w-72 overflow-hidden">
+        <img
+          src="assets/images/my-profile-picture.png"
+          class="w-full h-auto object-cover block grayscale-[12%] contrast-[1.04] select-none pointer-events-none"
+          alt="Pedro Antonio Moya García" />
+        <div class="cover-fade pointer-events-none absolute inset-x-0 bottom-0 h-[48%] lg:h-16" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="order-2 lg:order-1 lg:col-span-8 relative z-10 -mt-20 sm:-mt-24 lg:mt-0 w-full flex flex-col items-center lg:items-start gap-4 lg:gap-6">
+      <h1 class="reveal-up reveal-d2 font-serif font-normal text-[3.25rem] sm:text-[4.5rem] lg:text-[5.5rem] xl:text-[6.25rem] tracking-[-0.02em] text-ink dark:text-ink-dark leading-[0.94]">
         Pedro Antonio<br>
         <span class="italic text-accent dark:text-accent-dark">Moya García</span>
       </h1>
 
-      <h2 class="reveal-up reveal-d2 text-lg sm:text-2xl font-medium tracking-[-0.01em] text-ink dark:text-ink-dark leading-snug">
+      <h2 class="reveal-up reveal-d3 text-lg sm:text-xl lg:text-2xl font-medium tracking-[-0.01em] text-ink dark:text-ink-dark leading-snug">
         {{ 'FullStackDeveloper' | translate }}
       </h2>
 
-      <p class="reveal-up reveal-d3 font-mono text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted leading-7 max-w-2xl">
+      <p class="reveal-up reveal-d3 font-mono text-xs lg:text-sm text-ink-muted dark:text-ink-dark-muted leading-7 max-w-md lg:max-w-2xl">
         {{ 'HeroHeadlineTags' | translate }}
       </p>
 
-      <div class="reveal-up reveal-d4 flex flex-wrap items-center gap-4 pt-1">
+      <div class="reveal-up reveal-d4 flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1">
         <app-social-media />
-      </div>
-    </div>
-
-    <div class="lg:col-span-4 flex justify-start lg:justify-end order-1 lg:order-2 reveal-up reveal-d2">
-      <div class="w-36 sm:w-52 lg:w-64">
-        <img
-          src="assets/images/my-profile-picture.png"
-          class="hero-portrait-mask w-full h-auto object-contain block grayscale-[15%] contrast-[1.04] select-none pointer-events-none"
-          alt="Pedro Antonio Moya García" />
       </div>
     </div>
   </div>

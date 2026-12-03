@@ -8,22 +8,26 @@
 
     <div class="w-full h-px bg-border dark:bg-border-dark rule-animated mb-10 sm:mb-14"></div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
-      <div class="lg:col-span-9">
-        <h1 class="reveal-up reveal-d1 font-serif font-normal text-[3.25rem] sm:text-[5rem] lg:text-[6.5rem] leading-[0.94] tracking-[-0.02em] text-ink dark:text-ink-dark">
+    <!-- Responsive Editorial Cover: Mobile overlaid portrait / Desktop asymmetric masthead (single H1) -->
+    <div class="flex flex-col items-center text-center lg:grid lg:grid-cols-12 lg:gap-12 lg:items-end lg:text-left">
+      <div class="order-1 lg:order-2 lg:col-span-4 w-full flex justify-center lg:justify-end reveal-up reveal-d1">
+        <div class="relative w-full max-w-[330px] lg:max-w-none lg:w-64 xl:w-72 overflow-hidden">
+          <img
+            src="assets/images/my-profile-picture.png"
+            alt="Pedro Antonio Moya García"
+            class="w-full h-auto object-cover grayscale-[12%] contrast-[1.04] block select-none"
+            loading="eager"
+            decoding="async" />
+          <div class="cover-fade pointer-events-none absolute inset-x-0 bottom-0 h-[48%] lg:h-16" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="order-2 lg:order-1 lg:col-span-8 relative z-10 -mt-20 sm:-mt-24 lg:mt-0 w-full">
+        <h1 class="reveal-up reveal-d2 font-serif font-normal text-[3.35rem] sm:text-[4.75rem] lg:text-[5.75rem] xl:text-[6.75rem] leading-[0.94] tracking-[-0.02em] text-ink dark:text-ink-dark">
           Pedro Antonio<br>
           <span class="italic text-accent dark:text-accent-dark">Moya García</span>
         </h1>
-      </div>
-
-      <div class="lg:col-span-3 flex flex-row lg:flex-col items-end lg:items-end justify-between gap-5 reveal-up reveal-d2">
-        <img
-          src="assets/images/my-profile-picture.png"
-          alt="Pedro Antonio Moya García"
-          class="w-24 sm:w-28 lg:w-36 h-auto object-cover grayscale-[20%] contrast-[1.04] block select-none border-b border-border dark:border-border-dark"
-          loading="eager"
-          decoding="async" />
-        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-right text-ink-subtle dark:text-ink-dark-muted leading-relaxed">
+        <p class="reveal-up reveal-d3 mt-4 lg:mt-6 font-mono text-[11px] lg:text-xs uppercase tracking-[0.18em] text-ink-subtle dark:text-ink-dark-muted">
           {{ 'Hub.MetaMode' | translate }}
         </p>
       </div>

@@ -2,6 +2,26 @@
   display: block;
 }
 
+.cover-fade {
+  background: linear-gradient(
+    to bottom,
+    oklch(0.962 0.010 82 / 0) 0%,
+    oklch(0.962 0.010 82 / 0.45) 45%,
+    oklch(0.962 0.010 82 / 0.90) 76%,
+    oklch(0.962 0.010 82) 100%
+  );
+}
+
+:host-context(html.dark) .cover-fade {
+  background: linear-gradient(
+    to bottom,
+    oklch(0.145 0.008 65 / 0) 0%,
+    oklch(0.145 0.008 65 / 0.50) 45%,
+    oklch(0.145 0.008 65 / 0.92) 76%,
+    oklch(0.145 0.008 65) 100%
+  );
+}
+
 .hub-column {
   transition: opacity 220ms ease;
 }
