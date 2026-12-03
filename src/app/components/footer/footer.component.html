@@ -1,60 +1,54 @@
-<footer class="swiss-footer relative z-10 w-full mt-24 sm:mt-32">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-18">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 footer-rule-b">
-      <!-- Left: Colophon Identity -->
-      <div class="md:col-span-5 flex flex-col gap-2">
-        <a
-          [routerLink]="i18n.hubRoute"
-          class="font-mono text-xs uppercase tracking-[0.18em] no-underline w-fit">
-          pedromg.dev
-        </a>
-        <p class="footer-muted text-sm max-w-sm leading-relaxed">
-          Pedro Antonio Moya García · Novelda (Alicante), España
-        </p>
-      </div>
-
-      <!-- Center: Site Pillars -->
-      <nav class="md:col-span-4 flex flex-col gap-2" aria-label="Navegación principal">
-        <span class="footer-muted font-mono text-[11px] uppercase tracking-[0.16em] mb-1">
-          {{ 'NavPillarsLabel' | translate }}
-        </span>
-        <a [routerLink]="i18n.hubRoute" class="text-sm no-underline w-fit">
-          {{ 'NavHome' | translate }}
-        </a>
-        <a [routerLink]="i18n.portfolioRoute" class="text-sm no-underline w-fit">
-          01 · {{ 'NavPortfolio' | translate }}
-        </a>
-        <a [routerLink]="i18n.servicesRoute" class="text-sm !text-accent-dark hover:opacity-85 no-underline w-fit">
-          02 · {{ 'NavRequestWebsite' | translate }}
-        </a>
-      </nav>
-
-      <!-- Right: Legal -->
-      <nav class="md:col-span-3 flex flex-col gap-2" aria-label="Enlaces legales">
-        <span class="footer-muted font-mono text-[11px] uppercase tracking-[0.16em] mb-1">
-          Legal
-        </span>
-        <a [routerLink]="i18n.legalRoute('legal')" class="footer-muted text-sm no-underline w-fit">
-          {{ 'Footer.LegalNotice' | translate }}
-        </a>
-        <a [routerLink]="i18n.legalRoute('privacy')" class="footer-muted text-sm no-underline w-fit">
-          {{ 'Footer.PrivacyPolicy' | translate }}
-        </a>
-        <a [routerLink]="i18n.legalRoute('cookies')" class="footer-muted text-sm no-underline w-fit">
-          {{ 'Footer.CookiesPolicy' | translate }}
-        </a>
-        <button
-          type="button"
-          (click)="openCookiePreferences()"
-          class="footer-muted text-left text-sm w-fit transition-colors">
-          {{ 'Footer.CookieSettings' | translate }}
-        </button>
-      </nav>
+<footer class="w-full mt-24 md:mt-32 rule-t bg-surface dark:bg-surface-dark">
+  <div class="max-w-[1400px] mx-auto px-5 md:px-10 py-10 md:py-12 grid grid-cols-1 md:grid-cols-3 items-center gap-6">
+    <!-- Left: Copyright -->
+    <div class="font-mono text-[12px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+      © {{ currentYear }} PEDRO MOYA
     </div>
 
-    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] footer-muted">
-      <span>© {{ currentYear }} Pedro Antonio Moya García. {{ 'Footer.AllRightsReserved' | translate }}</span>
-      <span>38.3833° N, 0.7667° W · ES / EN</span>
+    <!-- Center: Minimalist Social Icons -->
+    <div class="flex items-center md:justify-center gap-5 text-ink-muted dark:text-ink-dark-muted">
+      <a
+        href="https://www.linkedin.com/in/pmoyagarcia/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+        class="hover:text-ink dark:hover:text-ink-dark transition-colors duration-150">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect width="4" height="12" x="2" y="9"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+      </a>
+      <a
+        href="https://github.com/pedromg-dev"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+        class="hover:text-ink dark:hover:text-ink-dark transition-colors duration-150">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+          <path d="M9 18c-4.51 2-5-2-7-2"/>
+        </svg>
+      </a>
     </div>
+
+    <!-- Right: Mono Utility & Legal Links -->
+    <nav class="flex flex-wrap items-center md:justify-end gap-x-5 gap-y-2 font-mono text-[12px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted" aria-label="Legal">
+      <a [routerLink]="i18n.legalRoute('legal')" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+        {{ 'Footer.LegalNotice' | translate }}
+      </a>
+      <a [routerLink]="i18n.legalRoute('privacy')" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+        {{ 'Footer.PrivacyPolicy' | translate }}
+      </a>
+      <a [routerLink]="i18n.legalRoute('cookies')" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+        {{ 'Footer.CookiesPolicy' | translate }}
+      </a>
+      <button
+        type="button"
+        (click)="openCookiePreferences()"
+        class="hover:text-ink dark:hover:text-ink-dark transition-colors uppercase">
+        {{ 'Footer.CookieSettings' | translate }}
+      </button>
+    </nav>
   </div>
 </footer>

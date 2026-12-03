@@ -33,7 +33,7 @@ export class CustomWebsitesComponent implements OnInit {
 
   readonly showcaseSlides: ShowcaseSlide[] = [
     {
-      id: 'tech-novelda-1',
+      id: 'tech-novelda',
       projectKey: 'ProjectTechNoveldaTitle',
       captionKey: 'Showcase.NoveldaSlide1',
       badgeKey: 'ProjectTechNoveldaBadge',
@@ -42,22 +42,10 @@ export class CustomWebsitesComponent implements OnInit {
       displayUrl: 'tech.novelda.es',
       desktopSrc: 'assets/images/showcase/tech-novelda-desktop-1.png',
       mobileSrc: 'assets/images/showcase/tech-novelda-mobile-1.png',
-      alt: 'Novelda Tech 2026 — Vista principal'
+      alt: 'Novelda Tech 2026'
     },
     {
-      id: 'tech-novelda-2',
-      projectKey: 'ProjectTechNoveldaTitle',
-      captionKey: 'Showcase.NoveldaSlide2',
-      badgeKey: 'ProjectTechNoveldaBadge',
-      tags: ['Modo Oscuro', 'Agenda', 'Responsive'],
-      url: 'https://tech.novelda.es',
-      displayUrl: 'tech.novelda.es',
-      desktopSrc: 'assets/images/showcase/tech-novelda-desktop-2.png',
-      mobileSrc: 'assets/images/showcase/tech-novelda-mobile-2.png',
-      alt: 'Novelda Tech 2026 — Secciones y programa'
-    },
-    {
-      id: 'kaia-1',
+      id: 'kaia',
       projectKey: 'ProjectKaiaTitle',
       captionKey: 'Showcase.KaiaSlide1',
       badgeKey: 'ProjectKaiaBadge',
@@ -66,19 +54,7 @@ export class CustomWebsitesComponent implements OnInit {
       displayUrl: 'kaiacrecerenconexion.com',
       desktopSrc: 'assets/images/showcase/kaia-desktop-1.png',
       mobileSrc: 'assets/images/showcase/kaia-mobile-1.png',
-      alt: 'KAIA — Crecer en Conexión — Vista principal'
-    },
-    {
-      id: 'kaia-2',
-      projectKey: 'ProjectKaiaTitle',
-      captionKey: 'Showcase.KaiaSlide2',
-      badgeKey: 'ProjectKaiaBadge',
-      tags: ['Diseño a Medida', 'SEO Local', 'Conversión'],
-      url: 'https://www.kaiacrecerenconexion.com',
-      displayUrl: 'kaiacrecerenconexion.com',
-      desktopSrc: 'assets/images/showcase/kaia-desktop-2.png',
-      mobileSrc: 'assets/images/showcase/kaia-mobile-2.png',
-      alt: 'KAIA — Crecer en Conexión — Servicios y catálogo'
+      alt: 'KAIA — Crecer en Conexión'
     }
   ];
 

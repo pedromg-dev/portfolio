@@ -1,38 +1,25 @@
-<div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-  <div class="reveal-up flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 pb-5 sm:pb-6 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">
-    <span>01 · {{ 'NavPortfolio' | translate }}</span>
-    <span class="leading-relaxed">{{ 'HeroLocationBadge' | translate }}</span>
-  </div>
-
-  <div class="w-full h-px bg-border dark:bg-border-dark rule-animated mb-10 sm:mb-14"></div>
-
-  <!-- Pure Typographic Swiss Editorial Portfolio Opener -->
-  <div class="flex flex-col items-start gap-6 sm:gap-7 max-w-4xl">
-    <h1 class="vt-masthead-title reveal-up reveal-d1 font-serif font-normal text-[3.25rem] sm:text-[5rem] lg:text-[6.5rem] tracking-[-0.02em] text-ink dark:text-ink-dark leading-[0.95]">
-      Pedro Antonio<br>
-      <span class="italic text-accent dark:text-accent-dark">Moya García</span>
+<div class="max-w-[1400px] mx-auto px-5 md:px-10">
+  <div class="flex flex-col items-start gap-6 max-w-5xl">
+    <h1 class="vt-masthead-title reveal-up font-sans font-normal text-[36px] sm:text-[56px] lg:text-[72px] tracking-[-0.035em] text-ink dark:text-ink-dark leading-[1.1]">
+      Pedro Antonio Moya García
     </h1>
 
-    <h2 class="reveal-up reveal-d2 text-xl sm:text-2xl lg:text-3xl font-medium tracking-[-0.015em] text-ink dark:text-ink-dark leading-snug">
+    <h2 class="reveal-up reveal-d1 text-[22px] sm:text-[30px] lg:text-[36px] font-normal tracking-[-0.025em] text-ink-muted dark:text-ink-dark-muted leading-[1.3] max-w-3xl">
       {{ 'FullStackDeveloper' | translate }}
     </h2>
 
-    <p class="reveal-up reveal-d3 font-mono text-xs sm:text-sm text-ink-muted dark:text-ink-dark-muted leading-7 max-w-2xl">
-      {{ 'HeroHeadlineTags' | translate }}
+    <p class="reveal-up reveal-d2 font-mono text-[13px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted leading-relaxed">
+      {{ 'HeroLocationBadge' | translate }} · {{ 'HeroHeadlineTags' | translate }}
     </p>
 
-    <div class="reveal-up reveal-d4 flex flex-wrap items-center gap-4 pt-1">
+    <div class="reveal-up reveal-d3 flex flex-wrap items-center gap-3 pt-2">
       <app-social-media />
+      <a
+        [routerLink]="i18n.servicesRoute"
+        class="gv-pill !text-accent dark:!text-accent-dark no-underline">
+        <span>{{ 'NavRequestWebsite' | translate }}</span>
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
-  </div>
-
-  <div class="reveal-up reveal-d5 mt-12 sm:mt-16 pt-6 rule-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
-    <span class="text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'PortfolioServicesHint' | translate }}</span>
-    <a
-      [routerLink]="i18n.servicesRoute"
-      class="swiss-link uppercase tracking-[0.14em] font-medium text-accent dark:text-accent-dark w-fit">
-      <span>{{ 'NavRequestWebsite' | translate }}</span>
-      <span aria-hidden="true">→</span>
-    </a>
   </div>
 </div>

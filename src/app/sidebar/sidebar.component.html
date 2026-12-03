@@ -1,264 +1,136 @@
-<header class="pt-header fixed top-0 inset-x-0 z-30">
-  <nav class="pt-sidebar w-full" [class.is-scrolled]="isScrolled" aria-label="Primary Navigation">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative">
-      <!-- Top Masthead Row -->
-      <div class="masthead-row flex items-center justify-between gap-4">
-        <!-- Brand Masthead -->
-        <a
-          id="nav-brand-home"
-          [routerLink]="i18n.hubRoute"
-          (click)="closeMenu()"
-          class="font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.18em] text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark inline-flex items-center gap-2 no-underline">
-          <span>pedromg.dev</span>
-        </a>
+<!-- Top Brand Bar (scrolls naturally, Gabriel Valdivia-style) -->
+<header class="w-full relative z-20">
+  <div class="max-w-[1400px] mx-auto px-5 md:px-10 gv-header-bar flex items-center justify-between">
+    <a
+      id="nav-brand-home"
+      [routerLink]="i18n.hubRoute"
+      (click)="closeMenu()"
+      class="text-[20px] md:text-[24px] font-normal tracking-[-0.03em] text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors duration-150 no-underline">
+      Pedro Moya
+    </a>
+  </div>
+</header>
 
-        <!-- Center: Pure Typographic Pillar Switcher (Desktop, morphs out on scroll) -->
-        <div class="desktop-inline-links hidden lg:flex items-center gap-9" [class.is-collapsed]="isScrolled">
+<!-- Fixed Top-Right Morphing Navigation (Inline links -> 40px circular glass button on scroll) -->
+<nav
+  aria-label="Primary Navigation"
+  class="fixed top-0 right-0 z-40 px-5 md:px-10 gv-header-bar flex items-center gap-5 pointer-events-none">
+
+  <!-- Desktop Inline Links (visible at top of page, smoothly fade/scale out on scroll) -->
+  <div
+    class="desktop-inline-links hidden lg:flex items-center gap-6 pointer-events-auto"
+    [class.is-collapsed]="isScrolled">
+    <a
+      id="nav-pillar-hub"
+      [routerLink]="i18n.hubRoute"
+      [ngClass]="activeArea === 'hub'
+        ? 'text-ink dark:text-ink-dark'
+        : 'text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark'"
+      class="text-[16px] tracking-[-0.015em] transition-colors duration-150 no-underline">
+      {{ 'NavHome' | translate }}
+    </a>
+    <a
+      id="nav-pillar-portfolio"
+      [routerLink]="i18n.portfolioRoute"
+      [ngClass]="activeArea === 'portfolio'
+        ? 'text-ink dark:text-ink-dark'
+        : 'text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark'"
+      class="text-[16px] tracking-[-0.015em] transition-colors duration-150 no-underline">
+      {{ 'NavPortfolio' | translate }}
+    </a>
+    <a
+      id="nav-pillar-services"
+      [routerLink]="i18n.servicesRoute"
+      [ngClass]="activeArea === 'services'
+        ? 'text-accent dark:text-accent-dark font-medium'
+        : 'text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark'"
+      class="text-[16px] tracking-[-0.015em] transition-colors duration-150 no-underline">
+      {{ 'NavRequestWebsite' | translate }}
+    </a>
+
+    <div class="flex items-center gap-2 pl-2 border-l border-border dark:border-border-dark">
+      <app-language-selector />
+      <app-theme-switch class="flex items-center" />
+    </div>
+  </div>
+
+  <!-- Circular 40px Frosted Glass Menu Toggle (always on mobile, appears on scroll on desktop) -->
+  <button
+    id="nav-mobile-toggle"
+    type="button"
+    (click)="toggleCompactMenu()"
+    [class.is-visible]="isScrolled || isCompactMenuOpen"
+    [class.is-open]="isCompactMenuOpen"
+    [attr.aria-expanded]="isCompactMenuOpen"
+    aria-label="Menu"
+    class="gv-floating-btn pointer-events-auto inline-flex items-center justify-center lg:desktop-compact-toggle">
+    <span class="compact-bars" aria-hidden="true">
+      <span class="compact-bar compact-bar-top"></span>
+      <span class="compact-bar compact-bar-bottom"></span>
+    </span>
+  </button>
+
+  <!-- Floating Rounded Popover Menu -->
+  @if (isCompactMenuOpen) {
+    <div class="compact-popover pointer-events-auto absolute right-5 md:right-10 top-[76px] md:top-[90px] w-64 p-5 z-50">
+      <ul class="flex flex-col gap-1 mb-4">
+        <li>
           <a
-            id="nav-pillar-hub"
             [routerLink]="i18n.hubRoute"
-            [ngClass]="activeArea === 'hub'
-              ? 'text-ink dark:text-ink-dark border-b border-accent dark:border-accent-dark font-medium'
-              : 'text-ink-muted dark:text-ink-dark-muted border-b border-transparent hover:text-ink dark:hover:text-ink-dark'"
-            class="py-1 font-mono text-xs uppercase tracking-[0.14em] transition-colors no-underline">
+            (click)="closeMenu()"
+            [ngClass]="activeArea === 'hub' ? 'text-ink dark:text-ink-dark font-medium' : 'text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark'"
+            class="block py-1.5 text-[17px] tracking-[-0.02em] no-underline transition-colors">
             {{ 'NavHome' | translate }}
           </a>
+        </li>
+        <li>
           <a
-            id="nav-pillar-portfolio"
             [routerLink]="i18n.portfolioRoute"
-            [ngClass]="activeArea === 'portfolio'
-              ? 'text-ink dark:text-ink-dark border-b border-accent dark:border-accent-dark font-medium'
-              : 'text-ink-muted dark:text-ink-dark-muted border-b border-transparent hover:text-ink dark:hover:text-ink-dark'"
-            class="py-1 font-mono text-xs uppercase tracking-[0.14em] transition-colors no-underline">
-            01 · {{ 'NavPortfolio' | translate }}
+            (click)="closeMenu()"
+            [ngClass]="activeArea === 'portfolio' ? 'text-ink dark:text-ink-dark font-medium' : 'text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark'"
+            class="block py-1.5 text-[17px] tracking-[-0.02em] no-underline transition-colors">
+            {{ 'NavPortfolio' | translate }}
           </a>
+        </li>
+        <li>
           <a
-            id="nav-pillar-services"
             [routerLink]="i18n.servicesRoute"
-            [ngClass]="activeArea === 'services'
-              ? 'text-accent dark:text-accent-dark border-b border-accent dark:border-accent-dark font-medium'
-              : 'text-accent dark:text-accent-dark border-b border-transparent hover:border-accent dark:hover:border-accent-dark'"
-            class="py-1 font-mono text-xs uppercase tracking-[0.14em] transition-colors no-underline">
-            02 · {{ 'NavRequestWebsite' | translate }}
+            (click)="closeMenu()"
+            [ngClass]="activeArea === 'services' ? 'text-accent dark:text-accent-dark font-medium' : 'text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark'"
+            class="block py-1.5 text-[17px] tracking-[-0.02em] no-underline transition-colors">
+            {{ 'NavRequestWebsite' | translate }}
           </a>
-        </div>
+        </li>
+      </ul>
 
-        <!-- Right: Language, Theme, Desktop Compact Morph Button, Mobile Toggle -->
-        <div class="flex items-center gap-3">
-          <app-language-selector />
-          <app-theme-switch class="flex items-center" />
-
-          <!-- Desktop Scrolled Compact Index Toggle (Gabriel Valdivia-inspired morph) -->
-          <button
-            type="button"
-            (click)="toggleCompactMenu()"
-            [class.is-visible]="isScrolled"
-            [class.is-open]="isCompactMenuOpen"
-            [attr.aria-expanded]="isCompactMenuOpen"
-            aria-label="Navigation menu"
-            class="desktop-compact-toggle hidden lg:inline-flex items-center gap-2.5 h-9 px-3 border border-border-strong dark:border-border-dark-strong font-mono text-[11px] uppercase tracking-[0.16em] text-ink dark:text-ink-dark hover:border-accent dark:hover:border-accent-dark">
-            <span class="compact-bars" aria-hidden="true">
-              <span class="compact-bar compact-bar-top"></span>
-              <span class="compact-bar compact-bar-bottom"></span>
-            </span>
-            <span>{{ 'NavIndex' | translate }}</span>
-          </button>
-
-          <button
-            id="nav-mobile-toggle"
-            type="button"
-            (click)="toggleMenu()"
-            [class.opened]="isOpen"
-            [attr.aria-expanded]="isOpen"
-            aria-label="Menu"
-            aria-controls="navbar-hamburger"
-            class="menu lg:hidden min-h-[40px] min-w-[40px] inline-flex items-center justify-center text-ink dark:text-ink-dark focus:outline-none transition-colors">
-            <svg class="w-6 h-6" viewBox="0 0 100 100" aria-hidden="true">
-              <path stroke="currentColor" class="line line1"
-                d="M 20,29.000046 H 80.000231 C 80.000231,29.000046 94.498839,28.817352 94.532987,66.711331 94.543142,77.980673 90.966081,81.670246 85.259173,81.668997 79.552261,81.667751 75.000211,74.999942 L 25.000021,25.000058" />
-              <path stroke="currentColor" class="line line2" d="M 20,50 H 80" />
-              <path stroke="currentColor" class="line line3"
-                d="M 20,70.999954 H 80.000231 C 80.000231,70.999954 94.498839,71.182648 94.532987,33.288669 94.543142,22.019327 90.966081,18.329754 85.259173,18.331003 79.552261,18.332249 75.000211,25.000058 L 25.000021,25.000058 L 25.000021,74.999942" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Desktop Compact Popover (when scrolled and toggled open) -->
-      @if (isCompactMenuOpen) {
-        <div class="compact-popover hidden lg:block absolute right-12 top-full mt-2 w-72 p-5 z-40">
-          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle dark:text-ink-dark-muted pb-2.5 rule-b mb-2">
-            {{ 'NavPillarsLabel' | translate }}
-          </p>
-          <ul class="flex flex-col divide-y divide-border/60 dark:divide-border-dark/60 mb-4">
-            <li>
-              <a [routerLink]="i18n.hubRoute" (click)="closeMenu()" [class.text-accent]="activeArea === 'hub'" class="flex items-center justify-between py-2.5 text-sm no-underline">
-                <span>{{ 'NavHome' | translate }}</span>
-                <span class="font-mono text-[11px] text-ink-subtle">00</span>
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="i18n.portfolioRoute" (click)="closeMenu()" [class.text-accent]="activeArea === 'portfolio'" class="flex items-center justify-between py-2.5 text-sm no-underline">
-                <span>{{ 'NavPortfolio' | translate }}</span>
-                <span class="font-mono text-[11px] text-ink-subtle">01</span>
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="i18n.servicesRoute" (click)="closeMenu()" class="flex items-center justify-between py-2.5 text-sm text-accent dark:text-accent-dark font-medium no-underline">
-                <span>{{ 'NavRequestWebsite' | translate }}</span>
-                <span class="font-mono text-[11px]">02</span>
-              </a>
-            </li>
-          </ul>
-
-          @if (activeArea === 'portfolio') {
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle dark:text-ink-dark-muted pb-2 rule-b mb-2">
-              {{ 'NavOnThisPage' | translate }}
-            </p>
-            <div class="flex flex-col items-start gap-1.5">
-              <button type="button" (click)="scrollToSection('about-me')" [class.is-active]="activeSection === 'about-me'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted">{{ 'NavAbout' | translate }}</button>
-              <button type="button" (click)="scrollToSection('skills')" [class.is-active]="activeSection === 'skills'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted">{{ 'NavSkills' | translate }}</button>
-              <button type="button" (click)="scrollToSection('work-experience')" [class.is-active]="activeSection === 'work-experience'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted">{{ 'NavExperience' | translate }}</button>
-              <button type="button" (click)="scrollToSection('projects')" [class.is-active]="activeSection === 'projects'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted">{{ 'NavProjects' | translate }}</button>
-              <button type="button" (click)="scrollToSection('contact')" [class.is-active]="activeSection === 'contact'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted">{{ 'Contact' | translate }}</button>
-            </div>
-          } @else if (activeArea === 'services') {
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle dark:text-ink-dark-muted pb-2 rule-b mb-2">
-              {{ 'NavOnThisPage' | translate }}
-            </p>
-            <div class="flex flex-col items-start gap-1.5">
-              <button type="button" (click)="scrollToSection('trabajos')" [class.is-active]="activeSection === 'trabajos'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted">{{ 'NavServicesWork' | translate }}</button>
-              <button type="button" (click)="scrollToSection('servicios-beneficios')" [class.is-active]="activeSection === 'servicios-beneficios'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted">{{ 'NavServicesBenefits' | translate }}</button>
-              <button type="button" (click)="scrollToSection('solicitud')" [class.is-active]="activeSection === 'solicitud'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted">{{ 'NavServicesQuote' | translate }}</button>
-              <button type="button" (click)="scrollToSection('proceso')" [class.is-active]="activeSection === 'proceso'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted">{{ 'NavServicesProcess' | translate }}</button>
-              <button type="button" (click)="scrollToSection('faq')" [class.is-active]="activeSection === 'faq'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted">{{ 'NavServicesFaq' | translate }}</button>
-            </div>
-          }
-        </div>
-      }
-
-      <!-- Contextual Sub-Navigation (Desktop, smoothly collapses on scroll) -->
       @if (activeArea === 'portfolio') {
-        <div class="desktop-subnav-collapse hidden lg:grid" [class.is-collapsed]="isScrolled">
-          <div class="overflow-hidden">
-            <div class="flex items-center justify-between py-2.5 rule-t">
-              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">
-                {{ 'NavPortfolio' | translate }}
-              </span>
-              <div class="flex items-center gap-7">
-                <button type="button" (click)="scrollToSection('about-me')" [class.is-active]="activeSection === 'about-me'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">
-                  {{ 'NavAbout' | translate }}
-                </button>
-                <button type="button" (click)="scrollToSection('skills')" [class.is-active]="activeSection === 'skills'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">
-                  {{ 'NavSkills' | translate }}
-                </button>
-                <button type="button" (click)="scrollToSection('work-experience')" [class.is-active]="activeSection === 'work-experience'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">
-                  {{ 'NavExperience' | translate }}
-                </button>
-                <button type="button" (click)="scrollToSection('projects')" [class.is-active]="activeSection === 'projects'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">
-                  {{ 'NavProjects' | translate }}
-                </button>
-                <button type="button" (click)="scrollToSection('contact')" [class.is-active]="activeSection === 'contact'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">
-                  {{ 'Contact' | translate }}
-                </button>
-              </div>
-            </div>
-          </div>
+        <div class="pt-3 rule-t mb-4 flex flex-col items-start gap-1.5">
+          <span class="font-mono text-[11px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+            {{ 'NavOnThisPage' | translate }}
+          </span>
+          <button type="button" (click)="scrollToSection('about-me')" [class.text-ink]="activeSection === 'about-me'" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">{{ 'NavAbout' | translate }}</button>
+          <button type="button" (click)="scrollToSection('skills')" [class.text-ink]="activeSection === 'skills'" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">{{ 'NavSkills' | translate }}</button>
+          <button type="button" (click)="scrollToSection('work-experience')" [class.text-ink]="activeSection === 'work-experience'" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">{{ 'NavExperience' | translate }}</button>
+          <button type="button" (click)="scrollToSection('projects')" [class.text-ink]="activeSection === 'projects'" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">{{ 'NavProjects' | translate }}</button>
+          <button type="button" (click)="scrollToSection('contact')" [class.text-ink]="activeSection === 'contact'" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">{{ 'Contact' | translate }}</button>
         </div>
       } @else if (activeArea === 'services') {
-        <div class="desktop-subnav-collapse hidden lg:grid" [class.is-collapsed]="isScrolled">
-          <div class="overflow-hidden">
-            <div class="flex items-center justify-between py-2.5 rule-t">
-              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
-                {{ 'NavRequestWebsite' | translate }}
-              </span>
-              <div class="flex items-center gap-7">
-                <button type="button" (click)="scrollToSection('trabajos')" [class.is-active]="activeSection === 'trabajos'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">
-                  {{ 'NavServicesWork' | translate }}
-                </button>
-                <button type="button" (click)="scrollToSection('servicios-beneficios')" [class.is-active]="activeSection === 'servicios-beneficios'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">
-                  {{ 'NavServicesBenefits' | translate }}
-                </button>
-                <button type="button" (click)="scrollToSection('solicitud')" [class.is-active]="activeSection === 'solicitud'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">
-                  {{ 'NavServicesQuote' | translate }}
-                </button>
-                <button type="button" (click)="scrollToSection('proceso')" [class.is-active]="activeSection === 'proceso'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">
-                  {{ 'NavServicesProcess' | translate }}
-                </button>
-                <button type="button" (click)="scrollToSection('faq')" [class.is-active]="activeSection === 'faq'" class="subnav-item text-xs text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">
-                  {{ 'NavServicesFaq' | translate }}
-                </button>
-              </div>
-            </div>
-          </div>
+        <div class="pt-3 rule-t mb-4 flex flex-col items-start gap-1.5">
+          <span class="font-mono text-[11px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted mb-1">
+            {{ 'NavOnThisPage' | translate }}
+          </span>
+          <button type="button" (click)="scrollToSection('trabajos')" [class.text-ink]="activeSection === 'trabajos'" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">{{ 'NavServicesWork' | translate }}</button>
+          <button type="button" (click)="scrollToSection('servicios-beneficios')" [class.text-ink]="activeSection === 'servicios-beneficios'" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">{{ 'NavServicesBenefits' | translate }}</button>
+          <button type="button" (click)="scrollToSection('solicitud')" [class.text-ink]="activeSection === 'solicitud'" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">{{ 'NavServicesQuote' | translate }}</button>
+          <button type="button" (click)="scrollToSection('proceso')" [class.text-ink]="activeSection === 'proceso'" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">{{ 'NavServicesProcess' | translate }}</button>
+          <button type="button" (click)="scrollToSection('faq')" [class.text-ink]="activeSection === 'faq'" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">{{ 'NavServicesFaq' | translate }}</button>
         </div>
       }
 
-      <!-- Mobile Dropdown Menu (zero boxes, pure hairline list) -->
-      <div class="mobile-menu-wrapper w-full lg:hidden" [class.is-open]="isOpen" [attr.aria-hidden]="!isOpen" id="navbar-hamburger">
-        <div class="mobile-menu-inner">
-          <div class="py-5 rule-t">
-            <p class="pb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">
-              {{ 'NavPillarsLabel' | translate }}
-            </p>
-            <ul class="menu-list flex flex-col divide-y divide-border/70 dark:divide-border-dark/70 mb-4">
-              <li>
-                <a
-                  [routerLink]="i18n.hubRoute"
-                  (click)="closeMenu()"
-                  [ngClass]="activeArea === 'hub' ? 'text-accent dark:text-accent-dark font-semibold' : 'text-ink dark:text-ink-dark'"
-                  class="flex items-center justify-between py-3 text-base no-underline">
-                  <span>{{ 'NavHome' | translate }}</span>
-                  <span class="font-mono text-xs text-ink-subtle">00</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  [routerLink]="i18n.portfolioRoute"
-                  (click)="closeMenu()"
-                  [ngClass]="activeArea === 'portfolio' ? 'text-accent dark:text-accent-dark font-semibold' : 'text-ink dark:text-ink-dark'"
-                  class="flex items-center justify-between py-3 text-base no-underline">
-                  <span>{{ 'NavPortfolio' | translate }}</span>
-                  <span class="font-mono text-xs text-ink-subtle">01</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  [routerLink]="i18n.servicesRoute"
-                  (click)="closeMenu()"
-                  class="flex items-center justify-between py-3 text-base font-medium text-accent dark:text-accent-dark no-underline">
-                  <span>{{ 'NavRequestWebsiteMobile' | translate }}</span>
-                  <span class="font-mono text-xs">02</span>
-                </a>
-              </li>
-            </ul>
-
-            @if (activeArea === 'portfolio') {
-              <p class="pt-3 pb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">
-                {{ 'NavOnThisPage' | translate }}
-              </p>
-              <ul class="menu-list flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                <li><button type="button" (click)="scrollToSection('about-me')" [class.is-active]="activeSection === 'about-me'" class="subnav-item py-1 text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">{{ 'NavAbout' | translate }}</button></li>
-                <li><button type="button" (click)="scrollToSection('skills')" [class.is-active]="activeSection === 'skills'" class="subnav-item py-1 text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">{{ 'NavSkills' | translate }}</button></li>
-                <li><button type="button" (click)="scrollToSection('work-experience')" [class.is-active]="activeSection === 'work-experience'" class="subnav-item py-1 text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">{{ 'NavExperience' | translate }}</button></li>
-                <li><button type="button" (click)="scrollToSection('projects')" [class.is-active]="activeSection === 'projects'" class="subnav-item py-1 text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">{{ 'NavProjects' | translate }}</button></li>
-                <li><button type="button" (click)="scrollToSection('contact')" [class.is-active]="activeSection === 'contact'" class="subnav-item py-1 text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">{{ 'Contact' | translate }}</button></li>
-              </ul>
-            } @else if (activeArea === 'services') {
-              <p class="pt-3 pb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">
-                {{ 'NavOnThisPage' | translate }}
-              </p>
-              <ul class="menu-list flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                <li><button type="button" (click)="scrollToSection('trabajos')" [class.is-active]="activeSection === 'trabajos'" class="subnav-item py-1 text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">{{ 'NavServicesWork' | translate }}</button></li>
-                <li><button type="button" (click)="scrollToSection('servicios-beneficios')" [class.is-active]="activeSection === 'servicios-beneficios'" class="subnav-item py-1 text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">{{ 'NavServicesBenefits' | translate }}</button></li>
-                <li><button type="button" (click)="scrollToSection('solicitud')" [class.is-active]="activeSection === 'solicitud'" class="subnav-item py-1 text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">{{ 'NavServicesQuote' | translate }}</button></li>
-                <li><button type="button" (click)="scrollToSection('proceso')" [class.is-active]="activeSection === 'proceso'" class="subnav-item py-1 text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">{{ 'NavServicesProcess' | translate }}</button></li>
-                <li><button type="button" (click)="scrollToSection('faq')" [class.is-active]="activeSection === 'faq'" class="subnav-item py-1 text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark">{{ 'NavServicesFaq' | translate }}</button></li>
-              </ul>
-            }
-          </div>
-        </div>
+      <div class="pt-3 rule-t flex items-center justify-between gap-3">
+        <app-language-selector />
+        <app-theme-switch class="flex items-center" />
       </div>
     </div>
-  </nav>
-</header>
+  }
+</nav>

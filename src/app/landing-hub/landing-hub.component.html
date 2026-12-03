@@ -1,89 +1,69 @@
-<div class="relative z-10 pt-24 sm:pt-28 pb-12 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-  <!-- Monumental Magazine Masthead -->
-  <section class="pt-6 sm:pt-10 pb-12 sm:pb-16">
-    <div class="reveal-up flex flex-wrap items-center justify-between gap-4 pb-6 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-subtle dark:text-ink-dark-muted">
-      <span>{{ 'Hub.Eyebrow' | translate }}</span>
-      <span>{{ 'Hub.MetaLocation' | translate }} · {{ 'Hub.MetaExperience' | translate }}</span>
-    </div>
+<div class="max-w-[1400px] mx-auto px-5 md:px-10 pt-8 md:pt-16 pb-12">
+  <!-- Gabriel Valdivia-style Monumental Grotesque Hero -->
+  <section class="pb-14 md:pb-24 max-w-5xl">
+    <h1 class="vt-masthead-title reveal-up font-sans font-normal text-[36px] sm:text-[56px] lg:text-[72px] leading-[1.1] tracking-[-0.035em] text-ink dark:text-ink-dark">
+      Pedro Antonio Moya García
+    </h1>
 
-    <div class="w-full h-px bg-border dark:bg-border-dark rule-animated mb-10 sm:mb-14"></div>
+    <p class="reveal-up reveal-d1 mt-6 text-[20px] sm:text-[26px] lg:text-[32px] leading-[1.35] tracking-[-0.02em] text-ink-muted dark:text-ink-dark-muted max-w-3xl">
+      {{ 'Hub.Subtitle' | translate }}
+    </p>
 
-    <!-- Pure Typographic Swiss Editorial Masthead (matching Portfolio hero) -->
-    <div class="flex flex-col items-start gap-5 sm:gap-6 max-w-4xl">
-      <h1 class="vt-masthead-title reveal-up reveal-d1 font-serif font-normal text-[3.25rem] sm:text-[5rem] lg:text-[6.5rem] leading-[0.95] tracking-[-0.02em] text-ink dark:text-ink-dark">
-        Pedro Antonio<br>
-        <span class="italic text-accent dark:text-accent-dark">Moya García</span>
-      </h1>
-      <p class="reveal-up reveal-d2 font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-ink-subtle dark:text-ink-dark-muted">
-        {{ 'Hub.MetaMode' | translate }}
-      </p>
-    </div>
-
-    <div class="mt-10 sm:mt-14 pt-8 rule-t grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline reveal-up reveal-d3">
-      <span class="lg:col-span-4 font-mono text-xs uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">
-        {{ 'Hub.ChooseEyebrow' | translate }}
-      </span>
-      <p class="lg:col-span-8 text-lg sm:text-xl text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-3xl">
-        {{ 'Hub.Subtitle' | translate }}
-      </p>
+    <div class="reveal-up reveal-d2 mt-8 flex flex-wrap items-center gap-3">
+      <span class="gv-pill">{{ 'Hub.MetaLocation' | translate }}</span>
+      <span class="gv-pill">{{ 'Hub.MetaExperience' | translate }}</span>
+      <span class="gv-pill">{{ 'Hub.MetaMode' | translate }}</span>
     </div>
   </section>
 
-  <!-- Dual-Pillar Swiss Editorial Directory (Zero cards, pure 1px rules & negative space) -->
-  <section class="rule-t" aria-labelledby="hub-pillars-heading">
+  <!-- Dual-Pillar Clean Gallery Cards -->
+  <section aria-labelledby="hub-pillars-heading">
     <h2 id="hub-pillars-heading" class="sr-only">{{ 'Hub.ChooseTitle' | translate }}</h2>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border dark:divide-border-dark">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
       <!-- Pillar 01: Engineering Portfolio -->
       <a
         id="hub-card-portfolio"
         [routerLink]="i18n.portfolioRoute"
-        [appParallax]="0.07"
-        [parallaxMax]="18"
-        [parallaxDesktopOnly]="true"
-        [appEditorialCursor]="'01 · ' + ('NavPortfolio' | translate) + ' →'"
-        class="hub-column reveal-up reveal-d4 group block py-12 sm:py-16 lg:pr-14 no-underline text-left">
-        <div class="flex items-baseline justify-between gap-4 mb-8">
-          <span class="font-serif italic text-4xl sm:text-5xl text-ink-subtle/70 dark:text-ink-dark-muted/60 leading-none">
-            01
-          </span>
-          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted">
-            {{ 'Hub.Portfolio.Audience' | translate }}
-          </span>
+        [appEditorialCursor]="('NavPortfolio' | translate) + ' →'"
+        class="reveal-up reveal-d3 group flex flex-col justify-between rounded-3xl p-8 md:p-12 gv-surface hover:bg-[var(--bg-alt-hover)] transition-colors duration-200 no-underline">
+        <div>
+          <div class="flex items-center justify-between gap-4 mb-8">
+            <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+              01 · {{ 'Hub.Portfolio.Tag' | translate }}
+            </span>
+            <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+              {{ 'Hub.Portfolio.Audience' | translate }}
+            </span>
+          </div>
+
+          <h3 class="text-[28px] md:text-[38px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark mb-4">
+            {{ 'Hub.Portfolio.Title' | translate }}
+          </h3>
+
+          <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5] mb-8">
+            {{ 'Hub.Portfolio.Description' | translate }}
+          </p>
+
+          <ul class="space-y-3 text-[15px] text-ink-muted dark:text-ink-dark-muted mb-10">
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">1</span>
+              <span>{{ 'Hub.Portfolio.Point1' | translate }}</span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">2</span>
+              <span>{{ 'Hub.Portfolio.Point2' | translate }}</span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">3</span>
+              <span>{{ 'Hub.Portfolio.Point3' | translate }}</span>
+            </li>
+          </ul>
         </div>
 
-        <p class="font-mono text-xs uppercase tracking-[0.16em] text-ink-subtle dark:text-ink-dark-muted mb-3">
-          {{ 'Hub.Portfolio.Tag' | translate }}
-        </p>
-
-        <h3 class="hub-column-title font-serif font-normal text-4xl sm:text-5xl leading-[1.04] tracking-[-0.015em] text-ink dark:text-ink-dark mb-6 transition-colors">
-          {{ 'Hub.Portfolio.Title' | translate }}
-        </h3>
-
-        <p class="text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed mb-8 max-w-xl">
-          {{ 'Hub.Portfolio.Description' | translate }}
-        </p>
-
-        <ul class="divide-y divide-border/70 dark:divide-border-dark/70 border-y border-border/70 dark:border-border-dark/70 text-sm text-ink dark:text-ink-dark/90 mb-10">
-          <li class="py-3 flex items-baseline gap-4">
-            <span class="font-mono text-[11px] text-ink-subtle dark:text-ink-dark-muted">a.</span>
-            <span>{{ 'Hub.Portfolio.Point1' | translate }}</span>
-          </li>
-          <li class="py-3 flex items-baseline gap-4">
-            <span class="font-mono text-[11px] text-ink-subtle dark:text-ink-dark-muted">b.</span>
-            <span>{{ 'Hub.Portfolio.Point2' | translate }}</span>
-          </li>
-          <li class="py-3 flex items-baseline gap-4">
-            <span class="font-mono text-[11px] text-ink-subtle dark:text-ink-dark-muted">c.</span>
-            <span>{{ 'Hub.Portfolio.Point3' | translate }}</span>
-          </li>
-        </ul>
-
-        <div class="flex items-center justify-between gap-4">
-          <span class="swiss-link font-mono text-xs uppercase tracking-[0.16em] font-medium text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark">
-            <span>{{ 'Hub.Portfolio.Cta' | translate }}</span>
-            <span class="hub-arrow inline-block" aria-hidden="true">→</span>
-          </span>
+        <div class="flex items-center gap-2 text-[16px] font-medium text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
+          <span>{{ 'Hub.Portfolio.Cta' | translate }}</span>
+          <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
         </div>
       </a>
 
@@ -91,60 +71,53 @@
       <a
         id="hub-card-services"
         [routerLink]="i18n.servicesRoute"
-        [appParallax]="-0.07"
-        [parallaxMax]="18"
-        [parallaxDesktopOnly]="true"
-        [appEditorialCursor]="'02 · ' + ('NavRequestWebsite' | translate) + ' →'"
-        class="hub-column reveal-up reveal-d5 group block py-12 sm:py-16 lg:pl-14 no-underline text-left">
-        <div class="flex items-baseline justify-between gap-4 mb-8">
-          <span class="font-serif italic text-4xl sm:text-5xl text-accent dark:text-accent-dark leading-none">
-            02
-          </span>
-          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
-            {{ 'Hub.Services.Audience' | translate }}
-          </span>
+        [appEditorialCursor]="('NavRequestWebsite' | translate) + ' →'"
+        class="reveal-up reveal-d4 group flex flex-col justify-between rounded-3xl p-8 md:p-12 gv-surface hover:bg-[var(--bg-alt-hover)] transition-colors duration-200 no-underline">
+        <div>
+          <div class="flex items-center justify-between gap-4 mb-8">
+            <span class="font-mono text-xs uppercase tracking-[-0.02em] text-accent dark:text-accent-dark">
+              02 · {{ 'Hub.Services.Tag' | translate }}
+            </span>
+            <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+              {{ 'Hub.Services.Audience' | translate }}
+            </span>
+          </div>
+
+          <h3 class="text-[28px] md:text-[38px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark mb-4">
+            {{ 'Hub.Services.Title' | translate }}
+          </h3>
+
+          <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5] mb-8">
+            {{ 'Hub.Services.Description' | translate }}
+          </p>
+
+          <ul class="space-y-3 text-[15px] text-ink-muted dark:text-ink-dark-muted mb-10">
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-accent dark:text-accent-dark">1</span>
+              <span>{{ 'Hub.Services.Point1' | translate }}</span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-accent dark:text-accent-dark">2</span>
+              <span>{{ 'Hub.Services.Point2' | translate }}</span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-accent dark:text-accent-dark">3</span>
+              <span>{{ 'Hub.Services.Point3' | translate }}</span>
+            </li>
+          </ul>
         </div>
 
-        <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark mb-3">
-          {{ 'Hub.Services.Tag' | translate }}
-        </p>
-
-        <h3 class="hub-column-title font-serif font-normal text-4xl sm:text-5xl leading-[1.04] tracking-[-0.015em] text-ink dark:text-ink-dark mb-6 transition-colors">
-          {{ 'Hub.Services.Title' | translate }}
-        </h3>
-
-        <p class="text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed mb-8 max-w-xl">
-          {{ 'Hub.Services.Description' | translate }}
-        </p>
-
-        <ul class="divide-y divide-border/70 dark:divide-border-dark/70 border-y border-border/70 dark:border-border-dark/70 text-sm text-ink dark:text-ink-dark/90 mb-10">
-          <li class="py-3 flex items-baseline gap-4">
-            <span class="font-mono text-[11px] text-accent dark:text-accent-dark">a.</span>
-            <span>{{ 'Hub.Services.Point1' | translate }}</span>
-          </li>
-          <li class="py-3 flex items-baseline gap-4">
-            <span class="font-mono text-[11px] text-accent dark:text-accent-dark">b.</span>
-            <span>{{ 'Hub.Services.Point2' | translate }}</span>
-          </li>
-          <li class="py-3 flex items-baseline gap-4">
-            <span class="font-mono text-[11px] text-accent dark:text-accent-dark">c.</span>
-            <span>{{ 'Hub.Services.Point3' | translate }}</span>
-          </li>
-        </ul>
-
-        <div class="flex items-center justify-between gap-4">
-          <span class="swiss-link font-mono text-xs uppercase tracking-[0.16em] font-medium text-accent dark:text-accent-dark">
-            <span>{{ 'Hub.Services.Cta' | translate }}</span>
-            <span class="hub-arrow inline-block" aria-hidden="true">→</span>
-          </span>
+        <div class="flex items-center gap-2 text-[16px] font-medium text-accent dark:text-accent-dark">
+          <span>{{ 'Hub.Services.Cta' | translate }}</span>
+          <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
         </div>
       </a>
     </div>
   </section>
 
-  <!-- Editorial Footnote & Social -->
-  <section class="pt-10 rule-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-    <p class="text-sm text-ink-muted dark:text-ink-dark-muted max-w-xl">
+  <!-- Minimal Footnote & Social -->
+  <section class="mt-16 pt-8 rule-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+    <p class="text-[15px] text-ink-muted dark:text-ink-dark-muted max-w-xl leading-relaxed">
       {{ 'Hub.BottomNote' | translate }}
     </p>
     <app-social-media />

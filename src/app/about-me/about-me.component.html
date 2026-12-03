@@ -1,97 +1,72 @@
-<app-section-with-header id="about-me" index="01">
-  <div headerSection>
-    <h2>{{ 'AboutMe' | translate }}</h2>
-  </div>
-  <div bodySection class="flex flex-col gap-12">
-    <!-- Editorial Studio Portrait Spread: Overlaid on mobile, left-portrait + right-oriented overlapping text on desktop -->
-    <figure
-      appScrollReveal
-      (mousemove)="onStageMove($event)"
-      (mouseleave)="onStageLeave($event)"
-      (click)="openPortraitLightbox()"
-      [appEditorialCursor]="('LightboxExpand' | translate) + ' ↗'"
-      class="about-studio-stage relative min-h-[420px] sm:min-h-[440px] md:min-h-[380px] flex flex-col justify-end md:justify-center cursor-pointer">
-      <!-- Subtle pointer-tracked editorial studio light -->
-      <div class="about-studio-spotlight pointer-events-none absolute inset-0 z-[5]" aria-hidden="true"></div>
-
-      <!-- Parallax Portrait Layer -->
-      <div
-        [appParallax]="0.16"
-        [parallaxScale]="1.06"
-        [parallaxMax]="24"
-        class="pointer-events-none select-none absolute inset-0 flex items-end justify-center md:justify-start">
-        <img
-          src="assets/images/my-profile-picture.png"
-          alt="Pedro Antonio Moya García"
-          class="w-[310px] sm:w-[350px] md:w-[320px] lg:w-[350px] h-auto object-contain grayscale-[10%] contrast-[1.06]"
-          loading="lazy"
-          decoding="async" />
+<section id="about-me" class="py-16 md:py-28">
+  <div class="max-w-[1400px] mx-auto px-5 md:px-10">
+    <!-- Gabriel Valdivia 6-column About layout: 2-col 3:4 rounded portrait + 4-col editorial statement -->
+    <div class="grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-12 items-start">
+      <!-- 2-Column Rounded Portrait -->
+      <div appScrollReveal class="lg:col-span-2">
+        <button
+          type="button"
+          (click)="openPortraitLightbox()"
+          [appEditorialCursor]="('LightboxExpand' | translate) + ' ↗'"
+          aria-label="Pedro Antonio Moya García"
+          class="group relative block w-full max-w-[360px] aspect-[3/4] rounded-2xl overflow-hidden bg-surface-elevated dark:bg-surface-dark-elevated border border-border dark:border-border-dark text-left">
+          <img
+            src="assets/images/my-profile-picture.png"
+            alt="Pedro Antonio Moya García"
+            class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            loading="lazy"
+            decoding="async" />
+        </button>
       </div>
 
-      <!-- Atmospheric Scrim -->
-      <div class="about-studio-scrim pointer-events-none absolute inset-0" aria-hidden="true"></div>
-
-      <!-- Top-left editorial marker (like magazine slide indicator) -->
-      <div class="relative z-10 flex items-center justify-between px-6 sm:px-8 pt-6 md:absolute md:top-6 md:inset-x-8 md:p-0">
-        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2EFE9]/75">
-          01 / {{ 'AboutMe' | translate }}
-        </span>
-        <span class="w-6 h-[2px] bg-[#E85D44]" aria-hidden="true"></span>
-      </div>
-
-      <!-- Overlaid Editorial Copy (Centered-bottom/left on mobile, right-oriented overlapping portrait on desktop) -->
-      <figcaption class="relative z-10 mt-auto md:mt-0 px-6 sm:px-8 pb-8 pt-28 md:py-14 md:pl-[38%] lg:pl-[40%] md:pr-10 flex flex-col gap-4">
-        <span class="w-7 h-[2px] bg-[#F2EFE9]/85 hidden md:block" aria-hidden="true"></span>
-        <p class="text-[1.05rem] sm:text-lg md:text-[1.125rem] font-medium leading-[1.6] tracking-[-0.01em] text-[#F5F2EB]">
+      <!-- 4-Column Statement & Bio -->
+      <div appScrollReveal class="lg:col-span-4 flex flex-col gap-8">
+        <h2 class="text-[26px] sm:text-[34px] lg:text-[42px] font-normal leading-[1.2] tracking-[-0.03em] text-ink dark:text-ink-dark">
           {{ 'AboutMeContentLine1' | translate }}
+        </h2>
+
+        <p class="text-[17px] sm:text-[19px] lg:text-[20px] leading-[1.55] text-ink-muted dark:text-ink-dark-muted max-w-3xl">
+          {{ 'AboutMeContentLine2' | translate }}
         </p>
-        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E85D44] pt-1">
-          Pedro Antonio Moya García · NL · DE · ES
-        </p>
-      </figcaption>
-    </figure>
 
-    <!-- Continuing Editorial Prose -->
-    <div class="text-base sm:text-lg leading-[1.8] text-ink-muted dark:text-ink-dark-muted">
-      <p>{{ 'AboutMeContentLine2' | translate }}</p>
-    </div>
-
-    <!-- Education & Languages Hairline Index -->
-    <div class="pt-8 rule-t flex flex-col gap-6">
-      <h3 class="font-mono text-xs uppercase tracking-[0.18em] text-ink-subtle dark:text-ink-dark-muted">
-        {{ 'EducationTitle' | translate }}
-      </h3>
-
-      <div class="divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
-        <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-          <span class="sm:col-span-3 font-mono text-xs text-accent dark:text-accent-dark">
-            {{ 'EducationUA.Dates' | translate }}
+        <!-- Clean Minimalist Education & Languages Rows -->
+        <div class="pt-8 rule-t flex flex-col gap-6">
+          <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+            {{ 'EducationTitle' | translate }}
           </span>
-          <div class="sm:col-span-9 flex flex-col gap-1">
-            <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'EducationUA.Degree' | translate }}</span>
-            <span class="text-sm text-ink-muted dark:text-ink-dark-muted">{{ 'EducationUA.School' | translate }}</span>
+
+          <div class="divide-y divide-border dark:divide-border-dark">
+            <div appScrollFocus class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-3 font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
+                {{ 'EducationUA.Dates' | translate }}
+              </span>
+              <div class="sm:col-span-9 flex flex-col gap-1">
+                <span class="text-[17px] text-ink dark:text-ink-dark">{{ 'EducationUA.Degree' | translate }}</span>
+                <span class="text-[15px] text-ink-muted dark:text-ink-dark-muted">{{ 'EducationUA.School' | translate }}</span>
+              </div>
+            </div>
+
+            <div appScrollFocus class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-3 font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
+                {{ 'EducationErasmus.Dates' | translate }}
+              </span>
+              <div class="sm:col-span-9 flex flex-col gap-1">
+                <span class="text-[17px] text-ink dark:text-ink-dark">{{ 'EducationErasmus.Degree' | translate }}</span>
+                <span class="text-[15px] text-ink-muted dark:text-ink-dark-muted">{{ 'EducationErasmus.School' | translate }}</span>
+              </div>
+            </div>
+
+            <div appScrollFocus class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+                {{ 'LanguagesLabel' | translate }}
+              </span>
+              <span class="sm:col-span-9 text-[15px] text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+                {{ 'LanguagesValue' | translate }}
+              </span>
+            </div>
           </div>
-        </div>
-
-        <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-          <span class="sm:col-span-3 font-mono text-xs text-accent dark:text-accent-dark">
-            {{ 'EducationErasmus.Dates' | translate }}
-          </span>
-          <div class="sm:col-span-9 flex flex-col gap-1">
-            <span class="font-semibold text-base text-ink dark:text-ink-dark">{{ 'EducationErasmus.Degree' | translate }}</span>
-            <span class="text-sm text-ink-muted dark:text-ink-dark-muted">{{ 'EducationErasmus.School' | translate }}</span>
-          </div>
-        </div>
-
-        <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-          <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted">
-            {{ 'LanguagesLabel' | translate }}
-          </span>
-          <span class="sm:col-span-9 text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-            {{ 'LanguagesValue' | translate }}
-          </span>
         </div>
       </div>
     </div>
   </div>
-</app-section-with-header>
+</section>

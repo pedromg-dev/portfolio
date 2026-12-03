@@ -1,38 +1,31 @@
 @if (state.isOpen && currentItem) {
   <div
-    class="lightbox-backdrop fixed inset-0 z-50 flex flex-col justify-between"
+    class="lightbox-backdrop fixed inset-0 z-50 flex flex-col justify-between bg-surface/95 dark:bg-surface-dark/95"
     role="dialog"
     aria-modal="true"
     [attr.aria-label]="currentItem.title"
     (click)="onBackdropClick($event)">
 
-    <!-- Top Architectural Bar -->
-    <div class="lightbox-bar w-full px-5 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-4">
-      <div class="flex items-baseline gap-4 min-w-0">
+    <!-- Top Floating Bar -->
+    <div class="w-full px-5 md:px-10 py-5 flex items-center justify-between gap-4">
+      <div class="flex items-baseline gap-3 min-w-0">
         @if (state.items.length > 1) {
-          <span class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark shrink-0">
+          <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted shrink-0">
             {{ formattedIndex }} / {{ formattedTotal }}
           </span>
         }
-        <div class="min-w-0">
-          <p class="font-serif text-lg sm:text-xl text-ink dark:text-ink-dark truncate">
-            {{ currentItem.title }}
-          </p>
-          @if (currentItem.subtitle) {
-            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted truncate">
-              {{ currentItem.subtitle }}
-            </p>
-          }
-        </div>
+        <p class="text-base md:text-lg text-ink dark:text-ink-dark truncate">
+          {{ currentItem.title }}
+        </p>
       </div>
 
-      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+      <div class="flex items-center gap-3 shrink-0">
         @if (currentItem.href) {
           <a
             [href]="currentItem.href"
             target="_blank"
             rel="noopener noreferrer"
-            class="swiss-link font-mono text-xs uppercase tracking-[0.14em] text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark">
+            class="gv-pill no-underline">
             <span>{{ currentItem.hrefLabel || ('VisitWebsite' | translate) }}</span>
             <span aria-hidden="true">↗</span>
           </a>
@@ -41,20 +34,20 @@
           type="button"
           (click)="lightbox.close()"
           aria-label="Close"
-          class="lightbox-control w-10 h-10 inline-flex items-center justify-center font-mono text-lg text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark">
+          class="gv-floating-btn inline-flex items-center justify-center text-lg">
           ×
         </button>
       </div>
     </div>
 
     <!-- Center Media Stage -->
-    <div class="relative flex-1 flex items-center justify-center px-5 sm:px-14 py-6 min-h-0" (click)="onBackdropClick($event)">
+    <div class="relative flex-1 flex items-center justify-center px-5 md:px-16 py-4 min-h-0" (click)="onBackdropClick($event)">
       @if (state.items.length > 1) {
         <button
           type="button"
           (click)="lightbox.prev()"
           aria-label="Previous"
-          class="lightbox-nav hidden sm:inline-flex left-6 lg:left-10">
+          class="gv-floating-btn hidden md:inline-flex items-center justify-center absolute left-8 top-1/2 -translate-y-1/2 text-base">
           ←
         </button>
       }
@@ -67,7 +60,7 @@
           <img
             [src]="currentItem.src"
             [alt]="currentItem.alt"
-            class="max-h-[78vh] w-auto max-w-full object-contain border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated" />
+            class="max-h-[78vh] w-auto max-w-full object-contain rounded-2xl border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated" />
         </picture>
       </figure>
 
@@ -76,7 +69,7 @@
           type="button"
           (click)="lightbox.next()"
           aria-label="Next"
-          class="lightbox-nav hidden sm:inline-flex right-6 lg:right-10">
+          class="gv-floating-btn hidden md:inline-flex items-center justify-center absolute right-8 top-1/2 -translate-y-1/2 text-base">
           →
         </button>
       }
@@ -84,22 +77,10 @@
 
     <!-- Mobile Bottom Controls -->
     @if (state.items.length > 1) {
-      <div class="sm:hidden lightbox-bar-bottom px-5 py-3 flex items-center justify-between">
-        <button
-          type="button"
-          (click)="lightbox.prev()"
-          class="font-mono text-xs uppercase tracking-[0.16em] text-ink dark:text-ink-dark py-2 px-3 border border-border dark:border-border-dark">
-          ← Prev
-        </button>
-        <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
-          {{ formattedIndex }} / {{ formattedTotal }}
-        </span>
-        <button
-          type="button"
-          (click)="lightbox.next()"
-          class="font-mono text-xs uppercase tracking-[0.16em] text-ink dark:text-ink-dark py-2 px-3 border border-border dark:border-border-dark">
-          Next →
-        </button>
+      <div class="md:hidden px-5 py-4 flex items-center justify-between">
+        <button type="button" (click)="lightbox.prev()" class="gv-pill">← Prev</button>
+        <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">{{ formattedIndex }} / {{ formattedTotal }}</span>
+        <button type="button" (click)="lightbox.next()" class="gv-pill">Next →</button>
       </div>
     }
   </div>

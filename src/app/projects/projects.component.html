@@ -1,152 +1,139 @@
-<app-section-with-header id="projects" index="04">
+<app-section-with-header id="projects">
   <div headerSection>
     <h2>{{ 'MyProjects' | translate }}</h2>
   </div>
   <div bodySection>
-    <div class="divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
+    <div class="flex flex-col gap-14">
 
       <!-- 01. KAIA — Crecer en Conexión -->
-      <article appScrollReveal appScrollFocus class="py-10 flex flex-col gap-5">
-        <div class="flex flex-wrap items-baseline justify-between gap-3">
-          <span class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
-            01 · {{ 'ProjectKaiaBadge' | translate }}
-          </span>
-          <a
-            href="https://www.kaiacrecerenconexion.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="swiss-link font-mono text-xs uppercase tracking-[0.14em] text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark">
-            <span>{{ 'VisitWebsite' | translate }}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <h3 class="font-serif font-normal text-3xl sm:text-4xl leading-tight text-ink dark:text-ink-dark">
-          <a
-            href="https://www.kaiacrecerenconexion.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="no-underline text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors">
-            {{ 'ProjectKaiaTitle' | translate }}
-          </a>
-        </h3>
-
-        <!-- Parallax Website Preview Frame (zero rounded card, crisp 1px architectural frame, click to lightbox) -->
+      <article appScrollReveal appScrollFocus class="flex flex-col gap-5 pb-12 rule-b">
         <button
           type="button"
           (click)="openProjectLightbox(0)"
           [appEditorialCursor]="('LightboxExpand' | translate) + ' ↗'"
           [attr.aria-label]="('LightboxExpand' | translate) + ' · ' + ('ProjectKaiaTitle' | translate)"
-          class="editorial-media-frame group block relative w-full aspect-[16/9] overflow-hidden border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated text-left">
+          class="editorial-media-frame group block relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated text-left">
           <img
-            src="assets/images/project-kaia.png"
+            src="assets/images/showcase/kaia-desktop-1.png"
             alt="KAIA — Crecer en Conexión (kaiacrecerenconexion.com)"
-            [appParallax]="0.18"
-            [parallaxScale]="1.12"
-            [parallaxMax]="28"
             class="w-full h-full object-cover object-top"
             loading="lazy"
             decoding="async" />
         </button>
 
-        <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-2xl">
-          {{ 'ProjectKaiaDescription' | translate }}
-        </p>
-
-        <p class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
-          Web Corporativa · E-Commerce · SEO Local · ES / EN
-        </p>
-      </article>
-
-      <!-- 02. Novelda Tech -->
-      <article appScrollReveal appScrollFocus class="py-10 flex flex-col gap-5">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
-          <span class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
-            02 · {{ 'ProjectTechNoveldaBadge' | translate }}
-          </span>
+          <h3 class="text-[24px] md:text-[32px] font-normal leading-[1.2] tracking-[-0.025em] text-ink dark:text-ink-dark">
+            <a
+              href="https://www.kaiacrecerenconexion.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="no-underline hover:text-accent dark:hover:text-accent-dark transition-colors">
+              {{ 'ProjectKaiaTitle' | translate }}
+            </a>
+          </h3>
           <a
-            href="https://tech.novelda.es"
+            href="https://www.kaiacrecerenconexion.com"
             target="_blank"
             rel="noopener noreferrer"
-            class="swiss-link font-mono text-xs uppercase tracking-[0.14em] text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark">
+            class="gv-pill whitespace-nowrap shrink-0 no-underline">
             <span>{{ 'VisitWebsite' | translate }}</span>
             <span aria-hidden="true">↗</span>
           </a>
         </div>
 
-        <h3 class="font-serif font-normal text-3xl sm:text-4xl leading-tight text-ink dark:text-ink-dark">
-          <a
-            href="https://tech.novelda.es"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="no-underline text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors">
-            {{ 'ProjectTechNoveldaTitle' | translate }}
-          </a>
-        </h3>
+        <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5] max-w-2xl">
+          {{ 'ProjectKaiaDescription' | translate }}
+        </p>
 
-        <!-- Parallax Website Preview Frame (click to lightbox) -->
+        <div class="flex flex-wrap gap-2">
+          <span class="gv-pill">Web Corporativa</span>
+          <span class="gv-pill">E-Commerce</span>
+          <span class="gv-pill">SEO Local</span>
+          <span class="gv-pill">ES / EN</span>
+        </div>
+      </article>
+
+      <!-- 02. Novelda Tech -->
+      <article appScrollReveal appScrollFocus class="flex flex-col gap-5 pb-12 rule-b">
         <button
           type="button"
           (click)="openProjectLightbox(1)"
           [appEditorialCursor]="('LightboxExpand' | translate) + ' ↗'"
           [attr.aria-label]="('LightboxExpand' | translate) + ' · ' + ('ProjectTechNoveldaTitle' | translate)"
-          class="editorial-media-frame group block relative w-full aspect-[16/9] overflow-hidden border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated text-left">
+          class="editorial-media-frame group block relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-border dark:border-border-dark bg-surface-elevated dark:bg-surface-dark-elevated text-left">
           <img
-            src="assets/images/project-tech-novelda.png"
+            src="assets/images/showcase/tech-novelda-desktop-1.png"
             alt="Novelda Tech 2026 (tech.novelda.es)"
-            [appParallax]="0.18"
-            [parallaxScale]="1.12"
-            [parallaxMax]="28"
             class="w-full h-full object-cover object-top"
             loading="lazy"
             decoding="async" />
         </button>
 
-        <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-2xl">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h3 class="text-[24px] md:text-[32px] font-normal leading-[1.2] tracking-[-0.025em] text-ink dark:text-ink-dark">
+            <a
+              href="https://tech.novelda.es"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="no-underline hover:text-accent dark:hover:text-accent-dark transition-colors">
+              {{ 'ProjectTechNoveldaTitle' | translate }}
+            </a>
+          </h3>
+          <a
+            href="https://tech.novelda.es"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gv-pill whitespace-nowrap shrink-0 no-underline">
+            <span>{{ 'VisitWebsite' | translate }}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5] max-w-2xl">
           {{ 'ProjectTechNoveldaDescription' | translate }}
         </p>
 
-        <p class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
-          WordPress a Medida · Reservas · Modo Claro/Oscuro · SEO Local
-        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="gv-pill">WordPress</span>
+          <span class="gv-pill">Reservas</span>
+          <span class="gv-pill">Modo Claro / Oscuro</span>
+          <span class="gv-pill">SEO Local</span>
+        </div>
       </article>
 
-      <!-- 03. Plataforma N1+ -->
-      <article appScrollReveal appScrollFocus class="py-10 flex flex-col gap-4">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <span class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
-            03 · {{ 'ProjectN1Badge' | translate }}
-          </span>
-        </div>
-        <h3 class="font-serif font-normal text-3xl sm:text-4xl leading-tight text-ink dark:text-ink-dark">
+      <!-- 03. Plataforma N1+ (Zero PNG icons) -->
+      <article appScrollReveal appScrollFocus class="flex flex-col gap-4 pb-12 rule-b">
+        <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+          {{ 'ProjectN1Badge' | translate }}
+        </span>
+        <h3 class="text-[24px] md:text-[32px] font-normal leading-[1.2] tracking-[-0.025em] text-ink dark:text-ink-dark">
           {{ 'ProjectN1Title' | translate }}
         </h3>
-        <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-2xl">
+        <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5] max-w-2xl">
           {{ 'ProjectN1Description' | translate }}
         </p>
-        <div class="flex flex-wrap gap-6 pt-3 items-end">
-          <app-tech-logo url="assets/images/Net-Core.png" name=".NET" customImageWidth="44" />
-          <app-tech-logo url="assets/images/Angular.png" name="Web & Mobile" />
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="gv-pill">.NET</span>
+          <span class="gv-pill">Angular</span>
+          <span class="gv-pill">Web &amp; Mobile</span>
         </div>
       </article>
 
-      <!-- 04. Foodapet -->
-      <article appScrollReveal appScrollFocus class="py-10 flex flex-col gap-4">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <span class="font-mono text-xs uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
-            04 · {{ 'ProjectFoodapetBadge' | translate }}
-          </span>
-        </div>
-        <h3 class="font-serif font-normal text-3xl sm:text-4xl leading-tight text-ink dark:text-ink-dark">
+      <!-- 04. Foodapet (Zero PNG icons) -->
+      <article appScrollReveal appScrollFocus class="flex flex-col gap-4">
+        <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+          {{ 'ProjectFoodapetBadge' | translate }}
+        </span>
+        <h3 class="text-[24px] md:text-[32px] font-normal leading-[1.2] tracking-[-0.025em] text-ink dark:text-ink-dark">
           {{ 'ProjectFoodapetTitle' | translate }}
         </h3>
-        <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-2xl">
+        <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5] max-w-2xl">
           {{ 'ProjectFoodapetDescription' | translate }}
         </p>
-        <div class="flex flex-wrap gap-6 pt-3 items-end">
-          <app-tech-logo url="assets/images/Net-Core.png" name=".NET Backend" customImageWidth="44" />
-          <app-tech-logo url="assets/images/C-Sharp.png" name="C#" />
-          <app-tech-logo url="assets/images/HTML-icon.png" name="Ionic Hybrid" />
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="gv-pill">.NET Backend</span>
+          <span class="gv-pill">C#</span>
+          <span class="gv-pill">Ionic Hybrid</span>
         </div>
       </article>
 
