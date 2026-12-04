@@ -118,8 +118,8 @@ export class SeoService {
 
     if (kind === 'services') {
       const pageTitle = isEs
-        ? 'Páginas Web en Novelda y a Medida | Desarrollador Web — Pedro Moya'
-        : 'Custom Websites in Novelda & Online | Web Developer — Pedro Moya';
+        ? 'Páginas Web a Medida | Desarrollador Web — Pedro Moya'
+        : 'Custom Websites | Web Developer — Pedro Moya';
       const description = isEs
         ? 'Desarrollador web en Novelda (Alicante) y online. Diseño y desarrollo de páginas web a medida para empresas, pymes y autónomos: webs rápidas, seguras y optimizadas para posicionar en Google.'
         : 'Independent web developer in Novelda (Alicante) and 100% remote. Bespoke, fast, SEO-ready websites and web applications engineered for businesses and independent professionals.';
