@@ -1,0 +1,63 @@
+<div
+  #viewport
+  class="marquee-viewport edge-fade-x select-none"
+  [class.is-dragging]="isDragging"
+  [class.is-reduced]="reducedMotion"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp($event)"
+  (pointercancel)="onPointerUp($event)">
+
+  <div #track class="marquee-track flex items-start will-change-transform">
+    @for (group of repeatGroups; track group; let gIdx = $index) {
+      <div
+        #firstGroup
+        [attr.aria-hidden]="gIdx > 0 ? 'true' : null"
+        class="marquee-group flex items-start shrink-0">
+        @for (slide of items; track slide.id; let idx = $index) {
+          <article class="marquee-item shrink-0 flex flex-col">
+            <button
+              type="button"
+              (click)="openLightbox(idx)"
+              [attr.tabindex]="gIdx > 0 ? -1 : 0"
+              [appEditorialCursor]="'LightboxExpand' | translate"
+              [attr.aria-label]="('LightboxExpand' | translate) + ' · ' + (slide.projectKey | translate)"
+              class="marquee-frame editorial-media-frame group relative w-full overflow-hidden bg-surface-elevated dark:bg-surface-dark-elevated text-left">
+              <picture class="block w-full h-full pointer-events-none">
+                <source media="(max-width: 767px)" [srcset]="slide.mobileSrc" />
+                <img
+                  [src]="slide.desktopSrc"
+                  [alt]="slide.alt"
+                  draggable="false"
+                  class="w-full h-full object-cover object-top"
+                  loading="lazy"
+                  decoding="async" />
+              </picture>
+            </button>
+
+            <div class="pt-3.5 flex items-baseline justify-between gap-4">
+              <div class="min-w-0">
+                <h3 class="text-[16px] md:text-[18px] font-normal leading-snug tracking-[-0.02em] text-ink dark:text-ink-dark truncate">
+                  {{ slide.projectKey | translate }}
+                </h3>
+                <p class="font-mono text-[11px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted truncate">
+                  {{ slide.displayUrl }}
+                </p>
+              </div>
+              <a
+                [href]="slide.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.tabindex]="gIdx > 0 ? -1 : 0"
+                class="whitespace-nowrap shrink-0 text-xs font-mono uppercase tracking-[-0.02em] text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+                {{ 'VisitWebsite' | translate }}
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</div>

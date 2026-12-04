@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+
+.marquee-viewport {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  overflow-x: clip;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.marquee-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.marquee-viewport.is-reduced {
+  overflow-x: auto;
+  cursor: default;
+}
+
+.marquee-group {
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.marquee-item {
+  width: 220px;
+}
+
+.marquee-frame {
+  aspect-ratio: 390 / 670;
+  border-radius: 16px;
+}
+
+@media (min-width: 768px) {
+  .marquee-group {
+    gap: 1.75rem;
+    padding-right: 1.75rem;
+  }
+
+  .marquee-item {
+    width: 430px;
+  }
+
+  .marquee-frame {
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .marquee-item {
+    width: 470px;
+  }
+}
+
+.marquee-frame:hover img {
+  transform: scale(1.02);
+}

@@ -26,100 +26,16 @@
     </div>
   </header>
 
-  <!-- Section 01: Full-Bleed Showcase Carousel -->
+  <!-- Section 01: Dynamic Rotating Showcase Marquee (Gabriel Valdivia Work Marquee style) -->
   <section id="trabajos" class="pt-16 pb-16 md:pt-28 md:pb-24" aria-labelledby="services-showcase-heading">
-    <div class="section-divider pt-10 md:pt-14 flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-10">
-      <div class="flex flex-col gap-2">
-        <span class="font-mono text-xs tracking-[0.12em] uppercase text-accent dark:text-accent-dark">01</span>
-        <h2 id="services-showcase-heading" class="text-[28px] md:text-[40px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark">
-          {{ 'Showcase.Title' | translate }}
-        </h2>
-      </div>
-
-      <div class="flex items-center gap-5 font-mono text-xs uppercase tracking-[-0.02em]">
-        <button
-          type="button"
-          (click)="stepShowcase(-1)"
-          class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">
-          {{ 'ShowcasePrev' | translate }}
-        </button>
-        <span class="text-ink-subtle dark:text-ink-dark-muted">
-          {{ formattedSlideIndex }} / {{ formattedSlideTotal }}
-        </span>
-        <button
-          type="button"
-          (click)="stepShowcase(1)"
-          class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">
-          {{ 'ShowcaseNext' | translate }}
-        </button>
-      </div>
+    <div class="section-divider pt-10 md:pt-14 flex flex-col gap-2 mb-8 md:mb-10">
+      <span class="font-mono text-xs tracking-[0.12em] uppercase text-accent dark:text-accent-dark">01</span>
+      <h2 id="services-showcase-heading" class="text-[28px] md:text-[40px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark">
+        {{ 'Showcase.Title' | translate }}
+      </h2>
     </div>
 
-    <!-- Full-bleed viewport strip -->
-    <div class="showcase-viewport">
-      <div
-        #showcaseTrack
-        (scroll)="onShowcaseScroll()"
-        class="showcase-track flex items-stretch gap-5 md:gap-8 overflow-x-auto pb-2"
-        tabindex="0"
-        aria-label="Carrusel de proyectos realizados">
-        @for (slide of showcaseSlides; track slide.id; let idx = $index) {
-          <article class="showcase-slide shrink-0 flex flex-col">
-            <button
-              type="button"
-              (click)="openShowcaseLightbox(idx)"
-              [appEditorialCursor]="'LightboxExpand' | translate"
-              [attr.aria-label]="('LightboxExpand' | translate) + ' · ' + (slide.projectKey | translate)"
-              class="showcase-frame editorial-media-frame group relative w-full overflow-hidden bg-surface-elevated dark:bg-surface-dark-elevated text-left">
-              <picture class="block w-full h-full">
-                <source media="(max-width: 767px)" [srcset]="slide.mobileSrc" />
-                <img
-                  [src]="slide.desktopSrc"
-                  [alt]="slide.alt"
-                  class="w-full h-full object-cover object-top"
-                  loading="lazy"
-                  decoding="async" />
-              </picture>
-            </button>
-
-            <!-- Clean linear metadata below each slide (no pills, no arrows) -->
-            <div class="pt-5 flex flex-col gap-2">
-              <div class="flex items-baseline justify-between gap-4">
-                <h3 class="text-[20px] md:text-[26px] font-normal leading-[1.2] tracking-[-0.025em] text-ink dark:text-ink-dark">
-                  {{ slide.projectKey | translate }}
-                </h3>
-                <a
-                  [href]="slide.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="whitespace-nowrap shrink-0 text-sm text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
-                  {{ 'VisitWebsite' | translate }}
-                </a>
-              </div>
-              <p class="text-[14px] md:text-[16px] text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-2xl">
-                {{ slide.captionKey | translate }}
-              </p>
-              <p class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
-                {{ slide.displayUrl }} · {{ slide.tags.join(' · ') }}
-              </p>
-            </div>
-          </article>
-        }
-      </div>
-    </div>
-
-    <!-- Minimal Hairline Progress -->
-    <div class="mt-6 flex items-center gap-2 max-w-xs">
-      @for (slide of showcaseSlides; track slide.id; let idx = $index) {
-        <button
-          type="button"
-          (click)="scrollToShowcaseSlide(idx)"
-          [attr.aria-label]="'Slide ' + (idx + 1)"
-          class="h-[2px] flex-1 transition-colors duration-300"
-          [ngClass]="activeSlideIndex === idx ? 'bg-ink dark:bg-ink-dark' : 'bg-border dark:bg-border-dark'">
-        </button>
-      }
-    </div>
+    <app-showcase-marquee [items]="showcaseSlides" />
   </section>
 
   <!-- Section 02: Value Proposition (Gabriel 6-col Approach layout) -->
