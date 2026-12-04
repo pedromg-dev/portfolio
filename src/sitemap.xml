@@ -5,7 +5,7 @@
     <loc>https://www.pedromg.dev/es</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/en" />
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -13,7 +13,7 @@
     <loc>https://www.pedromg.dev/en</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/en" />
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -52,55 +52,5 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es/solicitar-web" />
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-  </url>
-
-  <!-- Legal Pages -->
-  <url>
-    <loc>https://www.pedromg.dev/es/aviso-legal</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/aviso-legal" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/legal-notice" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es/aviso-legal" />
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.pedromg.dev/en/legal-notice</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/aviso-legal" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/legal-notice" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es/aviso-legal" />
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.pedromg.dev/es/privacidad</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/privacidad" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/privacy-policy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es/privacidad" />
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.pedromg.dev/en/privacy-policy</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/privacidad" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/privacy-policy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es/privacidad" />
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.pedromg.dev/es/cookies</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/cookies" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/cookies-policy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es/cookies" />
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.pedromg.dev/en/cookies-policy</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.pedromg.dev/es/cookies" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en/cookies-policy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es/cookies" />
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
 </urlset>

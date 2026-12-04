@@ -72,7 +72,7 @@ export class SeoService {
         canonical,
         esUrl: `${SITE_URL}/es`,
         enUrl: `${SITE_URL}/en`,
-        xDefaultUrl: `${SITE_URL}/`,
+        xDefaultUrl: `${SITE_URL}/en`,
         ogType: 'website',
         siteName: isEs
           ? 'Pedro Antonio Moya García — Portfolio & Desarrollo Web'
