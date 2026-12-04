@@ -1,8 +1,13 @@
-<section [id]="id" class="py-16 md:py-28">
+<section [id]="id" class="pt-24 pb-16 md:pt-36 md:pb-24">
   <div class="max-w-[1400px] mx-auto px-5 md:px-10">
-    <div class="grid grid-cols-1 lg:grid-cols-6 gap-8 lg:gap-10 items-start">
-      <!-- 2-Column Sidebar Title (Gabriel Valdivia 6-col grid) -->
-      <div class="lg:col-span-2 lg:sticky lg:top-24 flex flex-col items-start gap-2">
+    <div class="section-divider pt-10 md:pt-14 grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-12 items-start">
+      <!-- 2-Column Sticky Chapter Header -->
+      <div class="lg:col-span-2 lg:sticky lg:top-24 flex flex-col items-start gap-2.5">
+        @if (index) {
+          <span class="font-mono text-xs tracking-[0.12em] uppercase text-accent dark:text-accent-dark">
+            {{ index }}
+          </span>
+        }
         <div class="text-[28px] md:text-[40px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark">
           <ng-content select="[headerSection]"></ng-content>
         </div>

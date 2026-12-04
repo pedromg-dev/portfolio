@@ -26,12 +26,15 @@
     </div>
   </header>
 
-  <!-- Full-Bleed Showcase Carousel (2 unique projects: mobile captures on mobile, web captures on desktop, zero boxes/overlays) -->
-  <section id="trabajos" class="py-10 md:py-16" aria-labelledby="services-showcase-heading">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-6 md:mb-8">
-      <h2 id="services-showcase-heading" class="text-[26px] md:text-[38px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark">
-        {{ 'Showcase.Title' | translate }}
-      </h2>
+  <!-- Section 01: Full-Bleed Showcase Carousel -->
+  <section id="trabajos" class="pt-16 pb-16 md:pt-28 md:pb-24" aria-labelledby="services-showcase-heading">
+    <div class="section-divider pt-10 md:pt-14 flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-10">
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-xs tracking-[0.12em] uppercase text-accent dark:text-accent-dark">01</span>
+        <h2 id="services-showcase-heading" class="text-[28px] md:text-[40px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark">
+          {{ 'Showcase.Title' | translate }}
+        </h2>
+      </div>
 
       <div class="flex items-center gap-5 font-mono text-xs uppercase tracking-[-0.02em]">
         <button
@@ -119,10 +122,11 @@
     </div>
   </section>
 
-  <!-- Section 01: Value Proposition (Gabriel 6-col Approach layout) -->
-  <section id="servicios-beneficios" class="py-16 md:py-28 rule-t" aria-labelledby="services-benefits-heading">
-    <div class="grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-12 items-start">
-      <div class="lg:col-span-2 lg:sticky lg:top-24">
+  <!-- Section 02: Value Proposition (Gabriel 6-col Approach layout) -->
+  <section id="servicios-beneficios" class="pt-20 pb-16 md:pt-32 md:pb-24" aria-labelledby="services-benefits-heading">
+    <div class="section-divider pt-10 md:pt-14 grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-2 lg:sticky lg:top-24 flex flex-col gap-2.5">
+        <span class="font-mono text-xs tracking-[0.12em] uppercase text-accent dark:text-accent-dark">02</span>
         <h2 id="services-benefits-heading" class="text-[28px] md:text-[40px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark">
           {{ 'CustomWebBenefitsTitle' | translate }}
         </h2>
@@ -164,10 +168,11 @@
     </div>
   </section>
 
-  <!-- Section 02: Interactive Quote Request Form (Linear, directly on canvas, zero wrapping box) -->
-  <section id="solicitud" class="py-16 md:py-28 rule-t" aria-labelledby="services-form-heading">
-    <div class="grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-12 items-start">
-      <div class="lg:col-span-2 lg:sticky lg:top-24 flex flex-col gap-3">
+  <!-- Section 03: Interactive Quote Request Form (Linear, directly on canvas, zero wrapping box) -->
+  <section id="solicitud" class="pt-20 pb-16 md:pt-32 md:pb-24" aria-labelledby="services-form-heading">
+    <div class="section-divider pt-10 md:pt-14 grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-2 lg:sticky lg:top-24 flex flex-col gap-2.5">
+        <span class="font-mono text-xs tracking-[0.12em] uppercase text-accent dark:text-accent-dark">03</span>
         <h2 id="services-form-heading" class="text-[28px] md:text-[40px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark">
           {{ 'CustomWebFormTitle' | translate }}
         </h2>
@@ -429,58 +434,58 @@
     </div>
   </section>
 
-  <!-- Section 03: Engineering Process (Asymmetric 2-col, zero cards) -->
-  <section id="proceso" class="py-16 sm:py-24 rule-t" aria-labelledby="services-process-heading">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-      <div class="lg:col-span-4 lg:sticky lg:top-32 flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">03</span>
-        <h2 id="services-process-heading" class="font-serif font-normal text-4xl sm:text-5xl leading-[1.02] tracking-[-0.015em] text-ink dark:text-ink-dark">
+  <!-- Section 04: Engineering Process -->
+  <section id="proceso" class="pt-20 pb-16 md:pt-32 md:pb-24" aria-labelledby="services-process-heading">
+    <div class="section-divider pt-10 md:pt-14 grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-2 lg:sticky lg:top-24 flex flex-col gap-2.5">
+        <span class="font-mono text-xs tracking-[0.12em] uppercase text-accent dark:text-accent-dark">04</span>
+        <h2 id="services-process-heading" class="text-[28px] md:text-[40px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark">
           {{ 'CustomWebProcessTitle' | translate }}
         </h2>
       </div>
 
-      <div appScrollReveal class="lg:col-span-8 divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
-        <div appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
-          <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 01</span>
-          <div class="sm:col-span-10 flex flex-col gap-2">
-            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep1Title' | translate }}</h3>
-            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep1Desc' | translate }}</p>
+      <div appScrollReveal class="lg:col-span-4 divide-y divide-border dark:divide-border-dark">
+        <div appScrollFocus class="py-8 first:pt-0 grid grid-cols-12 gap-4 items-baseline">
+          <span class="col-span-2 sm:col-span-1 font-mono text-[16px] md:text-[20px] tabular-nums text-ink-subtle dark:text-ink-dark-muted">1</span>
+          <div class="col-span-10 sm:col-span-11 flex flex-col gap-2">
+            <h3 class="text-[20px] md:text-[26px] font-normal tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebStep1Title' | translate }}</h3>
+            <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5]">{{ 'CustomWebStep1Desc' | translate }}</p>
           </div>
         </div>
 
-        <div appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
-          <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 02</span>
-          <div class="sm:col-span-10 flex flex-col gap-2">
-            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep2Title' | translate }}</h3>
-            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep2Desc' | translate }}</p>
+        <div appScrollFocus class="py-8 grid grid-cols-12 gap-4 items-baseline">
+          <span class="col-span-2 sm:col-span-1 font-mono text-[16px] md:text-[20px] tabular-nums text-ink-subtle dark:text-ink-dark-muted">2</span>
+          <div class="col-span-10 sm:col-span-11 flex flex-col gap-2">
+            <h3 class="text-[20px] md:text-[26px] font-normal tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebStep2Title' | translate }}</h3>
+            <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5]">{{ 'CustomWebStep2Desc' | translate }}</p>
           </div>
         </div>
 
-        <div appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
-          <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 03</span>
-          <div class="sm:col-span-10 flex flex-col gap-2">
-            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep3Title' | translate }}</h3>
-            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep3Desc' | translate }}</p>
+        <div appScrollFocus class="py-8 grid grid-cols-12 gap-4 items-baseline">
+          <span class="col-span-2 sm:col-span-1 font-mono text-[16px] md:text-[20px] tabular-nums text-ink-subtle dark:text-ink-dark-muted">3</span>
+          <div class="col-span-10 sm:col-span-11 flex flex-col gap-2">
+            <h3 class="text-[20px] md:text-[26px] font-normal tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebStep3Title' | translate }}</h3>
+            <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5]">{{ 'CustomWebStep3Desc' | translate }}</p>
           </div>
         </div>
 
-        <div appScrollFocus class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
-          <span class="sm:col-span-2 font-mono text-xs text-accent dark:text-accent-dark">STEP 04</span>
-          <div class="sm:col-span-10 flex flex-col gap-2">
-            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">{{ 'CustomWebStep4Title' | translate }}</h3>
-            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep4Desc' | translate }}</p>
+        <div appScrollFocus class="py-8 grid grid-cols-12 gap-4 items-baseline">
+          <span class="col-span-2 sm:col-span-1 font-mono text-[16px] md:text-[20px] tabular-nums text-ink-subtle dark:text-ink-dark-muted">4</span>
+          <div class="col-span-10 sm:col-span-11 flex flex-col gap-2">
+            <h3 class="text-[20px] md:text-[26px] font-normal tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebStep4Title' | translate }}</h3>
+            <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.5]">{{ 'CustomWebStep4Desc' | translate }}</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 04: Local & Remote Coverage (Aligns visible content with LocalBusiness Schema) -->
-  <section id="cobertura" class="py-16 sm:py-24 rule-t" aria-labelledby="services-local-heading">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-      <div class="lg:col-span-4 lg:sticky lg:top-32 flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">04 · NOVELDA / ONLINE</span>
-        <h2 id="services-local-heading" class="font-serif font-normal text-4xl sm:text-5xl leading-[1.02] tracking-[-0.015em] text-ink dark:text-ink-dark">
+  <!-- Section 05: Local & Remote Coverage -->
+  <section id="cobertura" class="pt-20 pb-16 md:pt-32 md:pb-24" aria-labelledby="services-local-heading">
+    <div class="section-divider pt-10 md:pt-14 grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-2 lg:sticky lg:top-24 flex flex-col gap-2.5">
+        <span class="font-mono text-xs tracking-[0.12em] uppercase text-accent dark:text-accent-dark">05</span>
+        <h2 id="services-local-heading" class="text-[28px] md:text-[40px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark">
           {{ 'CustomWebLocalSectionTitle' | translate }}
         </h2>
         <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed pt-1">
@@ -488,30 +493,30 @@
         </p>
       </div>
 
-      <div appScrollReveal class="lg:col-span-8 divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
-        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
-          <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+      <div appScrollReveal class="lg:col-span-4 divide-y divide-border dark:divide-border-dark">
+        <div appScrollFocus class="py-8 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[-0.02em] text-accent dark:text-accent-dark">
             Novelda · Alicante
           </span>
           <div class="sm:col-span-9 flex flex-col gap-2">
-            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">
+            <h3 class="text-[20px] md:text-[24px] font-normal tracking-[-0.025em] text-ink dark:text-ink-dark">
               {{ 'CustomWebLocalInPersonTitle' | translate }}
             </h3>
-            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+            <p class="text-[15px] md:text-[17px] text-ink-muted dark:text-ink-dark-muted leading-[1.5]">
               {{ 'CustomWebLocalInPersonDesc' | translate }}
             </p>
           </div>
         </div>
 
-        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
-          <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted">
+        <div appScrollFocus class="py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
             España · Remote
           </span>
           <div class="sm:col-span-9 flex flex-col gap-2">
-            <h3 class="text-lg sm:text-xl font-semibold text-ink dark:text-ink-dark">
+            <h3 class="text-[20px] md:text-[24px] font-normal tracking-[-0.025em] text-ink dark:text-ink-dark">
               {{ 'CustomWebLocalRemoteTitle' | translate }}
             </h3>
-            <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+            <p class="text-[15px] md:text-[17px] text-ink-muted dark:text-ink-dark-muted leading-[1.5]">
               {{ 'CustomWebLocalRemoteDesc' | translate }}
             </p>
           </div>
@@ -520,12 +525,12 @@
     </div>
   </section>
 
-  <!-- Section 05: FAQ Accordion (Asymmetric 2-col, pure 1px hairline rows) -->
-  <section id="faq" class="py-16 sm:py-24 rule-t" aria-labelledby="services-faq-heading">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-      <div class="lg:col-span-4 lg:sticky lg:top-32 flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">05 · FAQ</span>
-        <h2 id="services-faq-heading" class="font-serif font-normal text-4xl sm:text-5xl leading-[1.02] tracking-[-0.015em] text-ink dark:text-ink-dark">
+  <!-- Section 06: FAQ Accordion -->
+  <section id="faq" class="pt-20 pb-16 md:pt-32 md:pb-24" aria-labelledby="services-faq-heading">
+    <div class="section-divider pt-10 md:pt-14 grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-2 lg:sticky lg:top-24 flex flex-col gap-2.5">
+        <span class="font-mono text-xs tracking-[0.12em] uppercase text-accent dark:text-accent-dark">06</span>
+        <h2 id="services-faq-heading" class="text-[28px] md:text-[40px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark">
           {{ 'CustomWebFaqTitle' | translate }}
         </h2>
         <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed pt-1">
@@ -533,9 +538,9 @@
         </p>
       </div>
 
-      <div class="lg:col-span-8 divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
+      <div class="lg:col-span-4 divide-y divide-border dark:divide-border-dark">
         @for (faqNum of [1, 2, 3, 4, 5]; track faqNum; let i = $index) {
-          <div class="py-6">
+          <div class="py-6 first:pt-0">
             <button
               type="button"
               (click)="toggleFaq(i)"
@@ -561,15 +566,14 @@
   </section>
 
   <!-- Cross-Link to Technical Portfolio -->
-  <aside class="pt-10 rule-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <aside class="pt-12 rule-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <p class="text-sm text-ink-muted dark:text-ink-dark-muted">
       {{ 'CustomWebPortfolioCrossLinkText' | translate }}
     </p>
     <a
       [routerLink]="i18n.portfolioRoute"
-      class="swiss-link font-mono text-xs uppercase tracking-[0.16em] font-medium text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark shrink-0">
-      <span>{{ 'CustomWebPortfolioCrossLinkCta' | translate }}</span>
-      <span aria-hidden="true">→</span>
+      class="text-sm font-medium text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors no-underline shrink-0">
+      {{ 'CustomWebPortfolioCrossLinkCta' | translate }}
     </a>
   </aside>
 </div>
