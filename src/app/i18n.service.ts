@@ -13,6 +13,9 @@ export function isLang(value: string | null | undefined): value is Lang {
 }
 
 export function detectLang(): Lang {
+  if (typeof window === 'undefined') {
+    return 'es';
+  }
   if (typeof localStorage !== 'undefined') {
     const saved = localStorage.getItem('lang');
     if (isLang(saved)) {
