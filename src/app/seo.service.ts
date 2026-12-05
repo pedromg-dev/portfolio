@@ -72,7 +72,7 @@ export class SeoService {
         canonical,
         esUrl: `${SITE_URL}/es`,
         enUrl: `${SITE_URL}/en`,
-        xDefaultUrl: `${SITE_URL}/en`,
+        xDefaultUrl: `${SITE_URL}/es`,
         ogType: 'website',
         siteName: isEs
           ? 'Pedro Antonio Moya García — Portfolio & Desarrollo Web'
@@ -102,7 +102,7 @@ export class SeoService {
         canonical,
         esUrl: `${SITE_URL}/es/portfolio`,
         enUrl: `${SITE_URL}/en/portfolio`,
-        xDefaultUrl: `${SITE_URL}/en/portfolio`,
+        xDefaultUrl: `${SITE_URL}/es/portfolio`,
         ogType: 'profile',
         siteName: isEs
           ? 'Pedro Antonio Moya García — Portfolio Senior .NET'
