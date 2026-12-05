@@ -456,6 +456,10 @@ export class SeoService {
             'Diseño y Desarrollo Web Novelda y Online'
           ],
           'url': pageUrl,
+          'sameAs': [
+            'https://www.linkedin.com/in/pmoyagarcia/',
+            'https://github.com/pedromg-dev'
+          ],
           'logo': imageUrl,
           'image': imageUrl,
           'description': pageDescription,
@@ -578,13 +582,13 @@ export class SeoService {
             {
               '@type': 'Question',
               'name': isEs
-                ? '¿Cuánto cuesta hacer una página web o una tienda online?'
-                : 'How much does a custom website or online store cost?',
+                ? '¿Cuánto cuesta y cuánto tarda hacer una página web o una tienda online?'
+                : 'How much does a custom website or online store cost, and how long does it take?',
               'acceptedAnswer': {
                 '@type': 'Answer',
                 'text': isEs
-                  ? 'El precio depende del tipo de web y de lo que necesite tu negocio (una web de presentación, una página corporativa con varias secciones o una tienda online con pagos). Cuéntame tu idea en el formulario y en menos de 24 horas laborables te envío un presupuesto cerrado y sin compromiso.'
-                  : 'Pricing depends on the scope your business needs (a landing page, a multi-page business site, or an e-commerce store with payments). Share your idea in the form and within 24 business hours I will send you a clear fixed-price quote with no obligation.'
+                  ? 'El precio depende del tipo de web y de lo que necesite tu negocio (una web de presentación, una página corporativa o una tienda online con pagos). Como referencia de plazos, una landing page suele estar lista en 1–2 semanas, una web corporativa en 2–4 semanas y una tienda online en 4–6 semanas. Cuéntame tu idea en el formulario y en menos de 24 horas laborables te envío un presupuesto cerrado y sin compromiso.'
+                  : 'Pricing depends on the scope your business needs (a landing page, a multi-page business site, or an e-commerce store with payments). Typical timelines are 1–2 weeks for a landing page, 2–4 weeks for a corporate website, and 4–6 weeks for an online store. Share your idea in the form and within 24 business hours I will send you a clear fixed-price quote with no obligation.'
               }
             },
             {
@@ -636,6 +640,28 @@ export class SeoService {
               }
             }
           ]
+        },
+        {
+          '@type': 'WebSite',
+          '@id': 'https://tech.novelda.es/#website',
+          'name': 'Novelda Tech',
+          'url': 'https://tech.novelda.es',
+          'description': isEs
+            ? 'Web oficial del evento tecnológico Novelda Tech diseñada y desarrollada a medida con reservas, agenda y SEO local.'
+            : 'Official website for the Novelda Tech event engineered with custom WordPress, bookings, schedule, and local SEO.',
+          'creator': { '@id': `${SITE_URL}/#localbusiness` },
+          'author': { '@id': `${SITE_URL}/#person` }
+        },
+        {
+          '@type': 'WebSite',
+          '@id': 'https://www.kaiacrecerenconexion.com/#website',
+          'name': 'KAIA — Crecer en Conexión',
+          'url': 'https://www.kaiacrecerenconexion.com',
+          'description': isEs
+            ? 'Web corporativa bilingüe (ES/EN) y catálogo de servicios diseñada y desarrollada a medida en Novelda.'
+            : 'Bilingual (ES/EN) corporate website and services catalog custom designed and built in Novelda.',
+          'creator': { '@id': `${SITE_URL}/#localbusiness` },
+          'author': { '@id': `${SITE_URL}/#person` }
         },
         {
           '@type': 'BreadcrumbList',
