@@ -118,14 +118,14 @@ export class SeoService {
 
     if (kind === 'services') {
       const pageTitle = isEs
-        ? 'Páginas Web a Medida | Desarrollador Web — Pedro Moya'
-        : 'Custom Websites | Web Developer — Pedro Moya';
+        ? 'Crear Página Web a Medida en Novelda y Online | Diseño Web — Pedro Moya'
+        : 'Custom Website Design & Creation — Novelda & 100% Remote | Pedro Moya';
       const description = isEs
-        ? 'Desarrollador web en Novelda (Alicante) y online. Diseño y desarrollo de páginas web a medida para empresas, pymes y autónomos: webs rápidas, seguras y optimizadas para posicionar en Google.'
-        : 'Independent web developer in Novelda (Alicante) and 100% remote. Bespoke, fast, SEO-ready websites and web applications engineered for businesses and independent professionals.';
+        ? '¿Necesitas crear una página web para tu negocio? Diseño y creo páginas web a medida y tiendas online 100% online para cualquier ciudad y presencial en Novelda (Alicante). Trato directo, sin plantillas y listas para salir en Google.'
+        : 'Need a custom website for your business? I design and build fast, bespoke websites and online stores 100% remotely worldwide and in-person in Novelda (Alicante). Direct collaboration and built-in Google SEO.';
       const keywords = isEs
-        ? 'solicitar pagina web, paginas web a medida, paginas web novelda, diseño web novelda, wordpress a medida, desarrollador next.js, crear pagina web empresa, desarrollador web novelda, paginas web elda, paginas web elche, paginas web alicante, desarrollo web espana, diseno web profesional'
-        : 'request custom website, bespoke website development, custom wordpress, next.js developer, custom website novelda, web developer alicante, business website development, freelance web engineer spain, seo web design';
+        ? 'crear pagina web en novelda, creador paginas web novelda, hacer pagina web novelda, diseño web novelda, crear pagina web a medida, paginas web para empresas, crear tienda online, paginas web online espana, desarrollador web novelda, wordpress a medida, desarrollador next.js, paginas web elda, paginas web elche, paginas web alicante'
+        : 'create custom website, custom website design, bespoke website developer, freelance web designer remote, small business website, custom wordpress, next.js developer, online store ecommerce, web design novelda alicante spain';
       const canonical = isEs
         ? `${SITE_URL}/es/solicitar-web`
         : `${SITE_URL}/en/request-website`;
@@ -140,8 +140,8 @@ export class SeoService {
         xDefaultUrl: `${SITE_URL}/es/solicitar-web`,
         ogType: 'website',
         siteName: isEs
-          ? 'Pedro Moya — Páginas Web a Medida en Novelda y Online'
-          : 'Pedro Moya — Custom Web Engineering',
+          ? 'Pedro Moya — Crear Páginas Web a Medida en Novelda y Online'
+          : 'Pedro Moya — Custom Website Design & Development',
         lang,
         imageUrl,
         imageAlt: pageTitle
@@ -448,12 +448,12 @@ export class SeoService {
           '@type': ['LocalBusiness', 'ProfessionalService'],
           '@id': `${SITE_URL}/#localbusiness`,
           'name': isEs
-            ? 'Pedro Moya — Desarrollo de Páginas Web a Medida'
-            : 'Pedro Moya — Custom Website Development',
+            ? 'Pedro Moya — Creación y Diseño de Páginas Web a Medida'
+            : 'Pedro Moya — Custom Website Design & Development',
           'alternateName': [
-            'Pedro Moya Desarrollo Web Novelda',
-            'Páginas Web a Medida Novelda',
-            'Diseño Web Novelda - Pedro Moya García'
+            'Crear Página Web en Novelda — Pedro Moya',
+            'Creador de Páginas Web a Medida — Pedro Moya',
+            'Diseño y Desarrollo Web Novelda y Online'
           ],
           'url': pageUrl,
           'logo': imageUrl,
@@ -495,6 +495,11 @@ export class SeoService {
             'url': `${SITE_URL}/${lang}/portfolio`
           },
           'knowsAbout': [
+            'Crear página web en Novelda',
+            'Creador de páginas web',
+            'Diseño web para empresas y autónomos',
+            'Crear tienda online',
+            'Páginas web 100% online',
             'Páginas web a medida',
             'Páginas web en Novelda',
             'WordPress a medida',
@@ -509,46 +514,46 @@ export class SeoService {
           ],
           'hasOfferCatalog': {
             '@type': 'OfferCatalog',
-            'name': isEs ? 'Servicios de Desarrollo Web' : 'Web Development Services',
+            'name': isEs ? 'Servicios de Creación y Diseño Web' : 'Website Creation & Design Services',
             'itemListElement': [
               {
                 '@type': 'Offer',
                 'itemOffered': {
                   '@type': 'Service',
-                  'name': isEs ? 'Páginas Web Corporativas a Medida' : 'Bespoke Corporate Websites',
+                  'name': isEs ? 'Creación de Páginas Web para Empresas y Negocios' : 'Custom Websites for Businesses & Professionals',
                   'description': isEs
-                    ? 'Sitios web profesionales multi-página para empresas y pymes en Novelda, Alicante y toda España.'
-                    : 'Professional corporate websites for businesses locally and worldwide.'
+                    ? 'Páginas web profesionales a medida para negocios locales en Novelda, Alicante y clientes 100% online en toda España.'
+                    : 'Custom multi-page websites for local businesses in Novelda, Alicante, and 100% remote clients worldwide.'
                 }
               },
               {
                 '@type': 'Offer',
                 'itemOffered': {
                   '@type': 'Service',
-                  'name': isEs ? 'Landing Pages de Alta Conversión' : 'High-Converting Landing Pages',
+                  'name': isEs ? 'Landing Pages para Captar Clientes' : 'Lead-Generation Landing Pages',
                   'description': isEs
-                    ? 'Páginas de captación optimizadas para posicionar en Google y captar clientes.'
-                    : 'Lead generation landing pages optimized to rank on Google.'
+                    ? 'Páginas rápidas y claras pensadas para aparecer en Google y convertir visitas en contactos.'
+                    : 'Fast, clear landing pages crafted to rank on Google and turn visitors into leads.'
                 }
               },
               {
                 '@type': 'Offer',
                 'itemOffered': {
                   '@type': 'Service',
-                  'name': isEs ? 'Tiendas Online (E-Commerce) a Medida' : 'Custom E-Commerce Stores',
+                  'name': isEs ? 'Creación de Tiendas Online (E-Commerce)' : 'Custom Online Stores (E-Commerce)',
                   'description': isEs
-                    ? 'Comercio electrónico a medida con pasarelas de pago seguras para marcas y empresas.'
-                    : 'Custom e-commerce stores with secure payment gateways.'
+                    ? 'Tiendas online a medida con catálogo de productos, carrito y pagos seguros con tarjeta o transferencia.'
+                    : 'Custom e-commerce stores with product catalogs, shopping carts, and secure checkout.'
                 }
               },
               {
                 '@type': 'Offer',
                 'itemOffered': {
                   '@type': 'Service',
-                  'name': isEs ? 'Rediseño y Posicionamiento SEO en Google' : 'Website Redesign & Google SEO',
+                  'name': isEs ? 'Rediseño Web y Posicionamiento en Google' : 'Website Redesign & Google SEO',
                   'description': isEs
-                    ? 'Modernización y optimización de velocidad para salir en los primeros resultados de Google.'
-                    : 'Speed optimization and technical SEO to rank effectively on Google.'
+                    ? 'Actualización de páginas web antiguas para mejorar su velocidad, versión móvil y visibilidad en Google.'
+                    : 'Modernizing outdated websites for faster speeds, seamless mobile design, and higher Google rankings.'
                 }
               }
             ]
@@ -561,61 +566,73 @@ export class SeoService {
             {
               '@type': 'Question',
               'name': isEs
-                ? '¿Dónde ofreces tus servicios de desarrollo web?'
-                : 'Where do you offer your web development services?',
+                ? '¿Cómo funciona el proceso para crear una página web contigo, en Novelda o a distancia?'
+                : 'How does creating a website with you work—remotely or in Novelda?',
               'acceptedAnswer': {
                 '@type': 'Answer',
                 'text': isEs
-                  ? 'Trabajo de forma 100% telemática con clientes de toda España y el extranjero, y cuento con sede y atención presencial en Novelda (Alicante) y comarca del Vinalopó (Elda, Petrer, Aspe, Monforte del Cid, Elche). Puedes gestionar todo tu proyecto cómodamente a distancia o con reuniones presenciales si estás en la zona.'
-                  : 'I work 100% remotely with clients across Spain and internationally, while offering in-person collaboration in Novelda (Alicante) and the Vinalopo region (Elda, Petrer, Elche). You can manage your entire project comfortably online or meet locally.'
+                  ? 'Trabajo de forma 100% online con clientes de toda España y el extranjero mediante videollamadas y avances en directo, y también ofrezco reuniones presenciales si buscas crear tu página web en Novelda (Alicante) o alrededores (Elda, Petrer, Aspe, Monforte del Cid y Elche). Tú eliges cómo te resulta más cómodo.'
+                  : 'I work 100% remotely with clients across Spain and worldwide through focused video calls and live previews, and also offer in-person meetings in Novelda (Alicante) and nearby towns (Elda, Petrer, Aspe, Monforte del Cid, Elche). You choose what fits you best.'
               }
             },
             {
               '@type': 'Question',
               'name': isEs
-                ? '¿Cómo conseguir que mi página web salga la primera en Google?'
-                : 'How can my website rank #1 on Google?',
+                ? '¿Cuánto cuesta hacer una página web o una tienda online?'
+                : 'How much does a custom website or online store cost?',
               'acceptedAnswer': {
                 '@type': 'Answer',
                 'text': isEs
-                  ? 'Implementando SEO técnico avanzado desde el primer día: arquitectura semántica limpia, datos estructurados Schema.org (con geolocalización para Novelda y Alicante y relevancia para búsquedas nacionales), tiempos de carga en milisegundos (Core Web Vitals), diseño móvil responsive y registro directo en Google Search Console.'
-                  : 'By implementing advanced technical SEO from day one: clean semantic HTML, geolocated Schema.org structured data, sub-second load times (Google Core Web Vitals), 100% responsive mobile design, and Google Search Console indexing.'
+                  ? 'El precio depende del tipo de web y de lo que necesite tu negocio (una web de presentación, una página corporativa con varias secciones o una tienda online con pagos). Cuéntame tu idea en el formulario y en menos de 24 horas laborables te envío un presupuesto cerrado y sin compromiso.'
+                  : 'Pricing depends on the scope your business needs (a landing page, a multi-page business site, or an e-commerce store with payments). Share your idea in the form and within 24 business hours I will send you a clear fixed-price quote with no obligation.'
               }
             },
             {
               '@type': 'Question',
               'name': isEs
-                ? '¿Por qué contratar a un desarrollador web independiente en vez de una agencia?'
-                : 'Why work with an independent software engineer instead of an agency?',
+                ? '¿Qué diferencia hay entre contratar a un creador de páginas web a medida y usar una plantilla o agencia?'
+                : 'Why hire an independent website creator instead of using a template or an agency?',
               'acceptedAnswer': {
                 '@type': 'Answer',
                 'text': isEs
-                  ? 'Obtienes trato directo con el ingeniero de software que programa tu web, sin intermediarios, comerciales ni sobrecostes de agencia. Máxima agilidad, código limpio con tecnologías como Next.js, Angular, .NET, Tailwind o WordPress a medida (sin plantillas genéricas lentas), y presupuesto cerrado garantizado.'
-                  : 'You communicate directly with the engineer coding your project—no middlemen, no sales reps, and no agency overhead. Fast delivery, clean code with Next.js, Angular, .NET, Tailwind, or custom WordPress instead of bloated templates, and a transparent fixed-price quote.'
+                  ? 'Hablas directamente con la persona que diseña y programa tu web, sin comerciales ni sobrecostes de agencia. Además, en lugar de usar plantillas genéricas lentas, construyo tu sitio a medida (con tecnologías modernas o WordPress optimizado) para que sea rápido, único y fácil de mantener.'
+                  : 'You speak directly with the person designing and building your website—no middlemen or agency markups. Instead of slow generic templates, your site is custom-built (with modern frameworks or clean WordPress) so it is fast, distinctive, and easy to maintain.'
               }
             },
             {
               '@type': 'Question',
               'name': isEs
-                ? '¿Qué tipo de proyectos y páginas web desarrollas?'
-                : 'What types of web projects do you develop?',
+                ? '¿Mi página web saldrá en Google cuando busquen mi negocio?'
+                : 'Will my website appear on Google when customers search for my business?',
               'acceptedAnswer': {
                 '@type': 'Answer',
                 'text': isEs
-                  ? 'Desarrollo desde landing pages de captación y sitios web corporativos para pymes y empresas hasta tiendas online (e-commerce) completas con pasarela de pago, aplicaciones web y portales a medida (SaaS), así como modernización completa de webs existentes.'
-                  : 'From lead-generation landing pages and corporate websites to complete e-commerce stores with secure checkout, custom web apps/SaaS, and modernization of existing websites.'
+                  ? 'Sí. Dejo configurado el posicionamiento SEO desde el primer día: estructura pensada para buscadores, velocidad optimizada, adaptación completa a móviles, datos locales para Google y alta en Google Search Console para que te encuentren tanto en tu ciudad como a nivel nacional.'
+                  : 'Yes. SEO is built in from day one: search-friendly structure, fast load speeds, full mobile responsiveness, local/remote structured data, and Google Search Console setup so clients can find you locally and nationwide.'
               }
             },
             {
               '@type': 'Question',
               'name': isEs
-                ? '¿Cómo solicitar presupuesto para mi proyecto?'
-                : 'How do I request a quote for my project?',
+                ? '¿Te encargas también del dominio, el alojamiento y el correo profesional?'
+                : 'Do you also handle the domain, hosting, and professional email?',
               'acceptedAnswer': {
                 '@type': 'Answer',
                 'text': isEs
-                  ? 'Rellena el formulario de esta página indicando el tipo de web que necesitas y los detalles del proyecto. Tanto si estás en Novelda, Alicante o en cualquier otra ciudad, te responderé en menos de 24 horas laborables con una propuesta técnica y económica detallada sin compromiso.'
-                  : 'Complete the form on this page with your project goals. Whether you are located in Novelda, Alicante, or anywhere else worldwide, you will receive a comprehensive technical proposal and fixed-scope quote within 24 business hours.'
+                  ? 'Sí, si no sabes por dónde empezar me encargo de asesorarte y dejarlo todo configurado a tu nombre: dominio, alojamiento seguro con certificado SSL, correo corporativo y formación básica para que puedas editar tus textos o imágenes si lo necesitas.'
+                  : 'Yes. If you don\'t know where to start, I guide you and set everything up in your name: domain, secure SSL hosting, business email, and a quick walkthrough so you can edit text or images whenever you like.'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': isEs
+                ? '¿Qué tipo de páginas web y proyectos puedes crear?'
+                : 'What types of websites and projects can you build?',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': isEs
+                  ? 'Creo páginas web para negocios locales y autónomos, webs corporativas para empresas, landing pages para captar clientes, tiendas online (e-commerce) con pasarela de pago, aplicaciones web a medida y rediseños completos de webs antiguas.'
+                  : 'I create websites for local businesses and freelancers, corporate sites, lead-generation landing pages, full e-commerce stores with payment gateways, bespoke web apps, and complete redesigns of outdated websites.'
               }
             }
           ]
