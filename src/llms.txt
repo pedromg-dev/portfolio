@@ -8,7 +8,7 @@
 - Direct quote request form: https://www.pedromg.dev/es/solicitar-web#solicitud
 
 ### What We Build
-- Corporate websites for SMEs, local businesses, clinics, studios, and self-employed professionals
+- Corporate and bilingual (ES/EN) websites for SMEs, export companies, local businesses, clinics, studios, and self-employed professionals
 - High-conversion landing pages designed to appear on Google
 - Custom online stores (e-commerce) with product catalogs and secure payment gateways
 - Custom web applications, client portals, and internal business tools
@@ -17,9 +17,9 @@
 
 ### Service Areas & Working Model
 - **100% Remote / Online:** Full project delivery across Spain and internationally via video calls, live staging previews, and direct communication with the engineer.
-- **In-Person (Alicante / Vinalopó):** Face-to-face meetings available in Novelda (03660), Elda, Petrer, Aspe, Monforte del Cid, Elche, and Alicante.
+- **In-Person (Alicante Province & Costa Blanca):** Face-to-face meetings available in Novelda (03660), Alicante city, Elche, Elda, Petrer, Aspe, Monforte del Cid, San Vicente del Raspeig, Sant Joan d'Alacant, and the Costa Blanca.
 - **Turnaround & Quotes:** Fixed-scope proposal within 24 business hours. Typical timelines: 1–2 weeks for a landing page, 2–4 weeks for a corporate website, and 4–6 weeks for an e-commerce store or custom web app.
-- **Included Setup:** Clean semantic architecture, Google SEO (local & national), responsive mobile/desktop design, domain/SSL/business email guidance, and Google Search Console registration.
+- **Included Setup:** Clean semantic architecture, Google SEO (local & international), Core Web Vitals optimization, responsive mobile/desktop design, domain/SSL/business email guidance, and Google Search Console registration.
 
 ## Verified Live Client Websites
 - [Novelda Tech](https://tech.novelda.es): Official tech event website in Novelda featuring custom WordPress engineering, attendee registration/bookings, schedule blocks, light/dark mode, and local SEO.

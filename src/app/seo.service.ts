@@ -118,14 +118,14 @@ export class SeoService {
 
     if (kind === 'services') {
       const pageTitle = isEs
-        ? 'Crear Página Web a Medida en Novelda y Online | Diseño Web — Pedro Moya'
-        : 'Custom Website Design & Creation — Novelda & 100% Remote | Pedro Moya';
+        ? 'Diseño Web en Novelda y Alicante | Webs a Medida — Pedro Moya'
+        : 'Web Design Alicante & Novelda · Custom & Remote | Pedro Moya';
       const description = isEs
-        ? '¿Necesitas crear una página web para tu negocio? Diseño y creo páginas web a medida y tiendas online 100% online para cualquier ciudad y presencial en Novelda (Alicante). Trato directo, sin plantillas y listas para salir en Google.'
-        : 'Need a custom website for your business? I design and build fast, bespoke websites and online stores 100% remotely worldwide and in-person in Novelda (Alicante). Direct collaboration and built-in Google SEO.';
+        ? 'Diseño y desarrollo de páginas web a medida y tiendas online en Novelda, Alicante y 100% online para toda España. Trato directo, sin plantillas y SEO en Google.'
+        : 'Custom web design & development in Alicante, Novelda (Costa Blanca) and 100% remote worldwide. Fast business websites, bilingual ES/EN sites, e-commerce & SEO.';
       const keywords = isEs
-        ? 'crear pagina web en novelda, creador paginas web novelda, hacer pagina web novelda, diseño web novelda, crear pagina web a medida, paginas web para empresas, crear tienda online, paginas web online espana, desarrollador web novelda, wordpress a medida, desarrollador next.js, paginas web elda, paginas web elche, paginas web alicante'
-        : 'create custom website, custom website design, bespoke website developer, freelance web designer remote, small business website, custom wordpress, next.js developer, online store ecommerce, web design novelda alicante spain';
+        ? 'diseño web novelda, diseño web alicante, crear pagina web en novelda, diseñador web novelda, diseñador web freelance alicante, desarrollo web alicante, crear pagina web a medida, paginas web para empresas, crear tienda online, paginas web online espana, wordpress a medida, desarrollador next.js, paginas web elda, paginas web elche, paginas web aspe, web bilingue'
+        : 'web design alicante, web design costa blanca, freelance web developer alicante, custom website design spain, web design novelda, bilingual website spain, remote web developer, bespoke website developer, custom wordpress, next.js developer, online store ecommerce';
       const canonical = isEs
         ? `${SITE_URL}/es/solicitar-web`
         : `${SITE_URL}/en/request-website`;
@@ -140,8 +140,8 @@ export class SeoService {
         xDefaultUrl: `${SITE_URL}/es/solicitar-web`,
         ogType: 'website',
         siteName: isEs
-          ? 'Pedro Moya — Crear Páginas Web a Medida en Novelda y Online'
-          : 'Pedro Moya — Custom Website Design & Development',
+          ? 'Pedro Moya — Diseño Web en Novelda, Alicante y Online'
+          : 'Pedro Moya — Web Design Alicante, Novelda & Remote',
         lang,
         imageUrl,
         imageAlt: pageTitle
@@ -149,7 +149,7 @@ export class SeoService {
 
       this.meta.updateTag({ name: 'keywords', content: keywords });
       this.meta.updateTag({ name: 'geo.region', content: 'ES-A' });
-      this.meta.updateTag({ name: 'geo.placename', content: 'Novelda' });
+      this.meta.updateTag({ name: 'geo.placename', content: 'Novelda, Alicante' });
       this.meta.updateTag({ name: 'geo.position', content: '38.3833;-0.7667' });
       this.meta.updateTag({ name: 'ICBM', content: '38.3833, -0.7667' });
 
@@ -445,16 +445,35 @@ export class SeoService {
       '@context': 'https://schema.org',
       '@graph': [
         {
+          '@type': 'WebPage',
+          '@id': `${pageUrl}#webpage`,
+          'url': pageUrl,
+          'name': isEs
+            ? 'Diseño Web en Novelda y Alicante | Webs a Medida — Pedro Moya'
+            : 'Web Design Alicante & Novelda · Custom & Remote | Pedro Moya',
+          'description': pageDescription,
+          'inLanguage': isEs ? 'es-ES' : 'en-US',
+          'isPartOf': { '@id': `${SITE_URL}/#website` },
+          'about': { '@id': `${SITE_URL}/#localbusiness` },
+          'mainEntity': { '@id': `${SITE_URL}/#localbusiness` }
+        },
+        {
           '@type': ['LocalBusiness', 'ProfessionalService'],
           '@id': `${SITE_URL}/#localbusiness`,
           'name': isEs
-            ? 'Pedro Moya — Creación y Diseño de Páginas Web a Medida'
-            : 'Pedro Moya — Custom Website Design & Development',
-          'alternateName': [
-            'Crear Página Web en Novelda — Pedro Moya',
-            'Creador de Páginas Web a Medida — Pedro Moya',
-            'Diseño y Desarrollo Web Novelda y Online'
-          ],
+            ? 'Pedro Moya — Diseño y Desarrollo Web en Novelda y Alicante'
+            : 'Pedro Moya — Web Design & Custom Development in Alicante & Novelda',
+          'alternateName': isEs
+            ? [
+                'Diseño Web en Novelda — Pedro Moya',
+                'Diseñador Web Freelance Alicante — Pedro Moya',
+                'Crear Páginas Web a Medida Novelda, Alicante y Online'
+              ]
+            : [
+                'Web Design Alicante — Pedro Moya',
+                'Freelance Web Developer Alicante & Costa Blanca — Pedro Moya',
+                'Custom Website Design Novelda & 100% Remote'
+              ],
           'url': pageUrl,
           'sameAs': [
             'https://www.linkedin.com/in/pmoyagarcia/',
@@ -466,6 +485,7 @@ export class SeoService {
           'priceRange': '€€',
           'currenciesAccepted': 'EUR',
           'paymentAccepted': 'Cash, Credit Card, Bank Transfer',
+          'availableLanguage': ['Spanish', 'English'],
           'address': {
             '@type': 'PostalAddress',
             'streetAddress': 'Novelda',
@@ -481,53 +501,75 @@ export class SeoService {
           },
           'areaServed': [
             { '@type': 'City', 'name': 'Novelda', 'sameAs': 'https://es.wikipedia.org/wiki/Novelda' },
+            { '@type': 'City', 'name': 'Alicante', 'sameAs': 'https://es.wikipedia.org/wiki/Alicante' },
+            { '@type': 'City', 'name': 'Elche', 'sameAs': 'https://es.wikipedia.org/wiki/Elche' },
             { '@type': 'City', 'name': 'Elda', 'sameAs': 'https://es.wikipedia.org/wiki/Elda' },
             { '@type': 'City', 'name': 'Petrer', 'sameAs': 'https://es.wikipedia.org/wiki/Petrer' },
             { '@type': 'City', 'name': 'Aspe', 'sameAs': 'https://es.wikipedia.org/wiki/Aspe' },
             { '@type': 'City', 'name': 'Monforte del Cid' },
-            { '@type': 'City', 'name': 'Elche', 'sameAs': 'https://es.wikipedia.org/wiki/Elche' },
-            { '@type': 'City', 'name': 'Alicante', 'sameAs': 'https://es.wikipedia.org/wiki/Alicante' },
-            { '@type': 'AdministrativeArea', 'name': 'Comunidad Valenciana' },
-            { '@type': 'Country', 'name': 'España' },
+            { '@type': 'City', 'name': 'San Vicente del Raspeig' },
+            { '@type': 'City', 'name': "Sant Joan d'Alacant" },
+            { '@type': 'AdministrativeArea', 'name': isEs ? 'Provincia de Alicante' : 'Alicante Province' },
+            { '@type': 'Place', 'name': 'Costa Blanca' },
+            { '@type': 'AdministrativeArea', 'name': isEs ? 'Comunidad Valenciana' : 'Valencian Community' },
+            { '@type': 'Country', 'name': isEs ? 'España' : 'Spain' },
             { '@type': 'Country', 'name': 'Worldwide' }
           ],
           'founder': {
             '@type': 'Person',
             '@id': `${SITE_URL}/#person`,
             'name': 'Pedro Antonio Moya García',
-            'jobTitle': 'Senior Full-Stack & Web Developer',
+            'jobTitle': isEs
+              ? 'Desarrollador Senior Full-Stack y Diseñador Web Freelance'
+              : 'Senior Full-Stack & Freelance Web Developer',
             'url': `${SITE_URL}/${lang}/portfolio`
           },
-          'knowsAbout': [
-            'Crear página web en Novelda',
-            'Creador de páginas web',
-            'Diseño web para empresas y autónomos',
-            'Crear tienda online',
-            'Páginas web 100% online',
-            'Páginas web a medida',
-            'Páginas web en Novelda',
-            'WordPress a medida',
-            'Desarrollo Next.js',
-            'Diseño web profesional',
-            'Desarrollo web telemático',
-            'Posicionamiento SEO en Google',
-            'Desarrollo frontend Angular',
-            'Desarrollo backend .NET',
-            'Tiendas online e-commerce',
-            'Optimización Core Web Vitals'
-          ],
+          'knowsAbout': isEs
+            ? [
+                'Diseño web en Novelda',
+                'Diseño web en Alicante',
+                'Diseñador web freelance Alicante',
+                'Crear página web a medida',
+                'Diseño web para empresas y autónomos',
+                'Crear tienda online',
+                'Páginas web bilingües español inglés',
+                'Páginas web 100% online',
+                'WordPress a medida',
+                'Desarrollo Next.js',
+                'Posicionamiento SEO local en Alicante y Novelda',
+                'Desarrollo frontend Angular',
+                'Desarrollo backend .NET',
+                'Tiendas online e-commerce',
+                'Optimización Core Web Vitals'
+              ]
+            : [
+                'Web design in Alicante',
+                'Web design in Novelda',
+                'Web design Costa Blanca',
+                'Freelance web developer Alicante',
+                'Custom website design',
+                'Remote web development worldwide',
+                'Bilingual Spanish English websites',
+                'Custom WordPress development',
+                'Next.js web development',
+                'Online stores and e-commerce',
+                'Local and international Google SEO',
+                'Angular frontend development',
+                '.NET backend development',
+                'Core Web Vitals optimization'
+              ],
           'hasOfferCatalog': {
             '@type': 'OfferCatalog',
-            'name': isEs ? 'Servicios de Creación y Diseño Web' : 'Website Creation & Design Services',
+            'name': isEs ? 'Servicios de Diseño y Desarrollo Web' : 'Web Design & Custom Development Services',
             'itemListElement': [
               {
                 '@type': 'Offer',
                 'itemOffered': {
                   '@type': 'Service',
-                  'name': isEs ? 'Creación de Páginas Web para Empresas y Negocios' : 'Custom Websites for Businesses & Professionals',
+                  'name': isEs ? 'Diseño de Páginas Web para Empresas y Autónomos' : 'Custom Business Websites in Alicante & Remote',
                   'description': isEs
-                    ? 'Páginas web profesionales a medida para negocios locales en Novelda, Alicante y clientes 100% online en toda España.'
-                    : 'Custom multi-page websites for local businesses in Novelda, Alicante, and 100% remote clients worldwide.'
+                    ? 'Páginas web profesionales a medida para negocios locales en Novelda, provincia de Alicante y clientes 100% online en toda España.'
+                    : 'Custom multi-page and bilingual (ES/EN) websites for businesses in Alicante, Novelda, the Costa Blanca, and 100% remote clients worldwide.'
                 }
               },
               {
@@ -554,7 +596,7 @@ export class SeoService {
                 '@type': 'Offer',
                 'itemOffered': {
                   '@type': 'Service',
-                  'name': isEs ? 'Rediseño Web y Posicionamiento en Google' : 'Website Redesign & Google SEO',
+                  'name': isEs ? 'Rediseño Web y Posicionamiento SEO en Google' : 'Website Redesign & Google SEO',
                   'description': isEs
                     ? 'Actualización de páginas web antiguas para mejorar su velocidad, versión móvil y visibilidad en Google.'
                     : 'Modernizing outdated websites for faster speeds, seamless mobile design, and higher Google rankings.'
@@ -570,13 +612,13 @@ export class SeoService {
             {
               '@type': 'Question',
               'name': isEs
-                ? '¿Cómo funciona el proceso para crear una página web contigo, en Novelda o a distancia?'
-                : 'How does creating a website with you work—remotely or in Novelda?',
+                ? '¿Cómo funciona el proceso para crear una página web contigo, en Novelda, Alicante o a distancia?'
+                : 'How does creating a website with you work—remotely or in Alicante and Novelda?',
               'acceptedAnswer': {
                 '@type': 'Answer',
                 'text': isEs
-                  ? 'Trabajo de forma 100% online con clientes de toda España y el extranjero mediante videollamadas y avances en directo, y también ofrezco reuniones presenciales si buscas crear tu página web en Novelda (Alicante) o alrededores (Elda, Petrer, Aspe, Monforte del Cid y Elche). Tú eliges cómo te resulta más cómodo.'
-                  : 'I work 100% remotely with clients across Spain and worldwide through focused video calls and live previews, and also offer in-person meetings in Novelda (Alicante) and nearby towns (Elda, Petrer, Aspe, Monforte del Cid, Elche). You choose what fits you best.'
+                  ? 'Trabajo de forma 100% online con clientes de toda España y el extranjero mediante videollamadas y avances en directo, y también ofrezco reuniones presenciales si buscas diseño web en Novelda, Alicante capital o alrededores (Elda, Petrer, Aspe, Monforte del Cid, San Vicente y Elche). Tú eliges cómo te resulta más cómodo.'
+                  : 'I work 100% remotely with clients across Spain and worldwide through focused video calls and live previews, and also offer in-person meetings across Novelda, Alicante city, Elche, Elda, Petrer, Aspe, and the Costa Blanca. You choose what fits you best.'
               }
             },
             {
@@ -611,8 +653,8 @@ export class SeoService {
               'acceptedAnswer': {
                 '@type': 'Answer',
                 'text': isEs
-                  ? 'Sí. Dejo configurado el posicionamiento SEO desde el primer día: estructura pensada para buscadores, velocidad optimizada, adaptación completa a móviles, datos locales para Google y alta en Google Search Console para que te encuentren tanto en tu ciudad como a nivel nacional.'
-                  : 'Yes. SEO is built in from day one: search-friendly structure, fast load speeds, full mobile responsiveness, local/remote structured data, and Google Search Console setup so clients can find you locally and nationwide.'
+                  ? 'Sí. Dejo configurado el posicionamiento SEO técnico y local desde el primer día: estructura pensada para buscadores, velocidad optimizada, adaptación completa a móviles, datos estructurados para Google (Novelda, Alicante o alcance nacional/internacional) y alta en Google Search Console.'
+                  : 'Yes. Technical and local SEO are built in from day one: search-friendly structure, fast Core Web Vitals, full mobile responsiveness, structured data for local (Alicante / Costa Blanca) or international searches, and Google Search Console setup.'
               }
             },
             {
@@ -635,8 +677,8 @@ export class SeoService {
               'acceptedAnswer': {
                 '@type': 'Answer',
                 'text': isEs
-                  ? 'Creo páginas web para negocios locales y autónomos, webs corporativas para empresas, landing pages para captar clientes, tiendas online (e-commerce) con pasarela de pago, aplicaciones web a medida y rediseños completos de webs antiguas.'
-                  : 'I create websites for local businesses and freelancers, corporate sites, lead-generation landing pages, full e-commerce stores with payment gateways, bespoke web apps, and complete redesigns of outdated websites.'
+                  ? 'Creo páginas web para negocios locales y autónomos, webs corporativas y bilingües (ES/EN) para empresas y exportadoras, landing pages para captar clientes, tiendas online (e-commerce) con pasarela de pago, aplicaciones web a medida y rediseños completos de webs antiguas.'
+                  : 'I create custom websites for local businesses and freelancers, corporate and bilingual (ES/EN) websites, lead-generation landing pages, full e-commerce stores with payment gateways, bespoke web apps, and complete redesigns of outdated websites.'
               }
             }
           ]
