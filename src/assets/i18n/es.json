@@ -315,5 +315,26 @@
     "NoveldaSlide2": "Bloques de programa, modo claro/oscuro y experiencia optimizada tanto en escritorio como en móvil.",
     "KaiaSlide1": "Identidad digital cálida, presentación clara de servicios y navegación intuitiva orientada a conversión.",
     "KaiaSlide2": "Estructura modular con catálogo de servicios, contenido bilingüe y posicionamiento SEO local."
+  },
+  "Parallax": {
+    "HubStageTitle": "Ingeniería de software y diseño web a medida",
+    "HubStageSub": "Sistemas empresariales en .NET y sitios web rápidos construidos desde cero con foco en arquitectura y rendimiento.",
+    "HubStageCaption": "Arquitectura .NET · Frontend Angular y Blazor · Web a medida",
+    "HubStageAlt": "Estudio minimalista de ingeniería de software con pantalla sin marcos mostrando cuadrícula web y código oscuro sobre pizarra",
+    "PortfolioHeroTitle": "Código limpio diseñado para durar en producción",
+    "PortfolioHeroSub": "Más de seis años construyendo microservicios, modernizando sistemas ERP y desplegando aplicaciones críticas en Europa.",
+    "PortfolioHeroAlt": "Estación de trabajo de ingeniería de software con código .NET en modo oscuro y teclado de aluminio mecanizado",
+    "AboutImageCaption": "Diseño técnico, modelado de dominio y documentación clara antes de escribir la primera línea.",
+    "AboutImageAlt": "Cuaderno de arquitectura técnica con diagramas de sistemas junto a portátil de aluminio sobre piedra caliza",
+    "ArchitectureInterludeTitle": "Sistemas escalables, sin deuda técnica oculta",
+    "ArchitectureInterludeSub": "Clean Architecture, CQRS con MediatR y despliegues zero-downtime para mantener el ritmo cuando el negocio crece.",
+    "ArchitectureInterludeCaption": ".NET 10 · Microservicios · Azure y AWS · SQL Server y CosmosDB",
+    "ArchitectureInterludeAlt": "Capas arquitectónicas de vidrio ahumado y aluminio anodizado con refracción azul cobalto sobre pizarra oscura",
+    "ServicesInterludeTitle": "Velocidad real, SEO técnico y código propio",
+    "ServicesInterludeSub": "Cada web se programa a medida para cargar en milisegundos, posicionar en Google y adaptarse a cualquier pantalla.",
+    "ServicesInterludeCaption": "Core Web Vitals · Responsive · Schema.org · Entrega llave en mano",
+    "ServicesInterludeAlt": "Pantalla editorial de escritorio mostrando diseño web responsive y maquetación limpia junto a trackpad de aluminio",
+    "ProjectN1Alt": "Plataforma web y móvil N1+ mostrada en portátil de aluminio y smartphone sobre plinto de hormigón",
+    "ProjectFoodapetAlt": "Aplicación móvil y catálogo e-commerce Foodapet mostrados en smartphone y tablet sobre piedra travertino"
   }
 }

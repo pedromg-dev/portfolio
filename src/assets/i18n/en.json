@@ -315,5 +315,26 @@
     "NoveldaSlide2": "Structured schedule blocks, light/dark theme support, and responsive craft across desktop and mobile.",
     "KaiaSlide1": "Warm digital identity, clear service presentation, and conversion-focused navigation.",
     "KaiaSlide2": "Modular service architecture, bilingual ES/EN content, and built-in local SEO."
+  },
+  "Parallax": {
+    "HubStageTitle": "Software engineering and custom web craft",
+    "HubStageSub": "Enterprise .NET systems and fast websites engineered from scratch with a focus on architecture and speed.",
+    "HubStageCaption": ".NET Architecture · Angular & Blazor Frontend · Custom Web",
+    "HubStageAlt": "Minimalist software engineering studio with a frameless display showing web grid layout and dark-mode code on slate",
+    "PortfolioHeroTitle": "Clean code engineered to hold up in production",
+    "PortfolioHeroSub": "Over six years building microservices, modernizing ERP systems, and shipping critical applications across Europe.",
+    "PortfolioHeroAlt": "Senior software engineering workstation with dark-mode .NET code and machined aluminum keyboard on dark slate",
+    "AboutImageCaption": "Technical design, domain modeling, and clear architecture before writing the first line.",
+    "AboutImageAlt": "Open minimalist grid notebook with software architecture diagrams beside a brushed aluminum laptop on limestone",
+    "ArchitectureInterludeTitle": "Scalable systems without hidden technical debt",
+    "ArchitectureInterludeSub": "Clean Architecture, CQRS with MediatR, and zero-downtime deployments built to keep pace as products scale.",
+    "ArchitectureInterludeCaption": ".NET 10 · Microservices · Azure & AWS · SQL Server & CosmosDB",
+    "ArchitectureInterludeAlt": "Layered smoked-glass and brushed anodized aluminum architectural planes with cobalt edge refraction on dark slate",
+    "ServicesInterludeTitle": "Real speed, technical SEO, and clean custom code",
+    "ServicesInterludeSub": "Every website is engineered to load in milliseconds, rank cleanly on Google, and adapt smoothly across every screen.",
+    "ServicesInterludeCaption": "Core Web Vitals · Responsive · Schema.org · Turnkey delivery",
+    "ServicesInterludeAlt": "Frameless desktop display showing responsive web grid architecture beside a precision aluminum trackpad",
+    "ProjectN1Alt": "N1+ web and mobile support platform displayed on a silver aluminum laptop and matte black smartphone on concrete",
+    "ProjectFoodapetAlt": "Foodapet e-commerce catalog and mobile shopping app displayed on a smartphone and tablet on honed stone"
   }
 }

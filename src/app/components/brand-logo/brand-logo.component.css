@@ -1,0 +1,25 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-p-stem,
+.brand-p-bowl {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-logo-wrap:hover .brand-p-stem {
+  transform: translateX(-1px);
+}
+
+.brand-logo-wrap:hover .brand-p-bowl {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-p-stem,
+  .brand-p-bowl {
+    transition: none;
+    transform: none !important;
+  }
+}

@@ -41,6 +41,9 @@ import { ScrollRevealDirective } from './directives/scroll-reveal.directive';
 import { ScrollFocusDirective } from './directives/scroll-focus.directive';
 import { EditorialCursorDirective } from './directives/editorial-cursor.directive';
 import { MediaLightboxComponent } from './components/media-lightbox/media-lightbox.component';
+import { ParallaxStageComponent } from './components/parallax-stage/parallax-stage.component';
+import { BrandLogoComponent } from './components/brand-logo/brand-logo.component';
+import { ParallaxHeroComponent } from './components/parallax-hero/parallax-hero.component';
 import { ShowcaseMarqueeComponent } from './components/showcase-marquee/showcase-marquee.component';
 
 //Use this route in hosting (Production)
@@ -87,6 +90,9 @@ export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
     ScrollFocusDirective,
     EditorialCursorDirective,
     MediaLightboxComponent,
+    ParallaxStageComponent,
+    BrandLogoComponent,
+    ParallaxHeroComponent,
     ShowcaseMarqueeComponent,
   ],
   imports: [

@@ -1,0 +1,64 @@
+<div
+  #stageRoot
+  class="parallax-stage"
+  [class.parallax-stage-hero]="variant === 'hero'"
+  [class.parallax-stage-interlude]="variant === 'interlude'">
+
+  <!-- Plane 1: Far photographic plate (z-scene) -->
+  <div #sceneLayer class="parallax-scene-wrap">
+    <img
+      [src]="imageSrc"
+      [alt]="imageAlt"
+      (load)="onImageLoad()"
+      [attr.loading]="priority ? 'eager' : 'lazy'"
+      [attr.fetchpriority]="priority ? 'high' : 'auto'"
+      [attr.decoding]="priority ? null : 'async'"
+      class="w-full h-full object-cover object-center select-none pointer-events-none" />
+  </div>
+
+  <!-- Soft directional contrast scrim over lower-left copy pocket -->
+  <div class="parallax-scrim" aria-hidden="true"></div>
+
+  <!-- Plane 2: Architectural hairline frame guides (z-mid) -->
+  <div #midLayer class="parallax-mid-frame" aria-hidden="true">
+    <span class="parallax-guide parallax-guide-tl"></span>
+    <span class="parallax-guide parallax-guide-tr"></span>
+    <span class="parallax-guide parallax-guide-bl"></span>
+    <span class="parallax-guide parallax-guide-br"></span>
+    <span class="parallax-mid-rule-h"></span>
+    <span class="parallax-mid-rule-v"></span>
+  </div>
+
+  <!-- Plane 3: Foreground editorial copy (z-near) -->
+  <div #nearLayer class="parallax-near-copy">
+    <div
+      class="h-full flex flex-col justify-end px-7 sm:px-10 md:px-14 py-12 sm:py-16 md:py-20"
+      [ngClass]="variant === 'interlude' ? 'max-w-[1400px] mx-auto' : ''">
+      <div class="max-w-2xl flex flex-col gap-3">
+        @if (headline) {
+          @if (headingTag === 'h2') {
+            <h2 class="text-[26px] sm:text-[34px] lg:text-[42px] font-normal leading-[1.12] tracking-[-0.03em] text-[#f5f6f8]">
+              {{ headline }}
+            </h2>
+          } @else {
+            <p class="text-[24px] sm:text-[32px] lg:text-[38px] font-normal leading-[1.14] tracking-[-0.03em] text-[#f5f6f8]">
+              {{ headline }}
+            </p>
+          }
+        }
+
+        @if (subheadline) {
+          <p class="text-[15px] sm:text-[17px] leading-[1.5] text-[#f5f6f8]/85 max-w-xl">
+            {{ subheadline }}
+          </p>
+        }
+
+        @if (caption) {
+          <p class="pt-1 font-mono text-[12px] uppercase tracking-[-0.015em] text-[#f5f6f8]/75">
+            {{ caption }}
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+</div>

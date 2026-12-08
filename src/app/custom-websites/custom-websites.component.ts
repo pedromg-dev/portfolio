@@ -1,11 +1,24 @@
-import { ChangeDetectorRef, Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Inject, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nService } from '../i18n.service';
-import { ShowcaseSlide } from '../components/showcase-marquee/showcase-marquee.component';
+import { LightboxItem, LightboxService } from '../services/lightbox.service';
+
+export interface ShowcaseSlide {
+  id: string;
+  projectKey: string;
+  captionKey: string;
+  badgeKey: string;
+  tags: string[];
+  url: string;
+  displayUrl: string;
+  desktopSrc: string;
+  mobileSrc: string;
+  alt: string;
+}
 
 @Component({
   selector: 'app-custom-websites',
@@ -13,7 +26,10 @@ import { ShowcaseSlide } from '../components/showcase-marquee/showcase-marquee.c
   styleUrl: './custom-websites.component.css'
 })
 export class CustomWebsitesComponent implements OnInit {
+  @ViewChild('showcaseTrack') showcaseTrack?: ElementRef<HTMLDivElement>;
+
   formLoadedAt: number = Date.now();
+  activeSlideIndex: number = 0;
 
   readonly showcaseSlides: ShowcaseSlide[] = [
     {
@@ -53,6 +69,39 @@ export class CustomWebsitesComponent implements OnInit {
     website: [''] // Honeypot field (hidden from real users, must stay empty)
   });
 
+  readonly projectTypeOptions = [
+    {
+      value: 'landing',
+      id: 'project-type-landing',
+      titleKey: 'CustomWebTypeLanding',
+      descKey: 'CustomWebTypeLandingDesc'
+    },
+    {
+      value: 'business',
+      id: 'project-type-business',
+      titleKey: 'CustomWebTypeBusiness',
+      descKey: 'CustomWebTypeBusinessDesc'
+    },
+    {
+      value: 'ecommerce',
+      id: 'project-type-ecommerce',
+      titleKey: 'CustomWebTypeEcommerce',
+      descKey: 'CustomWebTypeEcommerceDesc'
+    },
+    {
+      value: 'webapp',
+      id: 'project-type-webapp',
+      titleKey: 'CustomWebTypeApp',
+      descKey: 'CustomWebTypeAppDesc'
+    },
+    {
+      value: 'redesign',
+      id: 'project-type-redesign',
+      titleKey: 'CustomWebTypeRedesign',
+      descKey: 'CustomWebTypeRedesignDesc'
+    }
+  ] as const;
+
   isSubmitting: boolean = false;
   submitSuccess: boolean = false;
   errorMessage: string = '';
@@ -62,6 +111,7 @@ export class CustomWebsitesComponent implements OnInit {
     private http: HttpClient,
     public translate: TranslateService,
     public i18n: I18nService,
+    private lightbox: LightboxService,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
     @Inject(PLATFORM_ID) private platformId: object
@@ -72,6 +122,75 @@ export class CustomWebsitesComponent implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
+  }
+
+  get formattedSlideIndex(): string {
+    return String(this.activeSlideIndex + 1).padStart(2, '0');
+  }
+
+  get formattedSlideTotal(): string {
+    return String(this.showcaseSlides.length).padStart(2, '0');
+  }
+
+  onShowcaseScroll(): void {
+    const track = this.showcaseTrack?.nativeElement;
+    if (!track) {
+      return;
+    }
+    const slides = track.querySelectorAll<HTMLElement>('.showcase-slide');
+    if (!slides.length) {
+      return;
+    }
+    const trackCenter = track.scrollLeft + track.clientWidth * 0.5;
+    let closestIdx = 0;
+    let closestDist = Number.POSITIVE_INFINITY;
+
+    slides.forEach((slide, idx) => {
+      const slideCenter = slide.offsetLeft + slide.offsetWidth * 0.5;
+      const dist = Math.abs(slideCenter - trackCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = idx;
+      }
+    });
+
+    if (closestIdx !== this.activeSlideIndex) {
+      this.activeSlideIndex = closestIdx;
+    }
+  }
+
+  scrollToShowcaseSlide(index: number): void {
+    const track = this.showcaseTrack?.nativeElement;
+    if (!track) {
+      return;
+    }
+    const bounded = Math.max(0, Math.min(this.showcaseSlides.length - 1, index));
+    const slides = track.querySelectorAll<HTMLElement>('.showcase-slide');
+    const target = slides[bounded];
+    if (!target) {
+      return;
+    }
+    const left = target.offsetLeft - (track.clientWidth - target.offsetWidth) * 0.5;
+    track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    this.activeSlideIndex = bounded;
+  }
+
+  stepShowcase(delta: number): void {
+    const next = (this.activeSlideIndex + delta + this.showcaseSlides.length) % this.showcaseSlides.length;
+    this.scrollToShowcaseSlide(next);
+  }
+
+  openShowcaseLightbox(startIndex: number): void {
+    const items: LightboxItem[] = this.showcaseSlides.map((slide) => ({
+      src: slide.desktopSrc,
+      mobileSrc: slide.mobileSrc,
+      alt: slide.alt,
+      title: this.translate.instant(slide.projectKey),
+      subtitle: this.translate.instant(slide.captionKey),
+      href: slide.url,
+      hrefLabel: this.translate.instant('VisitWebsite')
+    }));
+    this.lightbox.open(items, startIndex);
   }
 
   openFaqIndices = new Set<number>([0]);
@@ -90,6 +209,23 @@ export class CustomWebsitesComponent implements OnInit {
 
   setProjectType(type: string): void {
     this.requestForm.patchValue({ projectType: type });
+  }
+
+  get selectedProjectTypeTitleKey(): string {
+    const val = this.requestForm.get('projectType')?.value;
+    return this.projectTypeOptions.find((o) => o.value === val)?.titleKey ?? 'CustomWebTypeBusiness';
+  }
+
+  get isStep2Valid(): boolean {
+    return Boolean(this.requestForm.get('details')?.valid);
+  }
+
+  get isStep3Valid(): boolean {
+    return Boolean(this.requestForm.get('name')?.valid && this.requestForm.get('email')?.valid);
+  }
+
+  get detailsLength(): number {
+    return String(this.requestForm.get('details')?.value ?? '').length;
   }
 
   scrollToSection(sectionId: string): void {

@@ -28,7 +28,9 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
       return;
     }
 
-    el.classList.add('scroll-reveal');
+    if (!el.classList.contains('media-curtain-reveal')) {
+      el.classList.add('scroll-reveal');
+    }
 
     this.ngZone.runOutsideAngular(() => {
       this.observer = new IntersectionObserver(

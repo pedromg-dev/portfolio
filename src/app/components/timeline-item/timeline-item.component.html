@@ -1,42 +1,53 @@
-<article appScrollFocus class="py-9 first:pt-0" [class.rule-b]="!isLast">
-  <!-- Meta Row: Dates, Location, Stack -->
-  <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-    <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-      <span
-        class="font-mono text-xs uppercase tracking-[-0.02em]"
-        [ngClass]="isCurrent ? 'text-accent dark:text-accent-dark font-medium' : 'text-ink-subtle dark:text-ink-dark-muted'">
-        {{ dates }}
-      </span>
-      @if (localization) {
+<article appScrollReveal appScrollFocus class="relative pl-6 sm:pl-9 pb-10" [class.pb-0]="isLast">
+  <!-- Luminous Vertical Timeline Spine -->
+  @if (!isLast) {
+    <span aria-hidden="true" class="absolute left-[6px] top-4 bottom-0 w-px bg-gradient-to-b from-[#2563eb]/60 via-border to-border dark:via-border-dark dark:to-border-dark"></span>
+  }
+  <span
+    aria-hidden="true"
+    class="absolute left-[1px] top-2.5 w-[11px] h-[11px] rounded-full border-2"
+    [ngClass]="isCurrent ? 'bg-[#38bdf8] border-[#2563eb] shadow-sm shadow-sky-400/50' : 'bg-surface dark:bg-surface-dark border-border-strong dark:border-border-dark-strong'">
+  </span>
+
+  <!-- Open Typographic Role Block (Zero Card Box) -->
+  <div class="pb-10" [class.rule-b]="!isLast" [class.pb-0]="isLast">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        <span
+          class="font-mono text-xs uppercase tracking-[-0.01em]"
+          [ngClass]="isCurrent ? 'text-accent dark:text-accent-dark font-medium' : 'text-ink-subtle dark:text-ink-dark-muted'">
+          {{ dates }}
+        </span>
+        @if (localization) {
+          <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
+            · {{ localization }}
+          </span>
+        }
+      </div>
+      @if (subtitle) {
         <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
-          · {{ localization }}
+          {{ subtitle }}
         </span>
       }
     </div>
-    @if (subtitle) {
-      <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
-        {{ subtitle }}
-      </span>
+
+    <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mb-3">
+      <h3 class="font-display text-[22px] md:text-[28px] font-medium leading-[1.2] tracking-[-0.025em] text-ink dark:text-ink-dark">
+        {{ title }}
+      </h3>
+      @if (company) {
+        <span class="text-[19px] md:text-[23px] font-normal text-ink-muted dark:text-ink-dark-muted">
+          · {{ company }}
+        </span>
+      }
+    </div>
+
+    @if (description) {
+      <p class="mt-2 text-[15px] md:text-[16px] text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+        {{ description }}
+      </p>
     }
+
+    <ng-content select="[additionalInfo]"></ng-content>
   </div>
-
-  <!-- Role & Company -->
-  <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mb-4">
-    <h3 class="text-[22px] md:text-[28px] font-normal leading-[1.2] tracking-[-0.025em] text-ink dark:text-ink-dark">
-      {{ title }}
-    </h3>
-    @if (company) {
-      <span class="text-[19px] md:text-[24px] font-normal text-ink-muted dark:text-ink-dark-muted">
-        · {{ company }}
-      </span>
-    }
-  </div>
-
-  @if (description) {
-    <p class="mt-2 text-[16px] text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-      {{ description }}
-    </p>
-  }
-
-  <ng-content select="[additionalInfo]"></ng-content>
 </article>

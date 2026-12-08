@@ -6,7 +6,7 @@
     <script>
         try {
             var t = localStorage.getItem('theme');
-            if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            if (t !== 'light') {
                 document.documentElement.classList.add('dark');
             }
         } catch (e) { }
@@ -16,8 +16,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Espacio profesional de Pedro Antonio Moya García: portfolio como Desarrollador Senior Full-Stack .NET y Angular, y creación de páginas web a medida en Novelda, Alicante y online.">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
 
     <meta name="author" content="Pedro Antonio Moya García">
     <meta name="google-site-verification" content="SE9SvS0Ro2lmfszxWQnQWf8mzdmgyLoHxMb_zfG-uZ0" />
@@ -27,6 +27,7 @@
     <link rel="alternate" hreflang="en" href="https://www.pedromg.dev/en" />
     <link rel="alternate" hreflang="x-default" href="https://www.pedromg.dev/es" />
     <link rel="alternate" type="text/plain" title="LLMs" href="https://www.pedromg.dev/llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="assets/images/brand-logo-mark.svg">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 
     <meta property="og:locale" content="es_ES" />
@@ -49,7 +50,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body class="antialiased font-sans bg-surface text-ink dark:bg-surface-dark dark:text-ink-dark transition-colors duration-300">

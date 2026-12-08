@@ -1,24 +1,14 @@
-<div class="max-w-[1400px] mx-auto px-5 md:px-10">
-  <div class="flex flex-col items-start gap-6 max-w-5xl">
-    <h1 class="vt-masthead-title reveal-up font-sans font-normal text-[36px] sm:text-[56px] lg:text-[72px] tracking-[-0.035em] text-ink dark:text-ink-dark leading-[1.1]">
-      Pedro Antonio Moya García
-    </h1>
-
-    <h2 class="reveal-up reveal-d1 text-[22px] sm:text-[30px] lg:text-[36px] font-normal tracking-[-0.025em] text-ink-muted dark:text-ink-dark-muted leading-[1.3] max-w-3xl">
-      {{ 'FullStackDeveloper' | translate }}
-    </h2>
-
-    <p class="reveal-up reveal-d2 font-mono text-[13px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted leading-relaxed">
-      {{ 'HeroLocationBadge' | translate }} · {{ 'HeroHeadlineTags' | translate }}
-    </p>
-
-    <div class="reveal-up reveal-d3 flex flex-wrap items-center gap-6 pt-2 text-[16px]">
-      <app-social-media />
-      <a
-        [routerLink]="i18n.servicesRoute"
-        class="text-accent dark:text-accent-dark hover:opacity-80 transition-opacity no-underline">
-        {{ 'NavRequestWebsite' | translate }}
-      </a>
-    </div>
+<app-parallax-hero
+  imageSrc="assets/images/editorial/hero-cinematic-portfolio.webp"
+  [imageAlt]="'Parallax.PortfolioHeroAlt' | translate"
+  title="Pedro Antonio Moya García"
+  [subtitle]="'FullStackDeveloper' | translate"
+  [metaLine]="('HeroLocationBadge' | translate) + ' · ' + ('HeroHeadlineTags' | translate)"
+  [primaryCtaLabel]="'NavProjects' | translate"
+  primaryCtaFragment="projects"
+  [secondaryCtaLabel]="'NavRequestWebsite' | translate"
+  [secondaryCtaRoute]="i18n.servicesRoute">
+  <div class="hero-social-slot pl-1">
+    <app-social-media />
   </div>
-</div>
+</app-parallax-hero>

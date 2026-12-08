@@ -17,78 +17,6 @@
   animation: fadeIn 0.35s var(--ease-editorial, cubic-bezier(0.32, 0.72, 0, 1)) forwards;
 }
 
-/* Linear selectable project type row with left-to-right sweep ONLY on option + title */
-.type-row {
-  position: relative;
-  border: none;
-  border-bottom: 1px solid var(--rule-hairline);
-  border-radius: 0;
-  background-color: transparent;
-  padding: 1.15rem 0;
-  transition: border-color 180ms ease;
-}
-
-.type-row:hover {
-  border-bottom-color: var(--rule-strong);
-}
-
-.type-option-label {
-  position: relative;
-  padding: 0.25rem 0.65rem 0.35rem 0.45rem;
-  margin-left: -0.45rem;
-  z-index: 1;
-}
-
-/* Left-to-right soft highlight sweep strictly behind option + title */
-.type-option-label::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: rgba(0, 31, 235, 0.08);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 360ms var(--ease-editorial, cubic-bezier(0.32, 0.72, 0, 1));
-  z-index: -1;
-}
-
-:host-context(html.dark) .type-option-label::before {
-  background-color: rgba(0, 157, 255, 0.14);
-}
-
-/* Crisp left-to-right bottom accent rule under option + title */
-.type-option-label::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background-color: var(--accent-signal);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 360ms var(--ease-editorial, cubic-bezier(0.32, 0.72, 0, 1));
-}
-
-.type-option-num {
-  color: var(--ink-tertiary);
-  transition: color 220ms ease;
-}
-
-.type-option-title {
-  color: var(--ink-primary);
-  transition: color 220ms ease;
-}
-
-.type-row.row-selected .type-option-label::before,
-.type-row.row-selected .type-option-label::after {
-  transform: scaleX(1);
-}
-
-.type-row.row-selected .type-option-num,
-.type-row.row-selected .type-option-title {
-  color: var(--accent-signal);
-}
-
 /* Smooth open & close FAQ accordion */
 .faq-chevron {
   display: inline-block;
@@ -110,4 +38,63 @@
 .faq-panel.is-open {
   grid-template-rows: 1fr;
   opacity: 1;
+}
+
+/* Full-Bleed Horizontal Showcase Strip (Gabriel Valdivia hero strip style) */
+.showcase-viewport {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  position: relative;
+}
+
+.showcase-track {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  padding-inline: 1.25rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.showcase-track::-webkit-scrollbar {
+  display: none;
+}
+
+.showcase-slide {
+  scroll-snap-align: center;
+  width: min(74vw, 270px);
+}
+
+.showcase-frame {
+  aspect-ratio: 9 / 15;
+  border-radius: 16px;
+}
+
+@media (min-width: 768px) {
+  .showcase-track {
+    scroll-padding-inline: max(2.5rem, calc((100vw - 1400px) / 2 + 2.5rem));
+    padding-inline: max(2.5rem, calc((100vw - 1400px) / 2 + 2.5rem));
+  }
+
+  .showcase-slide {
+    width: min(52vw, 640px);
+  }
+
+  .showcase-frame {
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+  }
+}
+
+.showcase-frame:hover img {
+  transform: scale(1.016);
+}
+
+.showcase-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 35%,
+    rgba(0, 0, 0, 0.55) 75%,
+    rgba(0, 0, 0, 0.84) 100%
+  );
 }

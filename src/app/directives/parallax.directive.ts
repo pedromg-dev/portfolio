@@ -6,6 +6,8 @@ interface ParallaxEntry {
   speed: number;
   maxOffset: number;
   scale: number;
+  zoom: number;
+  driftX: number;
   desktopOnly: boolean;
 }
 
@@ -31,14 +33,24 @@ function updateAllParallax(): void {
 
     const elementCenter = rect.top + rect.height * 0.5;
     const viewportCenter = vh * 0.5;
-    const progress = (elementCenter - viewportCenter) / vh; // -1..1
-    const rawOffset = progress * entry.speed * 180;
-    const clamped = Math.max(-entry.maxOffset, Math.min(entry.maxOffset, rawOffset));
+    const progress = Math.max(-1, Math.min(1, (elementCenter - viewportCenter) / vh));
+    const baseH = entry.el.parentElement?.clientHeight || entry.el.offsetHeight || rect.height;
+    const rawOffset = -progress * entry.speed * Math.max(baseH, vh * 0.55);
+
+    const currentScale = entry.scale + (entry.zoom ? (1 - Math.abs(progress)) * entry.zoom : 0);
+    let maxAllowedY = entry.maxOffset;
+    if (currentScale > 1) {
+      const safeOverscan = Math.max(12, ((currentScale - 1) * baseH) * 0.46);
+      maxAllowedY = Math.min(entry.maxOffset, safeOverscan);
+    }
+
+    const clampedY = Math.max(-maxAllowedY, Math.min(maxAllowedY, rawOffset));
+    const tx = entry.driftX ? progress * entry.driftX : 0;
 
     entry.el.style.transform =
-      entry.scale !== 1
-        ? `translate3d(0, ${clamped.toFixed(2)}px, 0) scale(${entry.scale})`
-        : `translate3d(0, ${clamped.toFixed(2)}px, 0)`;
+      currentScale !== 1
+        ? `translate3d(${tx.toFixed(2)}px, ${clampedY.toFixed(2)}px, 0) scale(${currentScale.toFixed(4)})`
+        : `translate3d(${tx.toFixed(2)}px, ${clampedY.toFixed(2)}px, 0)`;
   }
 }
 
@@ -74,12 +86,15 @@ function cleanupGlobalListenerIfEmpty(): void {
   selector: '[appParallax]'
 })
 export class ParallaxDirective implements OnInit, OnDestroy {
-  @Input('appParallax') speed: number = 0.14;
-  @Input() parallaxMax: number = 34;
+  @Input('appParallax') speed: number = 0.28;
+  @Input() parallaxMax: number = 120;
   @Input() parallaxScale: number = 1;
+  @Input() parallaxZoom: number = 0;
+  @Input() parallaxX: number = 0;
   @Input() parallaxDesktopOnly: boolean = false;
 
   private entry?: ParallaxEntry;
+  private settleTimer?: number;
 
   constructor(
     private elRef: ElementRef<HTMLElement>,
@@ -98,11 +113,19 @@ export class ParallaxDirective implements OnInit, OnDestroy {
     const el = this.elRef.nativeElement;
     el.style.willChange = 'transform';
 
+    const parsedSpeed = Number(this.speed);
+    const parsedMax = Number(this.parallaxMax);
+    const parsedScale = Number(this.parallaxScale);
+    const parsedZoom = Number(this.parallaxZoom);
+    const parsedX = Number(this.parallaxX);
+
     this.entry = {
       el,
-      speed: Number(this.speed) || 0.14,
-      maxOffset: Number(this.parallaxMax) || 34,
-      scale: Number(this.parallaxScale) || 1,
+      speed: Number.isFinite(parsedSpeed) ? parsedSpeed : 0.28,
+      maxOffset: Number.isFinite(parsedMax) && parsedMax > 0 ? parsedMax : 120,
+      scale: Number.isFinite(parsedScale) && parsedScale > 0 ? parsedScale : 1,
+      zoom: Number.isFinite(parsedZoom) ? parsedZoom : 0,
+      driftX: Number.isFinite(parsedX) ? parsedX : 0,
       desktopOnly: Boolean(this.parallaxDesktopOnly)
     };
 
@@ -110,10 +133,14 @@ export class ParallaxDirective implements OnInit, OnDestroy {
       activeEntries.add(this.entry!);
       ensureGlobalListener();
       scheduleUpdate();
+      this.settleTimer = window.setTimeout(() => scheduleUpdate(), 150);
     });
   }
 
   ngOnDestroy(): void {
+    if (this.settleTimer !== undefined) {
+      window.clearTimeout(this.settleTimer);
+    }
     if (this.entry) {
       activeEntries.delete(this.entry);
       this.entry.el.style.willChange = '';

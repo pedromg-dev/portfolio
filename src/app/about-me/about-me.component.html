@@ -1,48 +1,71 @@
-<app-section-with-header id="about-me" index="01">
+<app-section-with-header id="about-me">
   <div headerSection>
     <h2>{{ 'AboutMe' | translate }}</h2>
   </div>
-  <div bodySection class="flex flex-col gap-7">
-    <p class="text-[19px] sm:text-[23px] lg:text-[26px] font-normal leading-[1.35] tracking-[-0.02em] text-ink dark:text-ink-dark">
+  <div bodySection class="flex flex-col gap-9">
+    <p class="font-display text-[24px] sm:text-[32px] lg:text-[36px] font-normal leading-[1.22] tracking-[-0.03em] text-ink dark:text-ink-dark">
       {{ 'AboutMeContentLine1' | translate }}
     </p>
 
-    <p class="text-[17px] sm:text-[19px] lg:text-[20px] leading-[1.55] text-ink-muted dark:text-ink-dark-muted max-w-3xl">
+    <p class="text-[17px] sm:text-[18px] lg:text-[19px] leading-[1.6] text-ink-muted dark:text-ink-dark-muted max-w-3xl">
       {{ 'AboutMeContentLine2' | translate }}
     </p>
 
-    <!-- Education & Languages Linear Rows -->
-    <div class="pt-8 rule-t flex flex-col gap-6">
-      <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+    <figure class="my-2 flex flex-col gap-3">
+      <div
+        appScrollReveal
+        class="media-curtain-reveal parallax-frame editorial-media-frame aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface-subtle dark:bg-surface-dark-subtle">
+        <div
+          class="parallax-media-inner"
+          [appParallax]="0.42"
+          [parallaxScale]="1.36"
+          [parallaxMax]="115"
+          [parallaxZoom]="0.06">
+          <img
+            src="assets/images/editorial/portfolio-about-craft.webp"
+            [alt]="'Parallax.AboutImageAlt' | translate"
+            class="w-full h-full object-cover object-center"
+            loading="lazy"
+            decoding="async" />
+        </div>
+      </div>
+      <figcaption class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
+        {{ 'Parallax.AboutImageCaption' | translate }}
+      </figcaption>
+    </figure>
+
+    <!-- Open Kinetic Hairline Rows for Education & Languages (Zero Card Box) -->
+    <div appScrollReveal class="pt-6 flex flex-col gap-5">
+      <span class="font-mono text-xs uppercase tracking-[-0.01em] text-accent dark:text-accent-dark">
         {{ 'EducationTitle' | translate }}
       </span>
 
-      <div class="divide-y divide-border dark:divide-border-dark">
-        <div appScrollFocus class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+      <div>
+        <div appScrollFocus class="editorial-sweep-row py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
           <span class="sm:col-span-3 font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
             {{ 'EducationUA.Dates' | translate }}
           </span>
-          <div class="sm:col-span-9 flex flex-col gap-1">
-            <span class="text-[17px] text-ink dark:text-ink-dark">{{ 'EducationUA.Degree' | translate }}</span>
+          <div class="sm:col-span-9 flex flex-col gap-1 sweep-shift">
+            <span class="text-[17px] font-medium text-ink dark:text-ink-dark">{{ 'EducationUA.Degree' | translate }}</span>
             <span class="text-[15px] text-ink-muted dark:text-ink-dark-muted">{{ 'EducationUA.School' | translate }}</span>
           </div>
         </div>
 
-        <div appScrollFocus class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+        <div appScrollFocus class="editorial-sweep-row py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
           <span class="sm:col-span-3 font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
             {{ 'EducationErasmus.Dates' | translate }}
           </span>
-          <div class="sm:col-span-9 flex flex-col gap-1">
-            <span class="text-[17px] text-ink dark:text-ink-dark">{{ 'EducationErasmus.Degree' | translate }}</span>
+          <div class="sm:col-span-9 flex flex-col gap-1 sweep-shift">
+            <span class="text-[17px] font-medium text-ink dark:text-ink-dark">{{ 'EducationErasmus.Degree' | translate }}</span>
             <span class="text-[15px] text-ink-muted dark:text-ink-dark-muted">{{ 'EducationErasmus.School' | translate }}</span>
           </div>
         </div>
 
-        <div appScrollFocus class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-          <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+        <div appScrollFocus class="editorial-sweep-row py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+          <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[-0.01em] text-ink-subtle dark:text-ink-dark-muted">
             {{ 'LanguagesLabel' | translate }}
           </span>
-          <span class="sm:col-span-9 text-[15px] text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+          <span class="sm:col-span-9 text-[15px] text-ink-muted dark:text-ink-dark-muted leading-relaxed sweep-shift">
             {{ 'LanguagesValue' | translate }}
           </span>
         </div>

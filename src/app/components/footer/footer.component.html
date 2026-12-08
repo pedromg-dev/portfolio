@@ -1,11 +1,16 @@
-<footer class="w-full mt-24 md:mt-32 rule-t bg-surface dark:bg-surface-dark">
+<footer class="w-full rule-t bg-surface-elevated dark:bg-surface-dark-elevated">
   <div class="max-w-[1400px] mx-auto px-5 md:px-10 py-10 md:py-12 grid grid-cols-1 md:grid-cols-3 items-center gap-6">
-    <!-- Left: Copyright -->
-    <div class="font-mono text-[12px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
-      © {{ currentYear }} Pedro Moya
+    <!-- Left: Brand Logo + Copyright -->
+    <div class="flex flex-wrap items-center gap-4">
+      <a [routerLink]="i18n.hubRoute" class="no-underline inline-flex items-center">
+        <app-brand-logo [compact]="true" />
+      </a>
+      <span class="font-mono text-[12px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+        © {{ currentYear }} Pedro Moya
+      </span>
     </div>
 
-    <!-- Center: Text Social Links (Zero icons) -->
+    <!-- Center: Social Links -->
     <div class="flex items-center md:justify-center gap-6 font-mono text-[12px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
       <a
         href="https://www.linkedin.com/in/pmoyagarcia/"

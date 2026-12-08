@@ -1,4 +1,4 @@
-import { Component, Inject, NgZone, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, ElementRef, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { I18nService } from './i18n.service';
 
@@ -7,9 +7,12 @@ import { I18nService } from './i18n.service';
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, OnDestroy {
   title = 'portfolio';
   private isBrowser: boolean;
+  private cleanupProgress?: () => void;
+
+  @ViewChild('scrollProgress', { static: true }) scrollProgress?: ElementRef<HTMLElement>;
 
   constructor(
     private i18n: I18nService,
@@ -21,8 +24,7 @@ export class AppComponent implements OnInit {
     this.i18n.init();
 
     if (this.isBrowser) {
-      const prefersDark = localStorage['theme'] === 'dark' ||
-        (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const prefersDark = localStorage['theme'] !== 'light';
       const root = this.document.documentElement;
       const body = this.document.body;
       root.classList.remove(prefersDark ? 'light' : 'dark');
@@ -36,6 +38,40 @@ export class AppComponent implements OnInit {
     if (!this.isBrowser) {
       return;
     }
+
+    this.ngZone.runOutsideAngular(() => {
+      let rafId: number | null = null;
+      const updateBar = () => {
+        rafId = null;
+        const bar = this.scrollProgress?.nativeElement;
+        if (!bar) {
+          return;
+        }
+        const docEl = this.document.documentElement;
+        const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+        const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+        bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+      };
+
+      const scheduleBar = () => {
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(updateBar);
+        }
+      };
+
+      window.addEventListener('scroll', scheduleBar, { passive: true });
+      window.addEventListener('resize', scheduleBar, { passive: true });
+      scheduleBar();
+
+      this.cleanupProgress = () => {
+        window.removeEventListener('scroll', scheduleBar);
+        window.removeEventListener('resize', scheduleBar);
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+        }
+      };
+    });
+
     const [aosModule, flowbite] = await Promise.all([import('aos'), import('flowbite')]);
     const AOS = (aosModule as any).default ?? aosModule;
 
@@ -53,5 +89,9 @@ export class AppComponent implements OnInit {
       AOS.refresh();
       flowbite.initFlowbite();
     });
+  }
+
+  ngOnDestroy(): void {
+    this.cleanupProgress?.();
   }
 }

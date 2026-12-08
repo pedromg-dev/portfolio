@@ -33,17 +33,17 @@
           {{ 'CookieBanner.LearnMore' | translate }}
         </a>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2.5">
           <button
             type="button"
             (click)="acceptTechnicalOnly()"
-            class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark hover:bg-surface-subtle transition shadow-xs">
+            class="btn-modern-outline btn-modern-xs flex-1 sm:flex-none">
             {{ 'CookieBanner.RejectOptional' | translate }}
           </button>
           <button
             type="button"
             (click)="acceptAll()"
-            class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-semibold bg-accent text-white dark:bg-accent-dark dark:text-surface-dark hover:opacity-90 transition shadow-xs">
+            class="btn-modern-primary btn-modern-xs flex-1 sm:flex-none">
             {{ 'CookieBanner.Accept' | translate }}
           </button>
         </div>

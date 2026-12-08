@@ -75,7 +75,7 @@ function cleanupFocusListenerIfEmpty(): void {
   selector: '[appScrollFocus]'
 })
 export class ScrollFocusDirective implements OnInit, OnDestroy {
-  @Input('appScrollFocus') minOpacityInput: number | '' = 0.30;
+  @Input('appScrollFocus') minOpacityInput: number | '' = 0.78;
 
   private entry?: FocusEntry;
 
@@ -96,14 +96,14 @@ export class ScrollFocusDirective implements OnInit, OnDestroy {
     const el = this.elRef.nativeElement;
     const parsedMin = typeof this.minOpacityInput === 'number'
       ? this.minOpacityInput
-      : 0.30;
+      : 0.78;
 
     el.style.willChange = 'opacity';
     el.style.transition = 'opacity 140ms linear';
 
     this.entry = {
       el,
-      minOpacity: Math.min(0.85, Math.max(0.25, parsedMin))
+      minOpacity: Math.min(0.95, Math.max(0.72, parsedMin))
     };
 
     this.ngZone.runOutsideAngular(() => {

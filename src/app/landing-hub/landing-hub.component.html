@@ -1,95 +1,140 @@
-<div class="max-w-[1400px] mx-auto px-5 md:px-10 pt-8 md:pt-16 pb-12">
-  <!-- Pure Linear Grotesque Hero (Zero boxes, zero pills) -->
-  <section class="pb-16 md:pb-24 max-w-5xl">
-    <h1 class="vt-masthead-title reveal-up font-sans font-normal text-[36px] sm:text-[56px] lg:text-[72px] leading-[1.1] tracking-[-0.035em] text-ink dark:text-ink-dark">
-      Pedro Antonio Moya García
-    </h1>
+<div class="relative">
+  <!-- Pinned 100dvh Cinema Parallax Hero -->
+  <app-parallax-hero
+    class="parallax-hero-sticky"
+    imageSrc="assets/images/editorial/hero-cinematic-hub.webp"
+    [imageAlt]="'Parallax.HubStageAlt' | translate"
+    title="Pedro Antonio Moya García"
+    [subtitle]="'Hub.Subtitle' | translate"
+    [metaLine]="('Hub.MetaLocation' | translate) + ' · ' + ('Hub.MetaExperience' | translate) + ' · ' + ('Hub.MetaMode' | translate)"
+    [primaryCtaLabel]="'Hub.Portfolio.Cta' | translate"
+    [primaryCtaRoute]="i18n.portfolioRoute"
+    [secondaryCtaLabel]="'Hub.Services.Cta' | translate"
+    [secondaryCtaRoute]="i18n.servicesRoute" />
 
-    <p class="reveal-up reveal-d1 mt-6 text-[20px] sm:text-[26px] lg:text-[32px] leading-[1.35] tracking-[-0.02em] text-ink-muted dark:text-ink-dark-muted max-w-3xl">
-      {{ 'Hub.Subtitle' | translate }}
-    </p>
+  <!-- Overlapping Architectural Curtain Sheet -->
+  <div class="parallax-curtain-sheet ambient-section-glow">
+    <div class="relative z-10 max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-28">
+      <section aria-labelledby="hub-pillars-heading">
+        <div appScrollReveal class="mb-14 md:mb-20 flex flex-col gap-3 max-w-2xl">
+          <h2 id="hub-pillars-heading" class="font-display text-[32px] sm:text-[44px] lg:text-[54px] leading-[1.08] tracking-[-0.035em] text-ink dark:text-ink-dark">
+            {{ 'Hub.ChooseTitle' | translate }}
+          </h2>
+          <p class="text-[16px] sm:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+            {{ 'Hub.ChooseHint' | translate }}
+          </p>
+        </div>
 
-    <p class="reveal-up reveal-d2 mt-6 font-mono text-[13px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
-      {{ 'Hub.MetaLocation' | translate }} · {{ 'Hub.MetaExperience' | translate }} · {{ 'Hub.MetaMode' | translate }}
-    </p>
-  </section>
-
-  <!-- Linear Numbered Directory (Gabriel Valdivia Approach-style, zero cards/boxes) -->
-  <section class="section-divider mt-4 pt-6 md:pt-8" aria-labelledby="hub-pillars-heading">
-    <h2 id="hub-pillars-heading" class="sr-only">{{ 'Hub.ChooseTitle' | translate }}</h2>
-
-    <div class="divide-y divide-border dark:divide-border-dark">
-      <!-- 1. Engineering Portfolio -->
-      <a
-        id="hub-card-portfolio"
-        [routerLink]="i18n.portfolioRoute"
-        [appEditorialCursor]="'NavPortfolio' | translate"
-        appScrollFocus
-        class="group block py-12 md:py-16 no-underline">
-        <div class="grid grid-cols-1 lg:grid-cols-6 gap-6 lg:gap-12 items-baseline">
-          <div class="lg:col-span-2 flex items-baseline gap-4">
-            <span class="font-mono text-[18px] tabular-nums text-ink-subtle dark:text-ink-dark-muted">1</span>
-            <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
-              {{ 'Hub.Portfolio.Tag' | translate }} · {{ 'Hub.Portfolio.Audience' | translate }}
-            </span>
+        <!-- Chapter 01: Alternating Open Asymmetric 12-Col Showcase (Zero card boxes) -->
+        <a
+          id="hub-card-portfolio"
+          [routerLink]="i18n.portfolioRoute"
+          [appEditorialCursor]="'NavPortfolio' | translate"
+          class="group py-12 md:py-16 rule-t grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center no-underline">
+          <div
+            appScrollReveal
+            class="media-curtain-reveal parallax-frame editorial-media-frame lg:col-span-7 relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-surface-subtle dark:bg-surface-dark-subtle">
+            <div
+              class="parallax-media-inner"
+              [appParallax]="0.36"
+              [parallaxScale]="1.32"
+              [parallaxMax]="95"
+              [parallaxZoom]="0.05">
+              <img
+                src="assets/images/editorial/portfolio-hero-code.webp"
+                [alt]="'Parallax.PortfolioHeroAlt' | translate"
+                class="w-full h-full object-cover object-center"
+                loading="lazy"
+                decoding="async" />
+            </div>
           </div>
 
-          <div class="lg:col-span-4 flex flex-col gap-4">
-            <h3 class="text-[28px] md:text-[40px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
+          <div
+            appScrollReveal
+            [appParallax]="-0.10"
+            [parallaxMax]="26"
+            [parallaxDesktopOnly]="true"
+            class="lg:col-span-5 flex flex-col gap-4 reveal-stagger-1">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono text-sm tabular-nums text-accent dark:text-accent-dark">01</span>
+              <span class="font-mono text-xs uppercase tracking-[-0.01em] text-ink-subtle dark:text-ink-dark-muted">
+                {{ 'Hub.Portfolio.Tag' | translate }} · {{ 'Hub.Portfolio.Audience' | translate }}
+              </span>
+            </div>
+            <h3 class="font-display text-[28px] md:text-[36px] leading-[1.12] tracking-[-0.03em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
               {{ 'Hub.Portfolio.Title' | translate }}
             </h3>
-            <p class="text-[17px] md:text-[20px] text-ink-muted dark:text-ink-dark-muted leading-[1.5] max-w-2xl">
+            <p class="text-[16px] md:text-[17px] text-ink-muted dark:text-ink-dark-muted leading-[1.6]">
               {{ 'Hub.Portfolio.Description' | translate }}
             </p>
             <p class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted leading-relaxed">
               {{ 'Hub.Portfolio.Point1' | translate }} · {{ 'Hub.Portfolio.Point2' | translate }}
             </p>
-            <span class="pt-1 text-[16px] font-medium text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
+            <span class="btn-editorial-link self-start mt-2 text-[15px]">
               {{ 'Hub.Portfolio.Cta' | translate }}
             </span>
           </div>
-        </div>
-      </a>
+        </a>
 
-      <!-- 2. Custom Websites / Client Services -->
-      <a
-        id="hub-card-services"
-        [routerLink]="i18n.servicesRoute"
-        [appEditorialCursor]="'NavRequestWebsite' | translate"
-        appScrollFocus
-        class="group block py-12 md:py-16 no-underline">
-        <div class="grid grid-cols-1 lg:grid-cols-6 gap-6 lg:gap-12 items-baseline">
-          <div class="lg:col-span-2 flex items-baseline gap-4">
-            <span class="font-mono text-[18px] tabular-nums text-accent dark:text-accent-dark">2</span>
-            <span class="font-mono text-xs uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
-              {{ 'Hub.Services.Tag' | translate }} · {{ 'Hub.Services.Audience' | translate }}
-            </span>
-          </div>
-
-          <div class="lg:col-span-4 flex flex-col gap-4">
-            <h3 class="text-[28px] md:text-[40px] font-normal leading-[1.15] tracking-[-0.03em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
+        <!-- Chapter 02: Reversed Open Asymmetric 12-Col Showcase -->
+        <a
+          id="hub-card-services"
+          [routerLink]="i18n.servicesRoute"
+          [appEditorialCursor]="'NavRequestWebsite' | translate"
+          class="group py-12 md:py-16 rule-t rule-b grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center no-underline">
+          <div
+            appScrollReveal
+            [appParallax]="-0.10"
+            [parallaxMax]="26"
+            [parallaxDesktopOnly]="true"
+            class="lg:col-span-5 order-2 lg:order-1 flex flex-col gap-4 reveal-stagger-1">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono text-sm tabular-nums text-accent dark:text-accent-dark">02</span>
+              <span class="font-mono text-xs uppercase tracking-[-0.01em] text-ink-subtle dark:text-ink-dark-muted">
+                {{ 'Hub.Services.Tag' | translate }} · {{ 'Hub.Services.Audience' | translate }}
+              </span>
+            </div>
+            <h3 class="font-display text-[28px] md:text-[36px] leading-[1.12] tracking-[-0.03em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
               {{ 'Hub.Services.Title' | translate }}
             </h3>
-            <p class="text-[17px] md:text-[20px] text-ink-muted dark:text-ink-dark-muted leading-[1.5] max-w-2xl">
+            <p class="text-[16px] md:text-[17px] text-ink-muted dark:text-ink-dark-muted leading-[1.6]">
               {{ 'Hub.Services.Description' | translate }}
             </p>
             <p class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted leading-relaxed">
               {{ 'Hub.Services.Point1' | translate }} · {{ 'Hub.Services.Point2' | translate }}
             </p>
-            <span class="pt-1 text-[16px] font-medium text-accent dark:text-accent-dark">
+            <span class="btn-editorial-link self-start mt-2 text-[15px]">
               {{ 'Hub.Services.Cta' | translate }}
             </span>
           </div>
-        </div>
-      </a>
-    </div>
-  </section>
 
-  <!-- Minimal Footnote & Social -->
-  <section class="mt-8 pt-10 rule-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-    <p class="text-[15px] text-ink-muted dark:text-ink-dark-muted max-w-xl leading-relaxed">
-      {{ 'Hub.BottomNote' | translate }}
-    </p>
-    <app-social-media />
-  </section>
+          <div
+            appScrollReveal
+            class="media-curtain-reveal parallax-frame editorial-media-frame lg:col-span-7 order-1 lg:order-2 relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-surface-subtle dark:bg-surface-dark-subtle">
+            <div
+              class="parallax-media-inner"
+              [appParallax]="0.36"
+              [parallaxScale]="1.32"
+              [parallaxMax]="95"
+              [parallaxZoom]="0.05">
+              <img
+                src="assets/images/editorial/services-web-engineering.webp"
+                [alt]="'Parallax.ServicesInterludeAlt' | translate"
+                class="w-full h-full object-cover object-center"
+                loading="lazy"
+                decoding="async" />
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <!-- Open Hairline Bottom Note & Social -->
+      <section appScrollReveal class="mt-14 md:mt-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <p class="text-[15px] text-ink-muted dark:text-ink-dark-muted max-w-xl leading-relaxed">
+          {{ 'Hub.BottomNote' | translate }}
+        </p>
+        <app-social-media />
+      </section>
+    </div>
+  </div>
 </div>
