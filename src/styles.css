@@ -7,7 +7,7 @@
   --bg-alt: rgba(11, 18, 34, 0.035);
   --bg-alt-hover: rgba(11, 18, 34, 0.07);
   --bg-elevated: #ffffff;
-  --bg-floating: rgba(255, 255, 255, 0.78);
+  --bg-floating: rgba(255, 255, 255, 0.90);
   --ink-primary: rgba(11, 18, 34, 0.90);
   --ink-strong: #0b1222;
   --ink-secondary: rgba(11, 18, 34, 0.68);
@@ -1065,13 +1065,26 @@ html.dark .quote-step-indicator.is-complete {
   color: #f4f7fc;
 }
 
-.site-nav-header.on-hero a:not(.nav-cta-pill),
-.site-nav-header.on-hero button:not(.nav-cta-pill) {
-  color: rgba(244, 247, 252, 0.84);
+.site-nav-header.on-hero > :not(.compact-popover) a:not(.nav-cta-pill),
+.site-nav-header.on-hero > :not(.compact-popover) button:not(.nav-cta-pill) {
+  color: rgba(244, 247, 252, 0.86);
 }
 
-.site-nav-header.on-hero a:not(.nav-cta-pill):hover,
-.site-nav-header.on-hero button:not(.nav-cta-pill):hover {
+.site-nav-header.on-hero > :not(.compact-popover) a:not(.nav-cta-pill):hover,
+.site-nav-header.on-hero > :not(.compact-popover) button:not(.nav-cta-pill):hover {
+  color: #ffffff;
+}
+
+.site-nav-header.on-hero .gv-floating-btn {
+  background-color: rgba(10, 15, 28, 0.56);
+  border-color: rgba(244, 247, 252, 0.28);
+  color: #f4f7fc;
+}
+
+.site-nav-header.on-hero .gv-floating-btn:hover,
+.site-nav-header.on-hero .gv-floating-btn.is-open {
+  background-color: rgba(244, 247, 252, 0.16);
+  border-color: rgba(244, 247, 252, 0.44);
   color: #ffffff;
 }
 
@@ -1090,11 +1103,6 @@ html.dark .quote-step-indicator.is-complete {
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   border-bottom-color: var(--rule-hairline);
   color: var(--ink-strong);
-}
-
-html.dark .compact-popover {
-  background-color: rgba(14, 21, 38, 0.88);
-  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.60);
 }
 
 /* Gabriel Valdivia Floating Morphing Header */
@@ -1173,6 +1181,15 @@ html.dark .compact-popover {
   transform: translateY(-3.25px) rotate(-45deg);
 }
 
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes popoverIn {
   from {
     opacity: 0;
@@ -1184,19 +1201,67 @@ html.dark .compact-popover {
   }
 }
 
+.mobile-menu-backdrop {
+  background-color: rgba(6, 10, 20, 0.22);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: backdropFadeIn 220ms var(--ease-editorial) both;
+}
+
+html.dark .mobile-menu-backdrop {
+  background-color: rgba(2, 6, 16, 0.42);
+}
+
 .compact-popover {
   border-radius: 20px;
-  background-color: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid var(--rule-hairline);
-  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.14);
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(11, 18, 34, 0.14);
+  box-shadow: 0 24px 48px -12px rgba(11, 18, 34, 0.22);
+  color: var(--ink-strong);
   animation: popoverIn 240ms var(--ease-editorial) both;
 }
 
 html.dark .compact-popover {
-  background-color: rgba(22, 22, 22, 0.78);
-  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
+  background-color: rgba(12, 18, 34, 0.84);
+  border-color: rgba(244, 247, 252, 0.16);
+  box-shadow: 0 24px 52px -12px rgba(0, 0, 0, 0.64);
+}
+
+.compact-popover.on-hero {
+  background-color: rgba(10, 15, 28, 0.82);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border-color: rgba(244, 247, 252, 0.18);
+  box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.68);
+  color: #f4f7fc;
+  --rule-hairline: rgba(244, 247, 252, 0.14);
+}
+
+.compact-popover.on-hero .text-ink {
+  color: #ffffff;
+}
+
+.compact-popover.on-hero .text-ink-muted {
+  color: rgba(244, 247, 252, 0.80);
+}
+
+.compact-popover.on-hero .text-ink-subtle {
+  color: rgba(244, 247, 252, 0.56);
+}
+
+.compact-popover.on-hero .text-accent {
+  color: #38bdf8;
+}
+
+.compact-popover.on-hero a:hover,
+.compact-popover.on-hero button:hover {
+  color: #ffffff;
+}
+
+.compact-popover.on-hero a.text-accent:hover {
+  color: #7dd3fc;
 }
 
 /* Native View Transitions API (Modern Blur + Directional Crossfade) */
@@ -1244,6 +1309,11 @@ html.dark .compact-popover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mobile-menu-backdrop,
+  .compact-popover {
+    animation: none !important;
+  }
+
   .reveal-up,
   .scroll-reveal,
   .media-curtain-reveal {

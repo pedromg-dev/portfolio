@@ -60,10 +60,18 @@
       </button>
     </div>
   </div>
+</header>
 
-  <!-- Mobile Frosted Popover Drawer -->
-  @if (isCompactMenuOpen) {
-    <div class="compact-popover lg:hidden pointer-events-auto absolute right-5 top-[82px] w-68 p-5 z-50">
+<!-- Mobile Frosted Popover Drawer (sibling to <header> so header backdrop-filter never blocks popover blur) -->
+@if (isCompactMenuOpen) {
+  <div
+    class="mobile-menu-backdrop lg:hidden fixed inset-0 z-[45]"
+    (click)="closeMenu()"
+    aria-hidden="true"></div>
+
+  <div
+    class="compact-popover lg:hidden pointer-events-auto fixed right-5 top-[82px] w-68 p-5 z-[55]"
+    [class.on-hero]="!isScrolled && activeArea !== 'legal'">
       <ul class="flex flex-col gap-1 mb-4">
         <li>
           <a
@@ -117,6 +125,5 @@
           <button type="button" (click)="scrollToSection('faq')" [class.text-ink]="activeSection === 'faq'" class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">{{ 'NavServicesFaq' | translate }}</button>
         </div>
       }
-    </div>
-  }
-</header>
+  </div>
+}
