@@ -35,5 +35,4 @@
 - Hub (ES): https://www.pedromg.dev/es
 - Hub (EN): https://www.pedromg.dev/en
 - LinkedIn: https://www.linkedin.com/in/pmoyagarcia/
-- GitHub: https://github.com/pedromg-dev
 - Sitemap: https://www.pedromg.dev/sitemap.xml

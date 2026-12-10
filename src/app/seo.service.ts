@@ -320,8 +320,7 @@ export class SeoService {
           'image': `${SITE_URL}/assets/images/my-profile-picture.png`,
           'jobTitle': 'Senior Full-Stack .NET Developer',
           'sameAs': [
-            'https://www.linkedin.com/in/pmoyagarcia/',
-            'https://github.com/pedromg-dev'
+            'https://www.linkedin.com/in/pmoyagarcia/'
           ]
         },
         {
@@ -375,8 +374,7 @@ export class SeoService {
           'url': canonical,
           'image': `${SITE_URL}/assets/images/my-profile-picture.png`,
           'sameAs': [
-            'https://www.linkedin.com/in/pmoyagarcia/',
-            'https://github.com/pedromg-dev'
+            'https://www.linkedin.com/in/pmoyagarcia/'
           ],
           'jobTitle': 'Senior Full-Stack .NET Developer',
           'description': description,
@@ -476,8 +474,7 @@ export class SeoService {
               ],
           'url': pageUrl,
           'sameAs': [
-            'https://www.linkedin.com/in/pmoyagarcia/',
-            'https://github.com/pedromg-dev'
+            'https://www.linkedin.com/in/pmoyagarcia/'
           ],
           'logo': imageUrl,
           'image': imageUrl,
