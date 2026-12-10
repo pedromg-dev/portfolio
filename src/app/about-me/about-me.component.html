@@ -3,36 +3,16 @@
     <h2>{{ 'AboutMe' | translate }}</h2>
   </div>
   <div bodySection class="flex flex-col gap-9">
-    <p class="font-display text-[24px] sm:text-[32px] lg:text-[36px] font-normal leading-[1.22] tracking-[-0.03em] text-ink dark:text-ink-dark">
-      {{ 'AboutMeContentLine1' | translate }}
-    </p>
+    <!-- Clean Editorial Bio Statements (Zero Card Box) -->
+    <div class="flex flex-col gap-6 max-w-3xl">
+      <p class="font-display text-[24px] sm:text-[30px] lg:text-[34px] font-normal leading-[1.22] tracking-[-0.03em] text-ink dark:text-ink-dark">
+        {{ 'AboutMeContentLine1' | translate }}
+      </p>
 
-    <p class="text-[17px] sm:text-[18px] lg:text-[19px] leading-[1.6] text-ink-muted dark:text-ink-dark-muted max-w-3xl">
-      {{ 'AboutMeContentLine2' | translate }}
-    </p>
-
-    <figure class="my-2 flex flex-col gap-3">
-      <div
-        appScrollReveal
-        class="media-curtain-reveal parallax-frame editorial-media-frame aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface-subtle dark:bg-surface-dark-subtle">
-        <div
-          class="parallax-media-inner"
-          [appParallax]="0.42"
-          [parallaxScale]="1.36"
-          [parallaxMax]="115"
-          [parallaxZoom]="0.06">
-          <img
-            src="assets/images/editorial/portfolio-about-craft.webp"
-            [alt]="'Parallax.AboutImageAlt' | translate"
-            class="w-full h-full object-cover object-center"
-            loading="lazy"
-            decoding="async" />
-        </div>
-      </div>
-      <figcaption class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
-        {{ 'Parallax.AboutImageCaption' | translate }}
-      </figcaption>
-    </figure>
+      <p class="text-[17px] sm:text-[18px] lg:text-[19px] leading-[1.6] text-ink-muted dark:text-ink-dark-muted">
+        {{ 'AboutMeContentLine2' | translate }}
+      </p>
+    </div>
 
     <!-- Open Kinetic Hairline Rows for Education & Languages (Zero Card Box) -->
     <div appScrollReveal class="pt-6 flex flex-col gap-5">

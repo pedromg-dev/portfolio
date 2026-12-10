@@ -7,11 +7,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BrandLogoComponent {
-  private static nextId = 0;
-
   @Input() showWordmark: boolean = true;
   @Input() compact: boolean = false;
   @Input() onHero: boolean = false;
-
-  readonly gradId = `pm-p-grad-${++BrandLogoComponent.nextId}`;
 }

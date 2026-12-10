@@ -1,13 +1,14 @@
-<section #heroRoot class="parallax-hero-root">
+<section #heroRoot class="parallax-hero-root" [class.parallax-hero-root--portrait]="variant === 'editorial-portrait'">
   <!-- Plane 1: Far cinematic photography with optical scroll blur & zoom -->
   <div #bgLayer class="parallax-hero-bg">
     <img
       [src]="imageSrc"
       [alt]="imageAlt"
+      [style.object-position]="imageObjectPosition"
       (load)="onImageLoad()"
       loading="eager"
       fetchpriority="high"
-      class="w-full h-full object-cover object-center select-none pointer-events-none" />
+      class="w-full h-full object-cover select-none pointer-events-none" />
   </div>
 
   <!-- Plane 2: Ambient out-of-focus sapphire & cyan bokeh orbs (difuminados) -->
@@ -21,51 +22,96 @@
 
   <!-- Plane 3: Foreground architectural display typography & actions -->
   <div #contentLayer class="parallax-hero-content">
-    <div class="max-w-[1400px] mx-auto px-5 md:px-10 pt-24 pb-12 sm:pb-16 md:pb-20">
-      <div class="max-w-4xl flex flex-col items-start gap-5 sm:gap-6">
-        <h1 class="reveal-up font-display font-medium text-[clamp(2.35rem,min(7.2vw,9.5dvh),5.25rem)] leading-[1.03] tracking-[-0.035em] text-[#f4f7fc]">
-          {{ title }}
-        </h1>
+    @if (variant === 'editorial-portrait') {
+      <div class="max-w-[1440px] mx-auto px-5 md:px-10 pt-24 pb-8 sm:pb-11 md:pb-14">
+        <div class="w-full flex flex-col gap-5 sm:gap-6">
+          <h1 class="hero-editorial-display reveal-up font-display font-medium text-[clamp(2.6rem,min(7.8vw,11.2dvh),6.75rem)] leading-[0.95] tracking-[-0.045em] text-[#ffffff]">
+            {{ title }}
+          </h1>
 
-        @if (subtitle) {
-          <p class="reveal-up reveal-d1 text-[clamp(1.05rem,min(2.2vw,3.1dvh),1.625rem)] leading-[1.42] tracking-[-0.015em] text-[#f4f7fc]/85 max-w-3xl" style="color: rgba(244, 247, 252, 0.86);">
-            {{ subtitle }}
-          </p>
-        }
+          <div class="reveal-up reveal-d1 flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-4 sm:pt-5 border-t border-white/15">
+            @if (subtitle) {
+              <p class="text-[clamp(1rem,min(1.9vw,2.6dvh),1.375rem)] leading-[1.45] tracking-[-0.015em] text-[#f4f7fc]/85 max-w-xl" style="color: rgba(244, 247, 252, 0.86);">
+                {{ subtitle }}
+              </p>
+            }
 
-        @if (metaLine) {
-          <p class="reveal-up reveal-d2 font-mono text-[12px] sm:text-[13px] uppercase tracking-[0.02em] text-[#7dd3fc]/90" style="color: rgba(125, 211, 252, 0.92);">
-            {{ metaLine }}
-          </p>
-        }
+            <div class="flex flex-wrap items-center gap-3.5 sm:gap-4 shrink-0">
+              @if (primaryCtaLabel && primaryCtaRoute) {
+                <a
+                  [routerLink]="primaryCtaRoute"
+                  class="btn-modern-primary">
+                  {{ primaryCtaLabel }}
+                </a>
+              } @else if (primaryCtaLabel && primaryCtaFragment) {
+                <button
+                  type="button"
+                  (click)="scrollToTarget(primaryCtaFragment)"
+                  class="btn-modern-primary">
+                  {{ primaryCtaLabel }}
+                </button>
+              }
 
-        <div class="reveal-up reveal-d3 flex flex-wrap items-center gap-4 pt-1">
-          @if (primaryCtaLabel && primaryCtaRoute) {
-            <a
-              [routerLink]="primaryCtaRoute"
-              class="btn-modern-primary">
-              {{ primaryCtaLabel }}
-            </a>
-          } @else if (primaryCtaLabel && primaryCtaFragment) {
-            <button
-              type="button"
-              (click)="scrollToTarget(primaryCtaFragment)"
-              class="btn-modern-primary">
-              {{ primaryCtaLabel }}
-            </button>
-          }
+              @if (secondaryCtaLabel && secondaryCtaRoute) {
+                <a
+                  [routerLink]="secondaryCtaRoute"
+                  class="btn-modern-glass">
+                  {{ secondaryCtaLabel }}
+                </a>
+              }
 
-          @if (secondaryCtaLabel && secondaryCtaRoute) {
-            <a
-              [routerLink]="secondaryCtaRoute"
-              class="btn-modern-glass">
-              {{ secondaryCtaLabel }}
-            </a>
-          }
-
-          <ng-content></ng-content>
+              <ng-content></ng-content>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    } @else {
+      <div class="max-w-[1400px] mx-auto px-5 md:px-10 pt-24 pb-12 sm:pb-16 md:pb-20">
+        <div class="max-w-4xl flex flex-col items-start gap-5 sm:gap-6">
+          <h1 class="reveal-up font-display font-medium text-[clamp(2.35rem,min(7.2vw,9.5dvh),5.25rem)] leading-[1.08] tracking-[-0.035em] text-[#f4f7fc]">
+            {{ title }}
+          </h1>
+
+          @if (subtitle) {
+            <p class="reveal-up reveal-d1 text-[clamp(1.05rem,min(2.2vw,3.1dvh),1.625rem)] leading-[1.42] tracking-[-0.015em] text-[#f4f7fc]/85 max-w-3xl" style="color: rgba(244, 247, 252, 0.86);">
+              {{ subtitle }}
+            </p>
+          }
+
+          @if (metaLine) {
+            <p class="reveal-up reveal-d2 font-mono text-[12px] sm:text-[13px] uppercase tracking-[0.02em] text-[#7dd3fc]/90" style="color: rgba(125, 211, 252, 0.92);">
+              {{ metaLine }}
+            </p>
+          }
+
+          <div class="reveal-up reveal-d3 flex flex-wrap items-center gap-4 pt-1">
+            @if (primaryCtaLabel && primaryCtaRoute) {
+              <a
+                [routerLink]="primaryCtaRoute"
+                class="btn-modern-primary">
+                {{ primaryCtaLabel }}
+              </a>
+            } @else if (primaryCtaLabel && primaryCtaFragment) {
+              <button
+                type="button"
+                (click)="scrollToTarget(primaryCtaFragment)"
+                class="btn-modern-primary">
+                {{ primaryCtaLabel }}
+              </button>
+            }
+
+            @if (secondaryCtaLabel && secondaryCtaRoute) {
+              <a
+                [routerLink]="secondaryCtaRoute"
+                class="btn-modern-glass">
+                {{ secondaryCtaLabel }}
+              </a>
+            }
+
+            <ng-content></ng-content>
+          </div>
+        </div>
+      </div>
+    }
   </div>
 </section>

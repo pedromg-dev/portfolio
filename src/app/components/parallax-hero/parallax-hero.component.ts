@@ -21,6 +21,8 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 export class ParallaxHeroComponent implements AfterViewInit, OnDestroy {
   @Input({ required: true }) imageSrc!: string;
   @Input() imageAlt: string = '';
+  @Input() imageObjectPosition: string = 'center';
+  @Input() variant: 'default' | 'editorial-portrait' = 'default';
   @Input({ required: true }) title!: string;
   @Input() subtitle: string = '';
   @Input() metaLine: string = '';
@@ -166,10 +168,11 @@ export class ParallaxHeroComponent implements AfterViewInit, OnDestroy {
     this.currentPx += dx * 0.12;
     this.currentPy += dy * 0.12;
 
-    // 1. Far cinematic backdrop: glides down 220px, zooms 1.04..1.20, optical blur 0..12px
-    const bgY = heroProgress * 220 + this.currentPy * -12;
-    const bgX = this.currentPx * -16;
-    const bgScale = 1.04 + heroProgress * 0.16;
+    // 1. Far cinematic backdrop: gentler parallax for editorial-portrait so head framing stays clean
+    const isPortrait = this.variant === 'editorial-portrait';
+    const bgY = heroProgress * (isPortrait ? 150 : 220) + this.currentPy * (isPortrait ? -6 : -12);
+    const bgX = this.currentPx * (isPortrait ? -8 : -16);
+    const bgScale = (isPortrait ? 1 : 1.04) + heroProgress * (isPortrait ? 0.10 : 0.16);
     const blurPx = heroProgress * 12;
     this.bgLayer.nativeElement.style.transform =
       `translate3d(${bgX.toFixed(2)}px, ${bgY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
