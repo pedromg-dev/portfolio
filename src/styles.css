@@ -29,6 +29,10 @@
   --nav-glass-bg: rgba(245, 247, 251, 0.80);
   --orb-a: rgba(37, 99, 235, 0.28);
   --orb-b: rgba(56, 189, 248, 0.22);
+  --mesh-1: radial-gradient(circle at center, rgba(37, 99, 235, 0.13) 0%, rgba(59, 130, 246, 0.065) 34%, rgba(147, 197, 253, 0.02) 58%, transparent 74%);
+  --mesh-2: radial-gradient(circle at center, rgba(56, 189, 248, 0.14) 0%, rgba(125, 211, 252, 0.065) 36%, rgba(186, 230, 253, 0.02) 60%, transparent 74%);
+  --mesh-3: radial-gradient(circle at center, rgba(99, 102, 241, 0.095) 0%, rgba(129, 140, 248, 0.045) 36%, transparent 72%);
+  --mesh-4: radial-gradient(circle at center, rgba(14, 165, 233, 0.09) 0%, rgba(224, 242, 254, 0.22) 38%, transparent 72%);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -59,6 +63,10 @@ html.dark {
   --nav-glass-bg: rgba(7, 10, 18, 0.76);
   --orb-a: rgba(37, 99, 235, 0.34);
   --orb-b: rgba(56, 189, 248, 0.26);
+  --mesh-1: radial-gradient(circle at center, rgba(37, 99, 235, 0.18) 0%, rgba(29, 78, 216, 0.085) 36%, rgba(30, 64, 175, 0.025) 60%, transparent 74%);
+  --mesh-2: radial-gradient(circle at center, rgba(56, 189, 248, 0.14) 0%, rgba(14, 165, 233, 0.06) 36%, transparent 72%);
+  --mesh-3: radial-gradient(circle at center, rgba(79, 70, 229, 0.14) 0%, rgba(67, 56, 202, 0.055) 38%, transparent 72%);
+  --mesh-4: radial-gradient(circle at center, rgba(14, 116, 144, 0.13) 0%, rgba(8, 145, 178, 0.05) 38%, transparent 72%);
 }
 
 @layer base {
@@ -637,9 +645,9 @@ html.dark .quote-step-indicator.is-complete {
   pointer-events: none;
   padding: 0.5rem 1rem;
   border-radius: 9999px;
-  background-color: rgba(20, 20, 20, 0.82);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: none;
+  background-color: rgba(10, 15, 28, 0.86);
+  color: #f4f7fc;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   font-family: 'SFMono-Regular', 'IBM Plex Mono', ui-monospace, monospace;
@@ -649,12 +657,14 @@ html.dark .quote-step-indicator.is-complete {
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
+  visibility: hidden;
   will-change: transform, opacity;
-  transition: opacity 180ms ease-out;
+  transition: opacity 150ms ease-out, visibility 150ms ease-out;
 }
 
 .editorial-cursor-badge.is-visible {
   opacity: 1;
+  visibility: visible;
 }
 
 /* Media Frame Hover Physics */
@@ -904,6 +914,7 @@ html.dark .quote-step-indicator.is-complete {
 .parallax-curtain-sheet {
   position: relative;
   z-index: 15;
+  overflow: clip;
   margin-top: 0;
   border-radius: 0;
   background-color: var(--bg-canvas);
@@ -979,19 +990,127 @@ html.dark .quote-step-indicator.is-complete {
   overflow: clip;
 }
 
-.ambient-section-glow::before {
-  content: "";
-  position: absolute;
-  width: min(70vw, 720px);
-  height: min(70vw, 720px);
-  top: -220px;
-  right: -180px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, var(--orb-a) 0%, transparent 70%);
-  filter: blur(80px);
-  opacity: 0.42;
-  pointer-events: none;
+/* Soft Organic Animated Mesh Canvas (Light & Dark Modes) */
+.ambient-mesh-sticky {
+  display: block;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100dvh;
   z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout paint style;
+}
+
+.ambient-mesh-fixed {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout paint style;
+}
+
+.ambient-mesh-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ambient-mesh-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ambient-mesh-orb-1 {
+  width: clamp(420px, 56vw, 860px);
+  height: clamp(420px, 56vw, 860px);
+  top: -18%;
+  right: -12%;
+  background: var(--mesh-1);
+  animation: meshDrift1 24s ease-in-out infinite alternate;
+}
+
+.ambient-mesh-orb-2 {
+  width: clamp(380px, 48vw, 760px);
+  height: clamp(380px, 48vw, 760px);
+  top: 24%;
+  left: -14%;
+  background: var(--mesh-2);
+  animation: meshDrift2 29s ease-in-out infinite alternate;
+}
+
+.ambient-mesh-orb-3 {
+  width: clamp(400px, 52vw, 820px);
+  height: clamp(400px, 52vw, 820px);
+  bottom: -22%;
+  right: 8%;
+  background: var(--mesh-3);
+  animation: meshDrift3 34s ease-in-out infinite alternate;
+}
+
+.ambient-mesh-orb-4 {
+  width: clamp(340px, 42vw, 680px);
+  height: clamp(340px, 42vw, 680px);
+  bottom: -10%;
+  left: 24%;
+  background: var(--mesh-4);
+  animation: meshDrift4 27s ease-in-out infinite alternate;
+}
+
+@keyframes meshDrift1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-7vw, 5vh, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-12vw, -4vh, 0) scale(0.96);
+  }
+}
+
+@keyframes meshDrift2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8vw, -5vh, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(13vw, 6vh, 0) scale(0.95);
+  }
+}
+
+@keyframes meshDrift3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6vw, -7vh, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(7vw, -3vh, 0) scale(0.97);
+  }
+}
+
+@keyframes meshDrift4 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5vw, -6vh, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(6vw, 4vh, 0) scale(0.94);
+  }
 }
 
 /* Dark-Canvas Scope for Contact Bokeh Section (ensures crisp ink in both themes) */
@@ -1455,6 +1574,7 @@ html.dark .compact-popover {
 .compact-popover.on-hero a:hover,
 .compact-popover.on-hero button:hover {
   color: #ffffff;
+  background-color: rgba(244, 247, 252, 0.08);
 }
 
 .compact-popover.on-hero a.text-accent:hover {
@@ -1532,8 +1652,13 @@ html.theme-transitioning * {
 
 @media (prefers-reduced-motion: reduce) {
   .mobile-menu-backdrop,
-  .compact-popover {
+  .compact-popover,
+  .ambient-mesh-orb {
     animation: none !important;
+  }
+
+  .ambient-mesh-orb {
+    will-change: auto !important;
   }
 
   .reveal-up,

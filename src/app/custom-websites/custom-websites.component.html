@@ -6,7 +6,6 @@
     [imageAlt]="'Parallax.ServicesInterludeAlt' | translate"
     [title]="'CustomWebHeroTitle' | translate"
     [subtitle]="'CustomWebHeroSubtitle' | translate"
-    metaLine="Novelda · Alicante · Remote"
     [primaryCtaLabel]="'NavServicesQuote' | translate"
     primaryCtaFragment="solicitud"
     [secondaryCtaLabel]="'NavPortfolio' | translate"
@@ -14,6 +13,7 @@
 
   <!-- Overlapping Architectural Curtain Sheet -->
   <div class="parallax-curtain-sheet ambient-section-glow">
+    <app-ambient-mesh class="ambient-mesh-sticky" />
     <div class="relative z-10 max-w-[1400px] mx-auto px-5 md:px-10 pt-8 md:pt-14 pb-20">
 
       <!-- Full-Bleed Showcase Carousel -->
@@ -94,9 +94,6 @@
                   <p class="text-[14px] md:text-[16px] text-ink-muted dark:text-ink-dark-muted leading-relaxed max-w-2xl">
                     {{ slide.captionKey | translate }}
                   </p>
-                  <p class="font-mono text-xs uppercase tracking-[-0.01em] text-ink-subtle dark:text-ink-dark-muted">
-                    {{ slide.displayUrl }} · {{ slide.tags.join(' · ') }}
-                  </p>
                 </div>
               </article>
             }
@@ -170,8 +167,7 @@
           imageSrc="assets/images/editorial/services-web-engineering.webp"
           [imageAlt]="'Parallax.ServicesInterludeAlt' | translate"
           [headline]="'Parallax.ServicesInterludeTitle' | translate"
-          [subheadline]="'Parallax.ServicesInterludeSub' | translate"
-          [caption]="'Parallax.ServicesInterludeCaption' | translate" />
+          [subheadline]="'Parallax.ServicesInterludeSub' | translate" />
       </section>
 
       <!-- Section 02: Interactive Guided Quote Request Form -->
@@ -224,9 +220,6 @@
           <div appScrollReveal class="lg:col-span-4 min-w-0 w-full">
             @if (submitSuccess) {
               <div class="py-8 pl-6 border-l-2 border-emerald-600 dark:border-emerald-400 animate-fade-in">
-                <p class="font-mono text-xs uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400 mb-3">
-                  OK · 24H
-                </p>
                 <h3 class="font-display text-3xl sm:text-4xl text-ink dark:text-ink-dark mb-3">
                   {{ 'CustomWebSuccessTitle' | translate }}
                 </h3>
@@ -460,7 +453,7 @@
       <section id="cobertura" class="py-16 sm:py-24 rule-t" aria-labelledby="services-local-heading">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-3">
-            <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">04 · NOVELDA / ONLINE</span>
+            <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">04</span>
             <h2 id="services-local-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
               {{ 'CustomWebLocalSectionTitle' | translate }}
             </h2>
@@ -472,7 +465,7 @@
           <div class="lg:col-span-8">
             <div appScrollReveal class="editorial-sweep-row py-8 first:pt-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline reveal-stagger-1">
               <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
-                Novelda · Alicante
+                Novelda, Alicante
               </span>
               <div class="sm:col-span-9 flex flex-col gap-2">
                 <h3 class="sweep-shift font-display text-lg sm:text-xl font-medium text-ink dark:text-ink-dark">
@@ -486,7 +479,7 @@
 
             <div appScrollReveal class="editorial-sweep-row py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline reveal-stagger-2">
               <span class="sm:col-span-3 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle dark:text-ink-dark-muted">
-                {{ 'CustomWebLocalRemoteBadge' | translate }}
+                {{ ('CustomWebLocalRemoteBadge' | translate).replace(' · ', ', ') }}
               </span>
               <div class="sm:col-span-9 flex flex-col gap-2">
                 <h3 class="sweep-shift font-display text-lg sm:text-xl font-medium text-ink dark:text-ink-dark">
@@ -505,7 +498,7 @@
       <section id="faq" class="py-16 sm:py-24 rule-t" aria-labelledby="services-faq-heading">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-3">
-            <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">05 · FAQ</span>
+            <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">05</span>
             <h2 id="services-faq-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
               {{ 'CustomWebFaqTitle' | translate }}
             </h2>

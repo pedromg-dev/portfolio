@@ -66,7 +66,7 @@
             {{ 'LanguagesLabel' | translate }}
           </span>
           <span class="sm:col-span-9 text-[15px] text-ink-muted dark:text-ink-dark-muted leading-relaxed sweep-shift">
-            {{ 'LanguagesValue' | translate }}
+            {{ ('LanguagesValue' | translate).replace(' · ', ' — ') }}
           </span>
         </div>
       </div>

@@ -20,15 +20,10 @@
         </span>
         @if (localization) {
           <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
-            · {{ localization }}
+            — {{ localization }}
           </span>
         }
       </div>
-      @if (subtitle) {
-        <span class="font-mono text-xs text-ink-subtle dark:text-ink-dark-muted">
-          {{ subtitle }}
-        </span>
-      }
     </div>
 
     <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mb-3">
@@ -37,7 +32,7 @@
       </h3>
       @if (company) {
         <span class="text-[19px] md:text-[23px] font-normal text-ink-muted dark:text-ink-dark-muted">
-          · {{ company }}
+          — {{ company }}
         </span>
       }
     </div>
