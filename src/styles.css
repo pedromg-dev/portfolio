@@ -227,7 +227,7 @@ body::-webkit-scrollbar {
   transform: scale(0.98);
 }
 
-/* Modern 4-Tier Architectural Button System */
+/* Modern Borderless Editorial Button System */
 .btn-modern-primary {
   position: relative;
   display: inline-flex;
@@ -235,44 +235,53 @@ body::-webkit-scrollbar {
   justify-content: center;
   gap: 0.55rem;
   min-height: 46px;
-  padding: 0.75rem 1.65rem;
-  border-radius: 12px;
+  padding: 0.78rem 1.85rem;
+  border-radius: 9999px;
+  border: none;
+  box-shadow: none;
   font-weight: 500;
   font-size: 0.9375rem;
-  letter-spacing: -0.01em;
-  color: #ffffff;
+  letter-spacing: -0.015em;
+  color: #f8fafc;
   text-decoration: none;
   cursor: pointer;
-  background-color: #1d4ed8;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.20);
+  background-color: #0b1222;
   transition:
     transform 220ms var(--ease-editorial),
     background-color 200ms ease,
-    border-color 200ms ease,
-    box-shadow 220ms var(--ease-editorial),
+    color 200ms ease,
     opacity 200ms ease;
 }
 
 .btn-modern-primary:hover:not(:disabled) {
   transform: translateY(-1px);
-  background-color: #1e40af;
-  border-color: rgba(255, 255, 255, 0.24);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+  background-color: #1d4ed8;
   color: #ffffff;
 }
 
-html.dark .btn-modern-primary:hover:not(:disabled) {
-  background-color: #2563eb;
-}
-
 .btn-modern-primary:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.975);
 }
 
 .btn-modern-primary:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
+}
+
+html.dark .btn-modern-primary,
+.parallax-hero-root .btn-modern-primary,
+.site-nav-header.on-hero .btn-modern-primary,
+.contact-dark-scope .btn-modern-primary {
+  background-color: #f4f7fc;
+  color: #070a12;
+}
+
+html.dark .btn-modern-primary:hover:not(:disabled),
+.parallax-hero-root .btn-modern-primary:hover:not(:disabled),
+.site-nav-header.on-hero .btn-modern-primary:hover:not(:disabled),
+.contact-dark-scope .btn-modern-primary:hover:not(:disabled) {
+  background-color: #dbeafe;
+  color: #070a12;
 }
 
 .btn-modern-glass {
@@ -282,35 +291,34 @@ html.dark .btn-modern-primary:hover:not(:disabled) {
   justify-content: center;
   gap: 0.55rem;
   min-height: 46px;
-  padding: 0.75rem 1.45rem;
-  border-radius: 12px;
+  padding: 0.78rem 1.65rem;
+  border-radius: 9999px;
+  border: none;
+  box-shadow: none;
   font-weight: 500;
   font-size: 0.9375rem;
-  letter-spacing: -0.01em;
-  color: #f4f7fc;
+  letter-spacing: -0.015em;
+  color: rgba(244, 247, 252, 0.92);
   text-decoration: none;
   cursor: pointer;
-  background: rgba(244, 247, 252, 0.08);
+  background-color: rgba(244, 247, 252, 0.14);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(244, 247, 252, 0.20);
   transition:
     transform 220ms var(--ease-editorial),
     background-color 200ms ease,
-    border-color 200ms ease,
     color 200ms ease,
     opacity 200ms ease;
 }
 
 .btn-modern-glass:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: rgba(244, 247, 252, 0.15);
-  border-color: rgba(244, 247, 252, 0.38);
+  background-color: rgba(244, 247, 252, 0.23);
   color: #ffffff;
 }
 
 .btn-modern-glass:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.975);
 }
 
 .btn-modern-glass:disabled {
@@ -319,9 +327,14 @@ html.dark .btn-modern-primary:hover:not(:disabled) {
 }
 
 .btn-modern-glass-accent {
-  color: #f4f7fc;
-  border-color: rgba(244, 247, 252, 0.32);
-  background: rgba(244, 247, 252, 0.13);
+  border: none;
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #e0f2fe;
+}
+
+.btn-modern-glass-accent:hover:not(:disabled) {
+  background-color: rgba(56, 189, 248, 0.28);
+  color: #ffffff;
 }
 
 .btn-modern-outline {
@@ -331,33 +344,42 @@ html.dark .btn-modern-primary:hover:not(:disabled) {
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.65rem 1.35rem;
-  border-radius: 10px;
+  padding: 0.68rem 1.45rem;
+  border-radius: 9999px;
+  border: none;
+  box-shadow: none;
   font-weight: 500;
   font-size: 0.875rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: var(--ink-strong);
   text-decoration: none;
   cursor: pointer;
-  background: var(--bg-alt);
-  border: 1px solid var(--rule-strong);
+  background-color: rgba(11, 18, 34, 0.065);
   transition:
     transform 220ms var(--ease-editorial),
     background-color 200ms ease,
-    border-color 200ms ease,
     color 200ms ease,
     opacity 200ms ease;
 }
 
 .btn-modern-outline:hover:not(:disabled) {
   transform: translateY(-1px);
-  border-color: var(--ink-secondary);
-  background: var(--bg-alt-hover);
-  color: var(--ink-strong);
+  background-color: rgba(11, 18, 34, 0.12);
+  color: #070a12;
+}
+
+html.dark .btn-modern-outline {
+  background-color: rgba(244, 247, 252, 0.09);
+  color: #f4f7fc;
+}
+
+html.dark .btn-modern-outline:hover:not(:disabled) {
+  background-color: rgba(244, 247, 252, 0.16);
+  color: #ffffff;
 }
 
 .btn-modern-outline:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.975);
 }
 
 .btn-modern-outline:disabled {
@@ -367,15 +389,15 @@ html.dark .btn-modern-primary:hover:not(:disabled) {
 
 .btn-modern-sm {
   min-height: 38px;
-  padding: 0.48rem 1.05rem;
-  border-radius: 10px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
   font-size: 0.84rem;
 }
 
 .btn-modern-xs {
   min-height: 32px;
-  padding: 0.35rem 0.82rem;
-  border-radius: 8px;
+  padding: 0.38rem 0.95rem;
+  border-radius: 9999px;
   font-size: 0.75rem;
 }
 
@@ -418,7 +440,7 @@ html.dark .btn-modern-primary:hover:not(:disabled) {
 .btn-modern-outline:focus-visible,
 .btn-editorial-link:focus-visible {
   outline: 2px solid var(--accent-signal);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* Linear Borderless Form Inputs (1px bottom hairline directly on canvas) */
@@ -1077,14 +1099,13 @@ html.dark .quote-step-indicator.is-complete {
 
 .site-nav-header.on-hero .gv-floating-btn {
   background-color: rgba(10, 15, 28, 0.56);
-  border-color: rgba(244, 247, 252, 0.28);
+  border: none;
   color: #f4f7fc;
 }
 
 .site-nav-header.on-hero .gv-floating-btn:hover,
 .site-nav-header.on-hero .gv-floating-btn.is-open {
-  background-color: rgba(244, 247, 252, 0.16);
-  border-color: rgba(244, 247, 252, 0.44);
+  background-color: rgba(244, 247, 252, 0.18);
   color: #ffffff;
 }
 
@@ -1131,16 +1152,25 @@ html.dark .quote-step-indicator.is-complete {
   width: 40px;
   height: 40px;
   border-radius: 9999px;
-  background-color: var(--bg-floating);
+  background-color: rgba(11, 18, 34, 0.075);
   backdrop-filter: blur(36px);
   -webkit-backdrop-filter: blur(36px);
-  border: 1px solid var(--rule-hairline);
+  border: none;
   color: var(--ink-strong);
   transition: opacity 200ms ease-out, transform 280ms var(--ease-editorial), background-color 150ms ease;
 }
 
 .gv-floating-btn:hover {
-  background-color: var(--bg-alt-hover);
+  background-color: rgba(11, 18, 34, 0.13);
+}
+
+html.dark .gv-floating-btn {
+  background-color: rgba(244, 247, 252, 0.11);
+  color: #f4f7fc;
+}
+
+html.dark .gv-floating-btn:hover {
+  background-color: rgba(244, 247, 252, 0.18);
 }
 
 .desktop-compact-toggle {
