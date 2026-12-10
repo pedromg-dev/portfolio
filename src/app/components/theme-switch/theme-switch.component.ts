@@ -1,5 +1,10 @@
-import { Component, Inject } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { Component, ElementRef, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+
+interface ViewTransitionLike {
+  ready: Promise<void>;
+  finished: Promise<void>;
+}
 
 @Component({
   selector: 'app-theme-switch',
@@ -7,9 +12,15 @@ import { DOCUMENT } from '@angular/common';
   styleUrl: './theme-switch.component.css'
 })
 export class ThemeSwitchComponent {
-  isAnimating: boolean = false;
+  @ViewChild('themeBtn') themeBtn?: ElementRef<HTMLButtonElement>;
 
-  constructor(@Inject(DOCUMENT) private document: Document) {}
+  isAnimating: boolean = false;
+  private fallbackTimer?: ReturnType<typeof setTimeout>;
+
+  constructor(
+    @Inject(DOCUMENT) private document: Document,
+    @Inject(PLATFORM_ID) private platformId: object
+  ) {}
 
   get isDark(): boolean {
     return this.document.documentElement.classList.contains('dark');
@@ -20,10 +31,14 @@ export class ThemeSwitchComponent {
   }
 
   switchTheme(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     this.isAnimating = true;
     setTimeout(() => {
       this.isAnimating = false;
-    }, 550);
+    }, 560);
 
     const root = this.document.documentElement;
     const body = this.document.body;
@@ -45,12 +60,55 @@ export class ThemeSwitchComponent {
       }
     };
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const docWithTransition = this.document as Document & {
-      startViewTransition?: (callback: () => void) => void;
+      startViewTransition?: (callback: () => void) => ViewTransitionLike;
     };
 
-    if (docWithTransition.startViewTransition) {
-      docWithTransition.startViewTransition(() => applyTheme());
+    if (!prefersReducedMotion && typeof docWithTransition.startViewTransition === 'function') {
+      const rect = this.themeBtn?.nativeElement.getBoundingClientRect();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      root.classList.add('theme-view-transition');
+      const transition = docWithTransition.startViewTransition(() => applyTheme());
+
+      transition.ready
+        .then(() => {
+          root.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`
+              ]
+            },
+            {
+              duration: 560,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)'
+            }
+          );
+        })
+        .catch(() => {});
+
+      transition.finished
+        .catch(() => {})
+        .finally(() => {
+          root.classList.remove('theme-view-transition');
+        });
+    } else if (!prefersReducedMotion) {
+      if (this.fallbackTimer) {
+        clearTimeout(this.fallbackTimer);
+      }
+      root.classList.add('theme-transitioning');
+      applyTheme();
+      this.fallbackTimer = setTimeout(() => {
+        root.classList.remove('theme-transitioning');
+      }, 460);
     } else {
       applyTheme();
     }

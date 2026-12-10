@@ -1088,13 +1088,180 @@ html.dark .quote-step-indicator.is-complete {
 }
 
 .site-nav-header.on-hero > :not(.compact-popover) a:not(.nav-cta-pill),
-.site-nav-header.on-hero > :not(.compact-popover) button:not(.nav-cta-pill) {
+.site-nav-header.on-hero > :not(.compact-popover) button:not(.nav-cta-pill):not(.lang-segmented-opt):not(.theme-dial-btn) {
   color: rgba(244, 247, 252, 0.86);
 }
 
 .site-nav-header.on-hero > :not(.compact-popover) a:not(.nav-cta-pill):hover,
-.site-nav-header.on-hero > :not(.compact-popover) button:not(.nav-cta-pill):hover {
+.site-nav-header.on-hero > :not(.compact-popover) button:not(.nav-cta-pill):not(.lang-segmented-opt):not(.theme-dial-btn):hover {
   color: #ffffff;
+}
+
+.nav-utility-divider {
+  border-left: 1px solid var(--rule-hairline);
+}
+
+.site-nav-header.on-hero .nav-utility-divider {
+  border-left-color: rgba(244, 247, 252, 0.20);
+}
+
+/* Segmented ES / EN Language Pill (Borderless, zero icons) */
+.lang-segmented {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  height: 34px;
+  padding: 3px;
+  border-radius: 9999px;
+  border: none;
+  background-color: rgba(11, 18, 34, 0.065);
+  transition: background-color 220ms ease;
+}
+
+.lang-segmented-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(11, 18, 34, 0.14);
+  transition: transform 320ms var(--ease-editorial), background-color 220ms ease;
+  pointer-events: none;
+}
+
+.lang-segmented-thumb.is-en {
+  transform: translateX(100%);
+}
+
+.lang-segmented-opt {
+  position: relative;
+  z-index: 1;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 7px;
+  border: none;
+  background: transparent;
+  border-radius: 9999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(11, 18, 34, 0.56);
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.lang-segmented-opt:hover {
+  color: rgba(11, 18, 34, 0.85);
+}
+
+.lang-segmented-opt.is-active {
+  color: #0b1222;
+}
+
+html.dark .lang-segmented {
+  background-color: rgba(244, 247, 252, 0.10);
+}
+
+html.dark .lang-segmented-thumb {
+  background-color: #f4f7fc;
+  box-shadow: none;
+}
+
+html.dark .lang-segmented-opt {
+  color: rgba(244, 247, 252, 0.60);
+}
+
+html.dark .lang-segmented-opt:hover {
+  color: rgba(244, 247, 252, 0.90);
+}
+
+html.dark .lang-segmented-opt.is-active {
+  color: #070a12;
+}
+
+.site-nav-header.on-hero .lang-segmented {
+  background-color: rgba(10, 15, 28, 0.52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.site-nav-header.on-hero .lang-segmented-thumb {
+  background-color: #f4f7fc;
+  box-shadow: none;
+}
+
+.site-nav-header.on-hero .lang-segmented-opt {
+  color: rgba(244, 247, 252, 0.68);
+}
+
+.site-nav-header.on-hero .lang-segmented-opt:hover {
+  color: #ffffff;
+}
+
+.site-nav-header.on-hero .lang-segmented-opt.is-active {
+  color: #070a12;
+}
+
+/* Architectural Geometric Contrast Theme Dial (Zero cartoon icons) */
+.theme-dial-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: none;
+  background-color: rgba(11, 18, 34, 0.065);
+  color: #0b1222;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--ease-editorial);
+}
+
+.theme-dial-btn:hover {
+  background-color: rgba(11, 18, 34, 0.12);
+}
+
+.theme-dial-btn:active {
+  transform: scale(0.92);
+}
+
+html.dark .theme-dial-btn {
+  background-color: rgba(244, 247, 252, 0.10);
+  color: #f4f7fc;
+}
+
+html.dark .theme-dial-btn:hover {
+  background-color: rgba(244, 247, 252, 0.18);
+  color: #ffffff;
+}
+
+.site-nav-header.on-hero .theme-dial-btn {
+  background-color: rgba(10, 15, 28, 0.52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f4f7fc;
+}
+
+.site-nav-header.on-hero .theme-dial-btn:hover {
+  background-color: rgba(244, 247, 252, 0.18);
+  color: #ffffff;
+}
+
+.theme-dial-icon {
+  width: 15px;
+  height: 15px;
+  transition: transform 480ms var(--ease-editorial);
+}
+
+.theme-dial-btn.is-dark .theme-dial-icon {
+  transform: rotate(180deg);
+}
+
+.lang-segmented-opt:focus-visible,
+.theme-dial-btn:focus-visible {
+  outline: 2px solid var(--accent-signal);
+  outline-offset: 2px;
 }
 
 .site-nav-header.on-hero .gv-floating-btn {
@@ -1338,6 +1505,31 @@ html.dark .compact-popover {
   animation: vtBlurIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Circular Radial Reveal for Theme Switching */
+html.theme-view-transition::view-transition-old(root),
+html.theme-view-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-view-transition::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-view-transition::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.theme-transitioning,
+html.theme-transitioning * {
+  transition:
+    background-color 420ms var(--ease-editorial),
+    color 320ms ease,
+    border-color 320ms ease,
+    fill 320ms ease,
+    stroke 320ms ease !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mobile-menu-backdrop,
   .compact-popover {
@@ -1372,7 +1564,9 @@ html.dark .compact-popover {
   .btn-modern-primary,
   .btn-modern-glass,
   .btn-modern-outline,
-  .btn-editorial-link::after {
+  .btn-editorial-link::after,
+  .lang-segmented-thumb,
+  .theme-dial-icon {
     transition: none !important;
     transform: none !important;
   }

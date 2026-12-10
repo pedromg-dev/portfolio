@@ -10,12 +10,6 @@
       "destination": "/en/request-website",
       "permanent": true
     },
-    {
-      "source": "/",
-      "has": [{ "type": "header", "key": "accept-language", "value": "^[eE][nN].*" }],
-      "destination": "/en",
-      "permanent": false
-    },
     { "source": "/", "destination": "/es", "permanent": false }
   ],
   "rewrites": [

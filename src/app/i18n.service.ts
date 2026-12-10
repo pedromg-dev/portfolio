@@ -22,11 +22,7 @@ export function detectLang(): Lang {
       return saved;
     }
   }
-  const browserLang =
-    typeof navigator !== 'undefined'
-      ? (navigator.language || navigator.languages?.[0] || 'es')
-      : 'es';
-  return browserLang.toLowerCase().startsWith('en') ? 'en' : 'es';
+  return 'es';
 }
 
 export function getServicesSlug(lang: Lang): string {

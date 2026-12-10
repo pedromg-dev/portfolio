@@ -1,13 +1,23 @@
-<button
-  id="dropdownDefaultButton"
-  type="button"
-  (click)="changeLanguage()"
-  [attr.aria-label]="isEnglish ? 'Cambiar a español' : 'Switch to English'"
-  class="py-1 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[-0.02em] text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors">
-  <svg class="w-[15px] h-[15px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="9.5"/>
-    <path d="M2.5 12h19"/>
-    <path d="M12 2.5a14.5 14.5 0 0 1 3.5 9.5 14.5 14.5 0 0 1-3.5 9.5 14.5 14.5 0 0 1-3.5-9.5 14.5 14.5 0 0 1 3.5-9.5z"/>
-  </svg>
-  <span>{{ isEnglish ? 'ES' : 'EN' }}</span>
-</button>
+<div role="group" aria-label="Idioma / Language" class="lang-segmented">
+  <span class="lang-segmented-thumb" [class.is-en]="isEnglish" aria-hidden="true"></span>
+  <button
+    id="lang-btn-es"
+    type="button"
+    (click)="selectLanguage('es')"
+    [class.is-active]="!isEnglish"
+    [attr.aria-pressed]="!isEnglish"
+    aria-label="Español"
+    class="lang-segmented-opt">
+    ES
+  </button>
+  <button
+    id="lang-btn-en"
+    type="button"
+    (click)="selectLanguage('en')"
+    [class.is-active]="isEnglish"
+    [attr.aria-pressed]="isEnglish"
+    aria-label="English"
+    class="lang-segmented-opt">
+    EN
+  </button>
+</div>

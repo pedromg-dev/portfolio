@@ -13,6 +13,12 @@ export class LanguageSelectorComponent {
     return this.i18n.currentLang === 'en';
   }
 
+  selectLanguage(lang: 'es' | 'en'): void {
+    if (lang !== this.i18n.currentLang) {
+      this.i18n.switchTo(lang);
+    }
+  }
+
   changeLanguage(): void {
     this.i18n.switchTo(this.isEnglish ? 'es' : 'en');
   }
