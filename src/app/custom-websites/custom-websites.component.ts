@@ -5,7 +5,6 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nService } from '../i18n.service';
-import { LightboxItem, LightboxService } from '../services/lightbox.service';
 
 export interface ShowcaseSlide {
   id: string;
@@ -111,7 +110,6 @@ export class CustomWebsitesComponent implements OnInit {
     private http: HttpClient,
     public translate: TranslateService,
     public i18n: I18nService,
-    private lightbox: LightboxService,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
     @Inject(PLATFORM_ID) private platformId: object
@@ -178,19 +176,6 @@ export class CustomWebsitesComponent implements OnInit {
   stepShowcase(delta: number): void {
     const next = (this.activeSlideIndex + delta + this.showcaseSlides.length) % this.showcaseSlides.length;
     this.scrollToShowcaseSlide(next);
-  }
-
-  openShowcaseLightbox(startIndex: number): void {
-    const items: LightboxItem[] = this.showcaseSlides.map((slide) => ({
-      src: slide.desktopSrc,
-      mobileSrc: slide.mobileSrc,
-      alt: slide.alt,
-      title: this.translate.instant(slide.projectKey),
-      subtitle: this.translate.instant(slide.captionKey),
-      href: slide.url,
-      hrefLabel: this.translate.instant('VisitWebsite')
-    }));
-    this.lightbox.open(items, startIndex);
   }
 
   openFaqIndices = new Set<number>([0]);
