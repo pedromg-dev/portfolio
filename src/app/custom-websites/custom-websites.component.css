@@ -62,12 +62,12 @@
 
 .showcase-slide {
   scroll-snap-align: center;
-  width: min(74vw, 270px);
+  width: min(58vw, 210px);
 }
 
 .showcase-frame {
   aspect-ratio: 9 / 15;
-  border-radius: 16px;
+  border-radius: 14px;
 }
 
 @media (min-width: 768px) {
@@ -77,12 +77,12 @@
   }
 
   .showcase-slide {
-    width: min(52vw, 640px);
+    width: min(38vw, 440px);
   }
 
   .showcase-frame {
     aspect-ratio: 16 / 10;
-    border-radius: 18px;
+    border-radius: 16px;
   }
 }
 
