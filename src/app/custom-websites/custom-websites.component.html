@@ -127,36 +127,24 @@
           </div>
 
           <div class="lg:col-span-4">
-            <article appScrollReveal appScrollFocus class="editorial-sweep-row py-8 first:pt-6 grid grid-cols-12 gap-4 items-baseline reveal-stagger-1">
-              <span class="col-span-2 sm:col-span-1 font-mono text-sm tabular-nums text-accent dark:text-accent-dark">01</span>
-              <div class="col-span-10 sm:col-span-11 flex flex-col gap-2">
-                <h3 class="sweep-shift font-display text-[22px] md:text-[26px] font-medium tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebFeature1Title' | translate }}</h3>
-                <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.55]">{{ 'CustomWebFeature1Desc' | translate }}</p>
-              </div>
+            <article appScrollReveal appScrollFocus class="editorial-sweep-row py-8 first:pt-6 flex flex-col gap-2 reveal-stagger-1">
+              <h3 class="sweep-shift font-display text-[22px] md:text-[26px] font-medium tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebFeature1Title' | translate }}</h3>
+              <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.55]">{{ 'CustomWebFeature1Desc' | translate }}</p>
             </article>
 
-            <article appScrollReveal appScrollFocus class="editorial-sweep-row py-8 grid grid-cols-12 gap-4 items-baseline reveal-stagger-2">
-              <span class="col-span-2 sm:col-span-1 font-mono text-sm tabular-nums text-accent dark:text-accent-dark">02</span>
-              <div class="col-span-10 sm:col-span-11 flex flex-col gap-2">
-                <h3 class="sweep-shift font-display text-[22px] md:text-[26px] font-medium tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebFeature2Title' | translate }}</h3>
-                <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.55]">{{ 'CustomWebFeature2Desc' | translate }}</p>
-              </div>
+            <article appScrollReveal appScrollFocus class="editorial-sweep-row py-8 flex flex-col gap-2 reveal-stagger-2">
+              <h3 class="sweep-shift font-display text-[22px] md:text-[26px] font-medium tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebFeature2Title' | translate }}</h3>
+              <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.55]">{{ 'CustomWebFeature2Desc' | translate }}</p>
             </article>
 
-            <article appScrollReveal appScrollFocus class="editorial-sweep-row py-8 grid grid-cols-12 gap-4 items-baseline reveal-stagger-3">
-              <span class="col-span-2 sm:col-span-1 font-mono text-sm tabular-nums text-accent dark:text-accent-dark">03</span>
-              <div class="col-span-10 sm:col-span-11 flex flex-col gap-2">
-                <h3 class="sweep-shift font-display text-[22px] md:text-[26px] font-medium tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebFeature3Title' | translate }}</h3>
-                <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.55]">{{ 'CustomWebFeature3Desc' | translate }}</p>
-              </div>
+            <article appScrollReveal appScrollFocus class="editorial-sweep-row py-8 flex flex-col gap-2 reveal-stagger-3">
+              <h3 class="sweep-shift font-display text-[22px] md:text-[26px] font-medium tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebFeature3Title' | translate }}</h3>
+              <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.55]">{{ 'CustomWebFeature3Desc' | translate }}</p>
             </article>
 
-            <article appScrollReveal appScrollFocus class="editorial-sweep-row py-8 grid grid-cols-12 gap-4 items-baseline reveal-stagger-4">
-              <span class="col-span-2 sm:col-span-1 font-mono text-sm tabular-nums text-accent dark:text-accent-dark">04</span>
-              <div class="col-span-10 sm:col-span-11 flex flex-col gap-2">
-                <h3 class="sweep-shift font-display text-[22px] md:text-[26px] font-medium tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebFeature4Title' | translate }}</h3>
-                <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.55]">{{ 'CustomWebFeature4Desc' | translate }}</p>
-              </div>
+            <article appScrollReveal appScrollFocus class="editorial-sweep-row py-8 flex flex-col gap-2 reveal-stagger-4">
+              <h3 class="sweep-shift font-display text-[22px] md:text-[26px] font-medium tracking-[-0.025em] text-ink dark:text-ink-dark">{{ 'CustomWebFeature4Title' | translate }}</h3>
+              <p class="text-[16px] md:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-[1.55]">{{ 'CustomWebFeature4Desc' | translate }}</p>
             </article>
           </div>
         </div>
@@ -173,7 +161,7 @@
           [subheadline]="'Parallax.ServicesInterludeSub' | translate" />
       </section>
 
-      <!-- Section 02: Interactive Guided Quote Request Form -->
+      <!-- Interactive Guided Quote Request Form -->
       <section id="solicitud" class="py-16 md:py-24" aria-labelledby="services-form-heading">
         <div class="grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-14 items-start">
           <div class="lg:col-span-2 lg:sticky lg:top-28 flex flex-col gap-5">
@@ -190,10 +178,10 @@
               }
             </ul>
 
-            <!-- Live 3-Step Intake Progress -->
+            <!-- Live Intake Progress -->
             <div class="pt-5 rule-t flex flex-col gap-3.5 text-sm">
               <div class="flex items-start gap-3">
-                <span class="quote-step-indicator is-complete">1</span>
+                <span class="quote-step-indicator is-complete mt-1.5" aria-hidden="true"></span>
                 <div class="flex flex-col gap-0.5 min-w-0">
                   <span class="font-medium text-ink dark:text-ink-dark leading-snug">{{ 'CustomWebProjectTypeLabel' | translate }}</span>
                   <span class="text-xs text-accent dark:text-accent-dark truncate">{{ selectedProjectTypeTitleKey | translate }}</span>
@@ -201,7 +189,7 @@
               </div>
 
               <div class="flex items-center gap-3">
-                <span class="quote-step-indicator" [class.is-complete]="isStep2Valid">2</span>
+                <span class="quote-step-indicator" [class.is-complete]="isStep2Valid" aria-hidden="true"></span>
                 <span
                   class="leading-snug transition-colors"
                   [ngClass]="isStep2Valid ? 'font-medium text-ink dark:text-ink-dark' : 'text-ink-muted dark:text-ink-dark-muted'">
@@ -210,7 +198,7 @@
               </div>
 
               <div class="flex items-center gap-3">
-                <span class="quote-step-indicator" [class.is-complete]="isStep3Valid">3</span>
+                <span class="quote-step-indicator" [class.is-complete]="isStep3Valid" aria-hidden="true"></span>
                 <span
                   class="leading-snug transition-colors"
                   [ngClass]="isStep3Valid ? 'font-medium text-ink dark:text-ink-dark' : 'text-ink-muted dark:text-ink-dark-muted'">
@@ -416,10 +404,9 @@
         </div>
       </section>
 
-      <!-- Section 03: Engineering Process (Open Top-Ruled Editorial Step Columns, zero boxes) -->
+      <!-- Engineering Process (Open Top-Ruled Editorial Step Columns, zero boxes) -->
       <section id="proceso" class="py-16 sm:py-24 rule-t" aria-labelledby="services-process-heading">
         <div appScrollReveal class="mb-12 md:mb-16 flex flex-col gap-3 max-w-2xl">
-          <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">03</span>
           <h2 id="services-process-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
             {{ 'CustomWebProcessTitle' | translate }}
           </h2>
@@ -427,36 +414,31 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           <div appScrollReveal appScrollFocus class="editorial-step-col flex flex-col gap-3 reveal-stagger-1">
-            <span class="font-display text-3xl font-medium tabular-nums text-accent/65 dark:text-accent-dark/70">01</span>
             <h3 class="font-display text-lg sm:text-xl font-medium text-ink dark:text-ink-dark">{{ 'CustomWebStep1Title' | translate }}</h3>
             <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep1Desc' | translate }}</p>
           </div>
 
           <div appScrollReveal appScrollFocus class="editorial-step-col flex flex-col gap-3 reveal-stagger-2">
-            <span class="font-display text-3xl font-medium tabular-nums text-accent/65 dark:text-accent-dark/70">02</span>
             <h3 class="font-display text-lg sm:text-xl font-medium text-ink dark:text-ink-dark">{{ 'CustomWebStep2Title' | translate }}</h3>
             <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep2Desc' | translate }}</p>
           </div>
 
           <div appScrollReveal appScrollFocus class="editorial-step-col flex flex-col gap-3 reveal-stagger-3">
-            <span class="font-display text-3xl font-medium tabular-nums text-accent/65 dark:text-accent-dark/70">03</span>
             <h3 class="font-display text-lg sm:text-xl font-medium text-ink dark:text-ink-dark">{{ 'CustomWebStep3Title' | translate }}</h3>
             <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep3Desc' | translate }}</p>
           </div>
 
           <div appScrollReveal appScrollFocus class="editorial-step-col flex flex-col gap-3 reveal-stagger-4">
-            <span class="font-display text-3xl font-medium tabular-nums text-accent/65 dark:text-accent-dark/70">04</span>
             <h3 class="font-display text-lg sm:text-xl font-medium text-ink dark:text-ink-dark">{{ 'CustomWebStep4Title' | translate }}</h3>
             <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">{{ 'CustomWebStep4Desc' | translate }}</p>
           </div>
         </div>
       </section>
 
-      <!-- Section 04: Local & Remote Coverage (Open Kinetic Sweep Rows) -->
+      <!-- Local & Remote Coverage (Open Kinetic Sweep Rows) -->
       <section id="cobertura" class="py-16 sm:py-24 rule-t" aria-labelledby="services-local-heading">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-3">
-            <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">04</span>
             <h2 id="services-local-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
               {{ 'CustomWebLocalSectionTitle' | translate }}
             </h2>
@@ -497,11 +479,10 @@
         </div>
       </section>
 
-      <!-- Section 05: FAQ Accordion (Open Hairline Rows directly on canvas) -->
+      <!-- FAQ Accordion (Open Hairline Rows directly on canvas) -->
       <section id="faq" class="py-16 sm:py-24 rule-t" aria-labelledby="services-faq-heading">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-3">
-            <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent dark:text-accent-dark">05</span>
             <h2 id="services-faq-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
               {{ 'CustomWebFaqTitle' | translate }}
             </h2>

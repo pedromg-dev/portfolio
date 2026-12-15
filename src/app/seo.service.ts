@@ -76,7 +76,7 @@ export class SeoService {
         ogType: 'website',
         siteName: isEs
           ? 'Pedro Antonio Moya García — Portfolio & Desarrollo Web'
-          : 'Pedro Antonio Moya García — Portfolio & Web Studio',
+          : 'Pedro Antonio Moya García — Portfolio & Web Development',
         lang,
         imageUrl,
         imageAlt: pageTitle
