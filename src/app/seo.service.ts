@@ -118,13 +118,13 @@ export class SeoService {
 
     if (kind === 'services') {
       const pageTitle = isEs
-        ? 'Diseño Web en Novelda y Alicante | Webs a Medida — Pedro Moya'
+        ? 'Crear Página Web en Alicante y Novelda | Diseño Web — Pedro Moya'
         : 'Web Design Alicante & Novelda · Custom & Remote | Pedro Moya';
       const description = isEs
-        ? 'Diseño y desarrollo de páginas web a medida y tiendas online en Novelda, Alicante y 100% online para toda España. Trato directo, sin plantillas y SEO en Google.'
+        ? '¿Necesitas crear una página web para tu negocio? Diseño web a medida y tiendas online en Alicante (Novelda, Elda, Petrer, Villena, Elche) y 100% online.'
         : 'Custom web design & development in Alicante, Novelda (Costa Blanca) and 100% remote worldwide. Fast business websites, bilingual ES/EN sites, e-commerce & SEO.';
       const keywords = isEs
-        ? 'diseño web novelda, diseño web alicante, crear pagina web en novelda, diseñador web novelda, diseñador web freelance alicante, desarrollo web alicante, crear pagina web a medida, paginas web para empresas, crear tienda online, paginas web online espana, wordpress a medida, desarrollador next.js, paginas web elda, paginas web elche, paginas web aspe, web bilingue'
+        ? 'crear pagina web novelda, crear pagina web alicante, diseño web novelda, diseño web alicante, diseñador web novelda, diseñador web freelance alicante, desarrollo web alicante, crear pagina web a medida, paginas web para empresas, crear tienda online, paginas web online espana, wordpress a medida, desarrollador next.js, paginas web elda, paginas web petrer, paginas web villena, paginas web elche, paginas web aspe, web bilingue'
         : 'web design alicante, web design costa blanca, freelance web developer alicante, custom website design spain, web design novelda, bilingual website spain, remote web developer, bespoke website developer, custom wordpress, next.js developer, online store ecommerce';
       const canonical = isEs
         ? `${SITE_URL}/es/solicitar-web`
@@ -447,7 +447,7 @@ export class SeoService {
           '@id': `${pageUrl}#webpage`,
           'url': pageUrl,
           'name': isEs
-            ? 'Diseño Web en Novelda y Alicante | Webs a Medida — Pedro Moya'
+            ? 'Crear Página Web en Alicante y Novelda | Diseño Web — Pedro Moya'
             : 'Web Design Alicante & Novelda · Custom & Remote | Pedro Moya',
           'description': pageDescription,
           'inLanguage': isEs ? 'es-ES' : 'en-US',
@@ -497,11 +497,12 @@ export class SeoService {
             'longitude': -0.7667
           },
           'areaServed': [
-            { '@type': 'City', 'name': 'Novelda', 'sameAs': 'https://es.wikipedia.org/wiki/Novelda' },
             { '@type': 'City', 'name': 'Alicante', 'sameAs': 'https://es.wikipedia.org/wiki/Alicante' },
+            { '@type': 'City', 'name': 'Novelda', 'sameAs': 'https://es.wikipedia.org/wiki/Novelda' },
             { '@type': 'City', 'name': 'Elche', 'sameAs': 'https://es.wikipedia.org/wiki/Elche' },
             { '@type': 'City', 'name': 'Elda', 'sameAs': 'https://es.wikipedia.org/wiki/Elda' },
             { '@type': 'City', 'name': 'Petrer', 'sameAs': 'https://es.wikipedia.org/wiki/Petrer' },
+            { '@type': 'City', 'name': 'Villena', 'sameAs': 'https://es.wikipedia.org/wiki/Villena' },
             { '@type': 'City', 'name': 'Aspe', 'sameAs': 'https://es.wikipedia.org/wiki/Aspe' },
             { '@type': 'City', 'name': 'Monforte del Cid' },
             { '@type': 'City', 'name': 'San Vicente del Raspeig' },
@@ -614,8 +615,8 @@ export class SeoService {
               'acceptedAnswer': {
                 '@type': 'Answer',
                 'text': isEs
-                  ? 'Trabajo de forma 100% online con clientes de toda España y el extranjero mediante videollamadas y avances en directo, y también ofrezco reuniones presenciales si buscas diseño web en Novelda, Alicante capital o alrededores (Elda, Petrer, Aspe, Monforte del Cid, San Vicente y Elche). Tú eliges cómo te resulta más cómodo.'
-                  : 'I work 100% remotely with clients across Spain and worldwide through focused video calls and live previews, and also offer in-person meetings across Novelda, Alicante city, Elche, Elda, Petrer, Aspe, and the Costa Blanca. You choose what fits you best.'
+                  ? 'Trabajo de forma 100% online con clientes de toda España y el extranjero mediante videollamadas y avances en directo, y también ofrezco reuniones presenciales en Alicante y alrededores (Novelda, Elda, Petrer, Villena, Aspe, Monforte del Cid, San Vicente y Elche). Tú eliges cómo te resulta más cómodo.'
+                  : 'I work 100% remotely with clients across Spain and worldwide through focused video calls and live previews, and also offer in-person meetings across Alicante city, Novelda, Elche, Elda, Petrer, Villena, Aspe, and the Costa Blanca. You choose what fits you best.'
               }
             },
             {

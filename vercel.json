@@ -10,7 +10,7 @@
       "destination": "/en/request-website",
       "permanent": true
     },
-    { "source": "/", "destination": "/es", "permanent": false }
+    { "source": "/", "destination": "/es", "permanent": true }
   ],
   "rewrites": [
     { "source": "/((?!api/|assets/|.*\\..*).*)", "destination": "/index.html" }
