@@ -1,10 +1,32 @@
 <span
   class="brand-logo-wrap inline-flex items-center select-none"
-  [ngClass]="onHero ? 'text-[#f4f7fc]' : 'text-ink dark:text-ink-dark'">
+  [ngClass]="[
+    compact ? 'gap-2' : 'gap-2.5 md:gap-3',
+    onHero ? 'text-[#f4f7fc]' : 'text-ink dark:text-ink-dark'
+  ]">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 422 214"
+    fill="none"
+    aria-hidden="true"
+    [ngClass]="compact ? 'h-[20px] w-auto' : 'h-[24px] md:h-[28px] w-auto'"
+    class="shrink-0 transition-colors duration-200">
+    <g stroke="currentColor" stroke-width="12" stroke-linecap="butt" stroke-linejoin="miter">
+      <!-- P -->
+      <path d="M 6 208 V 7 H 80 A 60.5 60.5 0 0 1 80 128 H 6" />
+      <!-- M -->
+      <path d="M 112 36 V 99" />
+      <path d="M 112 138 V 208" />
+      <path d="M 152 75 L 206 169 L 300 7 V 176" />
+      <!-- G -->
+      <path d="M 317 10.5 A 99 99 0 0 1 411 28.5" />
+      <path d="M 251 126 A 99 99 0 0 0 410 181 V 109.5 H 353" />
+    </g>
+  </svg>
   @if (showWordmark) {
     <span
       [ngClass]="[
-        compact ? 'text-[16px]' : 'text-[18px] md:text-[20px]',
+        compact ? 'text-[15px]' : 'text-[17px] md:text-[19px]',
         onHero ? 'text-[#f4f7fc]' : 'text-ink dark:text-ink-dark'
       ]"
       class="font-display font-medium tracking-[-0.03em] leading-none transition-colors duration-200">
