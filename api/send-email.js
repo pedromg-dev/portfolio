@@ -28,8 +28,8 @@ function isValidOrigin(req) {
   const origin = req.headers.origin || '';
   const referer = req.headers.referer || '';
 
-  // Allow localhost (development), pedromg.dev and any subdomains
-  const allowedHostRegex = /^(https?:\/\/(www\.)?pedromg\.dev|http:\/\/localhost(:\d+)?)/i;
+  // Allow localhost (development), pedromg.dev and subdomains, plus Vercel/Pages previews
+  const allowedHostRegex = /^(https?:\/\/([a-z0-9-]+\.)?pedromg\.dev|https:\/\/[a-z0-9-]+\.vercel\.app|https:\/\/[a-z0-9-]+\.pages\.dev|http:\/\/localhost(:\d+)?)/i;
 
   if (origin && !allowedHostRegex.test(origin)) {
     return false;

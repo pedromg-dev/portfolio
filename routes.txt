@@ -1,7 +1,5 @@
 /es
 /en
-/es/portfolio
-/en/portfolio
 /es/solicitar-web
 /en/request-website
 /es/diseno-web-novelda

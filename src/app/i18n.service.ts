@@ -7,6 +7,7 @@ import { SeoService } from './seo.service';
 export const SUPPORTED_LANGS = ['es', 'en'] as const;
 export type Lang = (typeof SUPPORTED_LANGS)[number];
 export const SITE_URL = 'https://www.pedromg.dev';
+export const CV_SITE_URL = 'https://cv.pedromg.dev';
 
 export function isLang(value: string | null | undefined): value is Lang {
   return value === 'es' || value === 'en';
@@ -40,7 +41,6 @@ export function getLegalSlug(page: 'legal' | 'privacy' | 'cookies', lang: Lang):
 }
 
 const SLUG_TRANSLATIONS: Record<string, { es: string; en: string }> = {
-  'portfolio': { es: 'portfolio', en: 'portfolio' },
   'solicitar-web': { es: 'solicitar-web', en: 'request-website' },
   'request-website': { es: 'solicitar-web', en: 'request-website' },
   'custom-websites': { es: 'solicitar-web', en: 'request-website' },
@@ -90,12 +90,12 @@ export class I18nService {
     return ['/', this.currentLang];
   }
 
-  get portfolioRoute(): string[] {
-    return ['/', this.currentLang, 'portfolio'];
-  }
-
   get servicesRoute(): string[] {
     return ['/', this.currentLang, getServicesSlug(this.currentLang)];
+  }
+
+  get cvUrl(): string {
+    return `${CV_SITE_URL}/${this.currentLang}`;
   }
 
   localRoute(slug: string, lang: Lang = this.currentLang): string[] {

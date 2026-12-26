@@ -36,8 +36,8 @@ function isValidOrigin(request) {
   const origin = request.headers.get('origin') || '';
   const referer = request.headers.get('referer') || '';
 
-  // Allow localhost (development), pedromg.dev (and www), and Cloudflare Pages preview/prod domains (*.pages.dev)
-  const allowedHostRegex = /^(https?:\/\/(www\.)?pedromg\.dev|https:\/\/[a-z0-9-]+\.pages\.dev|http:\/\/localhost(:\d+)?)/i;
+  // Allow localhost (development), pedromg.dev and subdomains, plus Vercel/Pages previews
+  const allowedHostRegex = /^(https?:\/\/([a-z0-9-]+\.)?pedromg\.dev|https:\/\/[a-z0-9-]+\.vercel\.app|https:\/\/[a-z0-9-]+\.pages\.dev|http:\/\/localhost(:\d+)?)/i;
 
   if (origin && !allowedHostRegex.test(origin)) {
     return false;

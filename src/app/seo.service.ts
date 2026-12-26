@@ -1,12 +1,11 @@
 import { Inject, Injectable } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
-import { Lang, SITE_URL } from './i18n.service';
+import { CV_SITE_URL, Lang, SITE_URL } from './i18n.service';
 import { LOCAL_LANDINGS, LocalLandingContent } from './local-landing/local-landings.data';
 
 export type SeoPageKind =
   | 'hub'
-  | 'portfolio'
   | 'services'
   | 'local-landing'
   | 'legal-notice'
@@ -78,9 +77,6 @@ export class SeoService {
 
     if (!slug) {
       return 'hub';
-    }
-    if (slug === 'portfolio') {
-      return 'portfolio';
     }
     if (slug === 'solicitar-web' || slug === 'request-website' || slug === 'custom-websites') {
       return 'services';
@@ -155,11 +151,11 @@ export class SeoService {
 
     if (kind === 'hub') {
       const pageTitle = isEs
-        ? 'Pedro Antonio Moya García — Ingeniería .NET Senior & Desarrollo Web a Medida'
-        : 'Pedro Antonio Moya García — Senior .NET Engineering & Custom Web Development';
+        ? 'PedroMG — Diseño y Desarrollo Web a Medida en Novelda y Alicante'
+        : 'PedroMG — Custom Web Design & Development in Alicante & Remote';
       const description = isEs
-        ? 'Espacio profesional de Pedro Antonio Moya García: explora mi portfolio como Desarrollador Senior Full-Stack .NET y Angular, o solicita el diseño y desarrollo de tu página web a medida en Novelda, Alicante y online.'
-        : 'Professional hub of Pedro Antonio Moya García: explore my Senior Full-Stack .NET & Angular engineering portfolio, or commission a bespoke, fast, SEO-ready website for your business in Novelda, Alicante, or remotely worldwide.';
+        ? 'PedroMG: diseño y desarrollo de páginas web a medida, tiendas online y SEO técnico en Novelda, Medio Vinalopó, Alicante y 100 % online. Trato directo con ingeniero senior y presupuesto cerrado en 24 h.'
+        : 'PedroMG: custom business websites, online stores, and technical SEO in Novelda, Alicante, Costa Blanca & 100% remote. Direct senior engineer collaboration and fixed-price quote in 24 h.';
       const canonical = `${SITE_URL}/${lang}`;
 
       this.setCoreMeta({
@@ -172,44 +168,14 @@ export class SeoService {
         xDefaultUrl: `${SITE_URL}/es`,
         ogType: 'website',
         siteName: isEs
-          ? 'Pedro Antonio Moya García — Portfolio & Desarrollo Web'
-          : 'Pedro Antonio Moya García — Portfolio & Web Development',
+          ? 'PedroMG — Diseño y Desarrollo Web'
+          : 'PedroMG — Web Design & Development',
         lang,
         imageUrl,
         imageAlt: pageTitle
       });
       this.clearGeoAndKeywords();
       this.setJsonLd(this.buildHubSchema(isEs, canonical, description, imageUrl));
-      return;
-    }
-
-    if (kind === 'portfolio') {
-      const pageTitle = isEs
-        ? 'Portfolio de Pedro Antonio Moya García — Desarrollador Senior Full-Stack .NET & Angular'
-        : 'Pedro Antonio Moya García Portfolio — Senior Full-Stack .NET & Angular Developer';
-      const description = isEs
-        ? 'Portfolio técnico de Pedro Antonio Moya García, Desarrollador Senior Full-Stack .NET con más de 6 años de experiencia internacional (Países Bajos, Alemania y España) en C#, .NET 10, Clean Architecture, CQRS, Microservicios, Blazor, Angular, Azure y AWS.'
-        : 'Engineering portfolio of Pedro Antonio Moya García, Senior Full-Stack .NET Developer with 6+ years of international experience (Netherlands, Germany, Spain) in C#, .NET 10, Clean Architecture, CQRS, Microservices, Blazor, Angular, Azure & AWS.';
-      const canonical = `${SITE_URL}/${lang}/portfolio`;
-
-      this.setCoreMeta({
-        title: pageTitle,
-        description,
-        robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-        canonical,
-        esUrl: `${SITE_URL}/es/portfolio`,
-        enUrl: `${SITE_URL}/en/portfolio`,
-        xDefaultUrl: `${SITE_URL}/es/portfolio`,
-        ogType: 'profile',
-        siteName: isEs
-          ? 'Pedro Antonio Moya García — Portfolio Senior .NET'
-          : 'Pedro Antonio Moya García — Senior .NET Portfolio',
-        lang,
-        imageUrl,
-        imageAlt: pageTitle
-      });
-      this.clearGeoAndKeywords();
-      this.setJsonLd(this.buildPortfolioSchema(isEs, canonical, description));
       return;
     }
 
@@ -461,7 +427,7 @@ export class SeoService {
         '@id': BUSINESS_ENTITY_CONFIG.personId,
         'name': 'Pedro Antonio Moya García',
         'jobTitle': 'Senior Full-Stack Developer',
-        'url': `${SITE_URL}/${lang}/portfolio`,
+        'url': `${CV_SITE_URL}/${lang}`,
         'sameAs': BUSINESS_ENTITY_CONFIG.sameAs
       },
       'sameAs': BUSINESS_ENTITY_CONFIG.sameAs,
@@ -472,7 +438,8 @@ export class SeoService {
   private buildHubSchema(isEs: boolean, canonical: string, description: string, imageUrl: string): object {
     const lang = isEs ? 'es' : 'en';
     const servicesUrl = isEs ? `${SITE_URL}/es/solicitar-web` : `${SITE_URL}/en/request-website`;
-    const portfolioUrl = `${SITE_URL}/${lang}/portfolio`;
+    const noveldaUrl = `${SITE_URL}/es/diseno-web-novelda`;
+    const alicanteUrl = isEs ? `${SITE_URL}/es/diseno-web-alicante` : `${SITE_URL}/en/web-design-alicante`;
 
     return {
       '@context': 'https://schema.org',
@@ -481,19 +448,10 @@ export class SeoService {
           '@type': 'WebSite',
           '@id': `${SITE_URL}/#website`,
           'url': SITE_URL,
-          'name': 'PedroMG — Pedro Antonio Moya García',
+          'name': 'PedroMG — Diseño y Desarrollo Web',
           'inLanguage': isEs ? 'es-ES' : 'en-US',
           'description': description,
-          'publisher': { '@id': BUSINESS_ENTITY_CONFIG.personId }
-        },
-        {
-          '@type': 'Person',
-          '@id': BUSINESS_ENTITY_CONFIG.personId,
-          'name': 'Pedro Antonio Moya García',
-          'url': portfolioUrl,
-          'image': `${SITE_URL}/assets/images/my-profile-picture.png`,
-          'jobTitle': 'Senior Full-Stack .NET Developer',
-          'sameAs': BUSINESS_ENTITY_CONFIG.sameAs
+          'publisher': { '@id': BUSINESS_ENTITY_CONFIG.id }
         },
         this.buildBusinessNode(isEs, lang),
         {
@@ -501,10 +459,10 @@ export class SeoService {
           '@id': `${canonical}#webpage`,
           'url': canonical,
           'name': isEs
-            ? 'Pedro Antonio Moya García — Portfolio Técnico y Desarrollo Web a Medida'
-            : 'Pedro Antonio Moya García — Engineering Portfolio & Custom Web Development',
+            ? 'PedroMG — Diseño y Desarrollo Web a Medida en Novelda y Alicante'
+            : 'PedroMG — Custom Web Design & Development in Alicante & Remote',
           'isPartOf': { '@id': `${SITE_URL}/#website` },
-          'about': { '@id': BUSINESS_ENTITY_CONFIG.personId },
+          'about': { '@id': BUSINESS_ENTITY_CONFIG.id },
           'primaryImageOfPage': imageUrl,
           'mainEntity': {
             '@type': 'ItemList',
@@ -512,100 +470,27 @@ export class SeoService {
               {
                 '@type': 'ListItem',
                 'position': 1,
-                'name': isEs ? 'Portfolio Técnico Senior .NET' : 'Senior .NET Engineering Portfolio',
-                'url': portfolioUrl
+                'name': isEs ? 'Diseño web en Novelda' : 'Web design in Alicante & Costa Blanca',
+                'url': isEs ? noveldaUrl : alicanteUrl
               },
               {
                 '@type': 'ListItem',
                 'position': 2,
-                'name': isEs ? 'Solicitar Página Web a Medida' : 'Request a Custom Website',
-                'url': servicesUrl
-              }
+                'name': isEs ? 'Diseño web en Alicante' : 'Request a Custom Website',
+                'url': isEs ? alicanteUrl : servicesUrl
+              },
+              ...(isEs
+                ? [
+                    {
+                      '@type': 'ListItem',
+                      'position': 3,
+                      'name': 'Solicitar presupuesto de página web',
+                      'url': servicesUrl
+                    }
+                  ]
+                : [])
             ]
           }
-        }
-      ]
-    };
-  }
-
-  private buildPortfolioSchema(isEs: boolean, canonical: string, description: string): object {
-    const lang = isEs ? 'es' : 'en';
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'ProfilePage',
-          '@id': `${canonical}#profilepage`,
-          'url': canonical,
-          'inLanguage': isEs ? 'es-ES' : 'en-US',
-          'mainEntity': { '@id': `${SITE_URL}/#person` }
-        },
-        {
-          '@type': 'Person',
-          '@id': `${SITE_URL}/#person`,
-          'name': 'Pedro Antonio Moya García',
-          'url': canonical,
-          'image': `${SITE_URL}/assets/images/my-profile-picture.png`,
-          'sameAs': [
-            'https://www.linkedin.com/in/pmoyagarcia/',
-            'https://github.com/pedromg-dev'
-          ],
-          'jobTitle': 'Senior Full-Stack .NET Developer',
-          'description': description,
-          'worksFor': {
-            '@type': 'Organization',
-            'name': 'TUI'
-          },
-          'alumniOf': [
-            { '@type': 'CollegeOrUniversity', 'name': 'University of Alicante' },
-            { '@type': 'CollegeOrUniversity', 'name': 'Gdańsk University of Technology' }
-          ],
-          'knowsLanguage': ['es', 'en'],
-          'knowsAbout': [
-            '.NET 10',
-            '.NET 8',
-            'C#',
-            'Software Architecture',
-            'Clean Architecture',
-            'CQRS',
-            'MediatR',
-            'Microservices',
-            'Blazor',
-            'Angular',
-            'TypeScript',
-            'SQL Server',
-            'Oracle PL/SQL',
-            'Azure CosmosDB',
-            'Microsoft Azure',
-            'AWS',
-            'TeamCity',
-            'Octopus Deploy'
-          ],
-          'address': {
-            '@type': 'PostalAddress',
-            'addressLocality': 'Novelda',
-            'postalCode': '03660',
-            'addressRegion': 'Alicante',
-            'addressCountry': 'ES'
-          },
-          'nationality': 'Spanish'
-        },
-        {
-          '@type': 'BreadcrumbList',
-          'itemListElement': [
-            {
-              '@type': 'ListItem',
-              'position': 1,
-              'name': isEs ? 'Inicio' : 'Home',
-              'item': `${SITE_URL}/${lang}`
-            },
-            {
-              '@type': 'ListItem',
-              'position': 2,
-              'name': 'Portfolio',
-              'item': canonical
-            }
-          ]
         }
       ]
     };

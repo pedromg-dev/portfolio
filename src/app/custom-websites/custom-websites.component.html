@@ -14,8 +14,8 @@
     [subtitle]="'CustomWebHeroSubtitle' | translate"
     [primaryCtaLabel]="'NavServicesQuote' | translate"
     primaryCtaFragment="solicitud"
-    [secondaryCtaLabel]="'NavPortfolio' | translate"
-    [secondaryCtaRoute]="i18n.portfolioRoute" />
+    [secondaryCtaLabel]="'NavServicesWork' | translate"
+    secondaryCtaFragment="trabajos" />
 
   <!-- Overlapping Architectural Curtain Sheet -->
   <div class="parallax-curtain-sheet ambient-section-glow">
@@ -559,13 +559,14 @@
         </div>
       </section>
 
-      <!-- Open Cross-Link Strip to Technical Portfolio -->
+      <!-- Open Cross-Link Strip to About PedroMG -->
       <aside appScrollReveal class="pt-10 rule-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p class="text-sm text-ink-muted dark:text-ink-dark-muted">
           {{ 'CustomWebPortfolioCrossLinkText' | translate }}
         </p>
         <a
-          [routerLink]="i18n.portfolioRoute"
+          [routerLink]="i18n.hubRoute"
+          fragment="sobre-mi"
           class="btn-editorial-link font-mono text-xs uppercase tracking-[0.16em] shrink-0">
           {{ 'CustomWebPortfolioCrossLinkCta' | translate }}
         </a>

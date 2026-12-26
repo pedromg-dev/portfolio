@@ -245,7 +245,8 @@
                 {{ content.proximityCta }}
               </a>
               <a
-                [routerLink]="i18n.portfolioRoute"
+                [routerLink]="i18n.hubRoute"
+                fragment="sobre-mi"
                 class="btn-editorial-link text-sm">
                 {{ content.proximityPortfolioLink }}
               </a>
@@ -303,7 +304,7 @@
             </a>
           </li>
           <li>
-            <a [routerLink]="i18n.portfolioRoute" class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+            <a [routerLink]="i18n.hubRoute" fragment="sobre-mi" class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
               {{ content.relatedPortfolioLabel }}
             </a>
           </li>

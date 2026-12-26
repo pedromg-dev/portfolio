@@ -1,6 +1,21 @@
 {
   "redirects": [
     {
+      "source": "/es/portfolio",
+      "destination": "https://cv.pedromg.dev/es",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio",
+      "destination": "https://cv.pedromg.dev/en",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "https://cv.pedromg.dev/es",
+      "permanent": true
+    },
+    {
       "source": "/es/custom-websites",
       "destination": "/es/solicitar-web",
       "permanent": true

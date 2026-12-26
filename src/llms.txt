@@ -1,10 +1,12 @@
-# PedroMG (Pedro Antonio Moya García) — pedromg.dev
+# PedroMG — Diseño y Desarrollo Web a Medida
 
-> Senior Full-Stack .NET & Angular Engineer and independent web developer creating custom, fast, SEO-ready websites, online stores, and web applications. Based in Novelda (Alicante, Spain) with in-person collaboration locally and 100% remote service across Spain and worldwide.
+> PedroMG is the independent web design and custom development studio founded by Pedro Antonio Moya García, based in Novelda (Alicante, Spain). We build fast, bespoke business websites, online stores (e-commerce), bilingual ES/EN sites, and technical local SEO — working in-person across Novelda, Medio Vinalopó, and Alicante, and 100% online across Spain and worldwide.
 
-## Custom Website Creation & Web Design Services
-- Primary Spanish service page: https://www.pedromg.dev/es/solicitar-web
-- Primary English service page: https://www.pedromg.dev/en/request-website
+## Primary Pages
+- Homepage (ES): https://www.pedromg.dev/es
+- Homepage (EN): https://www.pedromg.dev/en
+- Services & Quote Form (ES): https://www.pedromg.dev/es/solicitar-web
+- Services & Quote Form (EN): https://www.pedromg.dev/en/request-website
 - Direct quote request form: https://www.pedromg.dev/es/solicitar-web#solicitud
 - Google Business Profile (Google Maps): https://www.google.com/maps?cid=15232304797203365076
 
@@ -16,7 +18,7 @@
 - Villena & Alto Vinalopó (ES): https://www.pedromg.dev/es/diseno-web-villena
 - Aspe & Monforte del Cid (ES): https://www.pedromg.dev/es/diseno-web-aspe-monforte
 
-### What I Build
+### What We Build
 - Corporate and bilingual (ES/EN) websites for SMEs, export companies, local businesses, clinics, studios, and self-employed professionals
 - High-conversion landing pages designed to appear on Google
 - Custom online stores (e-commerce) with product catalogs and secure payment gateways
@@ -25,24 +27,16 @@
 - Custom-built modern frontends/backends (Next.js, Angular, .NET) or lightweight custom WordPress without bloated templates
 
 ### Service Areas & Working Model
+- **In-Person (Alicante Province):** Novelda, Aspe, Monforte del Cid, Elda, Petrer, Villena, Elche, Alicante, and Sant Vicent del Raspeig.
 - **100% Remote / Online:** Full project delivery across Spain and internationally via video calls, live staging previews, and direct communication with the engineer.
-- **In-Person (Alicante Province & Costa Blanca):** Face-to-face meetings available in Novelda, Aspe, Monforte del Cid, Elda, Petrer, Villena, Elche, Alicante, Sant Vicent del Raspeig, and the Costa Blanca.
 - **Turnaround & Quotes:** Fixed-scope proposal within 24 business hours. Typical timelines: 1–2 weeks for a landing page, 2–4 weeks for a corporate website, and 4–6 weeks for an e-commerce store or custom web app.
-- **Included Setup:** Clean semantic architecture, Google SEO (local & international), Core Web Vitals optimization, responsive mobile/desktop design, domain/SSL/business email guidance, and Google Search Console registration.
 
 ## Verified Live Client Websites
-- [Novelda Tech](https://tech.novelda.es): Official tech event website in Novelda featuring custom WordPress engineering, attendee registration/bookings, schedule blocks, light/dark mode, and local SEO.
-- [KAIA — Crecer en Conexión](https://www.kaiacrecerenconexion.com): Bilingual (ES/EN) corporate website and services catalog with custom design, warm brand identity, and local SEO in Novelda.
+- [Novelda Tech 2026](https://tech.novelda.es): Official tech event website in Novelda featuring custom WordPress engineering, attendee registration/bookings, schedule blocks, light/dark mode, and local SEO.
+- [KAIA — Crecer en Conexión](https://www.kaiacrecerenconexion.com): Bilingual (ES/EN) corporate website and online store with custom design, warm brand identity, and local SEO in Novelda.
 
-## Senior Software Engineering Portfolio
-- Spanish portfolio: https://www.pedromg.dev/es/portfolio
-- English portfolio: https://www.pedromg.dev/en/portfolio
-- Experience: 6+ years international experience across the Netherlands, Germany, and Spain (TUI, Petrofac, Formel D, GTT).
-- Core Stack: C#, .NET 10, .NET 8, ASP.NET Core, Clean Architecture, CQRS, MediatR, Microservices, Blazor (Server & WASM), Angular, TypeScript, SQL Server, Oracle PL/SQL, Azure CosmosDB, Microsoft Azure, AWS, CI/CD.
-
-## Verified Profiles & Hub
-- Hub (ES): https://www.pedromg.dev/es
-- Hub (EN): https://www.pedromg.dev/en
+## Founder & External Profiles
+- Founder technical CV (.NET & Angular): https://cv.pedromg.dev/es (EN: https://cv.pedromg.dev/en)
 - LinkedIn: https://www.linkedin.com/in/pmoyagarcia/
 - GitHub: https://github.com/pedromg-dev
 - Sitemap: https://www.pedromg.dev/sitemap.xml

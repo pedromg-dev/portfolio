@@ -21,8 +21,11 @@
         <a [routerLink]="i18n.hubRoute" class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
           {{ 'NavHome' | translate }}
         </a>
-        <a [routerLink]="i18n.portfolioRoute" class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
-          {{ 'NavPortfolio' | translate }}
+        <a [routerLink]="i18n.hubRoute" fragment="trabajos-destacados" class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+          {{ 'NavServicesWork' | translate }}
+        </a>
+        <a [routerLink]="i18n.hubRoute" fragment="sobre-mi" class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+          {{ 'NavAboutStudio' | translate }}
         </a>
         <a [routerLink]="i18n.servicesRoute" fragment="solicitud" class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
           {{ 'NavServicesQuote' | translate }}
@@ -70,6 +73,13 @@
           rel="noopener noreferrer"
           class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
           Google Maps
+        </a>
+        <a
+          [href]="i18n.cvUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+          {{ i18n.currentLang === 'es' ? 'CV Técnico (.NET) ↗' : 'Engineering CV ↗' }}
         </a>
       </div>
     </div>

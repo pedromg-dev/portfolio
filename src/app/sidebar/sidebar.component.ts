@@ -6,9 +6,9 @@ import { filter, Subscription } from 'rxjs';
 import { I18nService } from '../i18n.service';
 import { SeoService } from '../seo.service';
 
-export type ActiveArea = 'hub' | 'portfolio' | 'services' | 'local' | 'legal';
+export type ActiveArea = 'hub' | 'services' | 'local' | 'legal';
 
-const PORTFOLIO_SECTIONS = ['about-me', 'skills', 'work-experience', 'projects', 'contact'];
+const HUB_SECTIONS = ['trabajos-destacados', 'servicios', 'sobre-mi', 'zonas'];
 const SERVICES_SECTIONS = ['trabajos', 'servicios-beneficios', 'solicitud', 'proceso', 'faq'];
 const LOCAL_SECTIONS = ['sectores', 'servicios-locales', 'casos-reales', 'cercania', 'faq-local'];
 
@@ -129,18 +129,14 @@ export class SidebarComponent implements OnInit, OnDestroy {
 
     const element = this.document.getElementById(sectionId);
     if (element) {
-      const offset =
-        this.activeArea === 'portfolio' || this.activeArea === 'services' || this.activeArea === 'local'
-          ? 112
-          : 80;
-      const top = element.getBoundingClientRect().top + window.scrollY - offset;
+      const top = Math.max(0, element.getBoundingClientRect().top + window.scrollY - 112);
       window.scrollTo({ top, behavior: 'smooth' });
     }
   }
 
   private getSectionIdsForArea(): string[] {
-    if (this.activeArea === 'portfolio') {
-      return PORTFOLIO_SECTIONS;
+    if (this.activeArea === 'hub') {
+      return HUB_SECTIONS;
     }
     if (this.activeArea === 'services') {
       return SERVICES_SECTIONS;
@@ -166,7 +162,6 @@ export class SidebarComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // If scrolled to the very bottom of the document, highlight the last section
     const docEl = this.document.documentElement;
     if (window.innerHeight + window.scrollY >= docEl.scrollHeight - 40) {
       this.activeSection = ids[ids.length - 1];
@@ -192,9 +187,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
 
   private syncActiveArea(): void {
     const kind = this.seo.resolvePageKind(this.router.url);
-    if (kind === 'portfolio') {
-      this.activeArea = 'portfolio';
-    } else if (kind === 'services') {
+    if (kind === 'services') {
       this.activeArea = 'services';
     } else if (kind === 'local-landing') {
       this.activeArea = 'local';

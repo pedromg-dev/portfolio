@@ -1,4 +1,4 @@
-<!-- Fixed Frosted Floating Header (Transparent white-ink over 100dvh hero -> Frosted Glass bar on scroll) -->
+<!-- Fixed Frosted Floating Header -->
 <header
   class="site-nav-header"
   [class.is-scrolled]="isScrolled"
@@ -14,24 +14,47 @@
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+    <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
       <a
         id="nav-pillar-hub"
         [routerLink]="i18n.hubRoute"
-        [class.font-medium]="activeArea === 'hub'"
+        [class.font-medium]="activeArea === 'hub' && !activeSection"
         class="text-[15px] tracking-[-0.015em] text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors duration-150 no-underline">
         {{ 'NavHome' | translate }}
       </a>
       <a
-        id="nav-pillar-portfolio"
-        [routerLink]="i18n.portfolioRoute"
-        [class.font-medium]="activeArea === 'portfolio'"
+        [routerLink]="i18n.hubRoute"
+        fragment="trabajos-destacados"
+        [class.font-medium]="activeArea === 'hub' && activeSection === 'trabajos-destacados'"
         class="text-[15px] tracking-[-0.015em] text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors duration-150 no-underline">
-        {{ 'NavPortfolio' | translate }}
+        {{ 'NavServicesWork' | translate }}
       </a>
+      <a
+        [routerLink]="i18n.hubRoute"
+        fragment="sobre-mi"
+        [class.font-medium]="activeArea === 'hub' && activeSection === 'sobre-mi'"
+        class="text-[15px] tracking-[-0.015em] text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors duration-150 no-underline">
+        {{ 'NavAboutStudio' | translate }}
+      </a>
+      @if (i18n.currentLang === 'es') {
+        <a
+          [routerLink]="['/es', 'diseno-web-novelda']"
+          [class.font-medium]="activeArea === 'local'"
+          class="text-[15px] tracking-[-0.015em] text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors duration-150 no-underline">
+          Novelda
+        </a>
+      } @else {
+        <a
+          [routerLink]="['/en', 'web-design-alicante']"
+          [class.font-medium]="activeArea === 'local'"
+          class="text-[15px] tracking-[-0.015em] text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors duration-150 no-underline">
+          Alicante
+        </a>
+      }
       <a
         id="nav-pillar-services"
         [routerLink]="i18n.servicesRoute"
+        fragment="solicitud"
         class="nav-cta-pill btn-modern-primary btn-modern-sm">
         {{ 'NavRequestWebsite' | translate }}
       </a>
@@ -63,7 +86,7 @@
   </div>
 </header>
 
-<!-- Mobile Frosted Popover Drawer (sibling to <header> so header backdrop-filter never blocks popover blur) -->
+<!-- Mobile Frosted Popover Drawer -->
 @if (isCompactMenuOpen) {
   <div
     class="mobile-menu-backdrop lg:hidden fixed inset-0 z-[45]"
@@ -73,71 +96,81 @@
   <div
     class="compact-popover lg:hidden pointer-events-auto fixed right-5 top-[82px] w-[min(272px,calc(100vw-2.5rem))] p-6 z-[55]"
     [class.on-hero]="!isScrolled && activeArea !== 'legal'">
-      <ul
-        class="flex flex-col gap-1.5"
-        [ngClass]="(activeArea === 'portfolio' || activeArea === 'services' || activeArea === 'local') ? 'mb-5' : 'mb-0'">
-        <li>
+    <ul
+      class="flex flex-col gap-1.5"
+      [ngClass]="(activeArea === 'hub' || activeArea === 'services' || activeArea === 'local') ? 'mb-5' : 'mb-0'">
+      <li>
+        <a
+          [routerLink]="i18n.hubRoute"
+          (click)="closeMenu()"
+          [ngClass]="activeArea === 'hub' ? 'text-ink dark:text-ink-dark font-medium' : 'text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark'"
+          class="block py-2.5 px-3 -mx-3 rounded-xl text-[17px] tracking-[-0.02em] no-underline hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">
+          {{ 'NavHome' | translate }}
+        </a>
+      </li>
+      <li>
+        @if (i18n.currentLang === 'es') {
           <a
-            [routerLink]="i18n.hubRoute"
+            [routerLink]="['/es', 'diseno-web-novelda']"
             (click)="closeMenu()"
-            [ngClass]="activeArea === 'hub' ? 'text-ink dark:text-ink-dark font-medium' : 'text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark'"
+            [ngClass]="activeArea === 'local' ? 'text-ink dark:text-ink-dark font-medium' : 'text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark'"
             class="block py-2.5 px-3 -mx-3 rounded-xl text-[17px] tracking-[-0.02em] no-underline hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">
-            {{ 'NavHome' | translate }}
+            {{ 'LocalNav.Novelda' | translate }}
           </a>
-        </li>
-        <li>
+        } @else {
           <a
-            [routerLink]="i18n.portfolioRoute"
+            [routerLink]="['/en', 'web-design-alicante']"
             (click)="closeMenu()"
-            [ngClass]="activeArea === 'portfolio' ? 'text-ink dark:text-ink-dark font-medium' : 'text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark'"
+            [ngClass]="activeArea === 'local' ? 'text-ink dark:text-ink-dark font-medium' : 'text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark'"
             class="block py-2.5 px-3 -mx-3 rounded-xl text-[17px] tracking-[-0.02em] no-underline hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">
-            {{ 'NavPortfolio' | translate }}
+            Alicante
           </a>
-        </li>
-        <li>
-          <a
-            [routerLink]="i18n.servicesRoute"
-            (click)="closeMenu()"
-            [ngClass]="activeArea === 'services' || activeArea === 'local' ? 'text-accent dark:text-accent-dark font-medium' : 'text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark'"
-            class="block py-2.5 px-3 -mx-3 rounded-xl text-[17px] tracking-[-0.02em] no-underline hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">
-            {{ 'NavRequestWebsite' | translate }}
-          </a>
-        </li>
-      </ul>
+        }
+      </li>
+      <li>
+        <a
+          [routerLink]="i18n.servicesRoute"
+          fragment="solicitud"
+          (click)="closeMenu()"
+          [ngClass]="activeArea === 'services' ? 'text-accent dark:text-accent-dark font-medium' : 'text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark'"
+          class="block py-2.5 px-3 -mx-3 rounded-xl text-[17px] tracking-[-0.02em] no-underline hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">
+          {{ 'NavRequestWebsite' | translate }}
+        </a>
+      </li>
+    </ul>
 
-      @if (activeArea === 'portfolio') {
-        <div class="pt-4 rule-t flex flex-col items-stretch gap-1">
-          <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-subtle dark:text-ink-dark-muted mb-2">
-            {{ 'NavOnThisPage' | translate }}
-          </span>
-          <button type="button" (click)="scrollToSection('about-me')" [class.text-ink]="activeSection === 'about-me'" [class.font-medium]="activeSection === 'about-me'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavAbout' | translate }}</button>
-          <button type="button" (click)="scrollToSection('skills')" [class.text-ink]="activeSection === 'skills'" [class.font-medium]="activeSection === 'skills'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavSkills' | translate }}</button>
-          <button type="button" (click)="scrollToSection('work-experience')" [class.text-ink]="activeSection === 'work-experience'" [class.font-medium]="activeSection === 'work-experience'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavExperience' | translate }}</button>
-          <button type="button" (click)="scrollToSection('projects')" [class.text-ink]="activeSection === 'projects'" [class.font-medium]="activeSection === 'projects'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavProjects' | translate }}</button>
-          <button type="button" (click)="scrollToSection('contact')" [class.text-ink]="activeSection === 'contact'" [class.font-medium]="activeSection === 'contact'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'Contact' | translate }}</button>
-        </div>
-      } @else if (activeArea === 'services') {
-        <div class="pt-4 rule-t flex flex-col items-stretch gap-1">
-          <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-subtle dark:text-ink-dark-muted mb-2">
-            {{ 'NavOnThisPage' | translate }}
-          </span>
-          <button type="button" (click)="scrollToSection('trabajos')" [class.text-ink]="activeSection === 'trabajos'" [class.font-medium]="activeSection === 'trabajos'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesWork' | translate }}</button>
-          <button type="button" (click)="scrollToSection('servicios-beneficios')" [class.text-ink]="activeSection === 'servicios-beneficios'" [class.font-medium]="activeSection === 'servicios-beneficios'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesBenefits' | translate }}</button>
-          <button type="button" (click)="scrollToSection('solicitud')" [class.text-ink]="activeSection === 'solicitud'" [class.font-medium]="activeSection === 'solicitud'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesQuote' | translate }}</button>
-          <button type="button" (click)="scrollToSection('proceso')" [class.text-ink]="activeSection === 'proceso'" [class.font-medium]="activeSection === 'proceso'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesProcess' | translate }}</button>
-          <button type="button" (click)="scrollToSection('faq')" [class.text-ink]="activeSection === 'faq'" [class.font-medium]="activeSection === 'faq'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesFaq' | translate }}</button>
-        </div>
-      } @else if (activeArea === 'local') {
-        <div class="pt-4 rule-t flex flex-col items-stretch gap-1">
-          <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-subtle dark:text-ink-dark-muted mb-2">
-            {{ 'NavOnThisPage' | translate }}
-          </span>
-          <button type="button" (click)="scrollToSection('sectores')" [class.text-ink]="activeSection === 'sectores'" [class.font-medium]="activeSection === 'sectores'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavLocalSectors' | translate }}</button>
-          <button type="button" (click)="scrollToSection('servicios-locales')" [class.text-ink]="activeSection === 'servicios-locales'" [class.font-medium]="activeSection === 'servicios-locales'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesBenefits' | translate }}</button>
-          <button type="button" (click)="scrollToSection('casos-reales')" [class.text-ink]="activeSection === 'casos-reales'" [class.font-medium]="activeSection === 'casos-reales'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesWork' | translate }}</button>
-          <button type="button" (click)="scrollToSection('cercania')" [class.text-ink]="activeSection === 'cercania'" [class.font-medium]="activeSection === 'cercania'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavLocalProximity' | translate }}</button>
-          <button type="button" (click)="scrollToSection('faq-local')" [class.text-ink]="activeSection === 'faq-local'" [class.font-medium]="activeSection === 'faq-local'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesFaq' | translate }}</button>
-        </div>
-      }
+    @if (activeArea === 'hub') {
+      <div class="pt-4 rule-t flex flex-col items-stretch gap-1">
+        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-subtle dark:text-ink-dark-muted mb-2">
+          {{ 'NavOnThisPage' | translate }}
+        </span>
+        <button type="button" (click)="scrollToSection('trabajos-destacados')" [class.text-ink]="activeSection === 'trabajos-destacados'" [class.font-medium]="activeSection === 'trabajos-destacados'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesWork' | translate }}</button>
+        <button type="button" (click)="scrollToSection('servicios')" [class.text-ink]="activeSection === 'servicios'" [class.font-medium]="activeSection === 'servicios'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavStudioServices' | translate }}</button>
+        <button type="button" (click)="scrollToSection('sobre-mi')" [class.text-ink]="activeSection === 'sobre-mi'" [class.font-medium]="activeSection === 'sobre-mi'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavAboutStudio' | translate }}</button>
+        <button type="button" (click)="scrollToSection('zonas')" [class.text-ink]="activeSection === 'zonas'" [class.font-medium]="activeSection === 'zonas'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavLocalZones' | translate }}</button>
+      </div>
+    } @else if (activeArea === 'services') {
+      <div class="pt-4 rule-t flex flex-col items-stretch gap-1">
+        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-subtle dark:text-ink-dark-muted mb-2">
+          {{ 'NavOnThisPage' | translate }}
+        </span>
+        <button type="button" (click)="scrollToSection('trabajos')" [class.text-ink]="activeSection === 'trabajos'" [class.font-medium]="activeSection === 'trabajos'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesWork' | translate }}</button>
+        <button type="button" (click)="scrollToSection('servicios-beneficios')" [class.text-ink]="activeSection === 'servicios-beneficios'" [class.font-medium]="activeSection === 'servicios-beneficios'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesBenefits' | translate }}</button>
+        <button type="button" (click)="scrollToSection('solicitud')" [class.text-ink]="activeSection === 'solicitud'" [class.font-medium]="activeSection === 'solicitud'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesQuote' | translate }}</button>
+        <button type="button" (click)="scrollToSection('proceso')" [class.text-ink]="activeSection === 'proceso'" [class.font-medium]="activeSection === 'proceso'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesProcess' | translate }}</button>
+        <button type="button" (click)="scrollToSection('faq')" [class.text-ink]="activeSection === 'faq'" [class.font-medium]="activeSection === 'faq'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesFaq' | translate }}</button>
+      </div>
+    } @else if (activeArea === 'local') {
+      <div class="pt-4 rule-t flex flex-col items-stretch gap-1">
+        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-subtle dark:text-ink-dark-muted mb-2">
+          {{ 'NavOnThisPage' | translate }}
+        </span>
+        <button type="button" (click)="scrollToSection('sectores')" [class.text-ink]="activeSection === 'sectores'" [class.font-medium]="activeSection === 'sectores'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavLocalSectors' | translate }}</button>
+        <button type="button" (click)="scrollToSection('servicios-locales')" [class.text-ink]="activeSection === 'servicios-locales'" [class.font-medium]="activeSection === 'servicios-locales'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesBenefits' | translate }}</button>
+        <button type="button" (click)="scrollToSection('casos-reales')" [class.text-ink]="activeSection === 'casos-reales'" [class.font-medium]="activeSection === 'casos-reales'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesWork' | translate }}</button>
+        <button type="button" (click)="scrollToSection('cercania')" [class.text-ink]="activeSection === 'cercania'" [class.font-medium]="activeSection === 'cercania'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavLocalProximity' | translate }}</button>
+        <button type="button" (click)="scrollToSection('faq-local')" [class.text-ink]="activeSection === 'faq-local'" [class.font-medium]="activeSection === 'faq-local'" class="w-full text-left py-2.5 px-3 -mx-3 rounded-xl text-[15px] leading-snug text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors">{{ 'NavServicesFaq' | translate }}</button>
+      </div>
+    }
   </div>
 }

@@ -11,7 +11,6 @@ import {
 } from '@angular/router';
 import { detectLang, getServicesSlug, isLang } from './i18n.service';
 import { LandingHubComponent } from './landing-hub/landing-hub.component';
-import { HomeComponent } from './home/home.component';
 import { CustomWebsitesComponent } from './custom-websites/custom-websites.component';
 import { LegalComponent } from './legal/legal.component';
 import { LocalLandingComponent } from './local-landing/local-landing.component';
@@ -58,7 +57,6 @@ const routes: Routes = [
     canActivate: [validLangGuard],
     children: [
       { path: '', component: LandingHubComponent, pathMatch: 'full' },
-      { path: 'portfolio', component: HomeComponent },
       { path: 'solicitar-web', component: CustomWebsitesComponent },
       { path: 'request-website', component: CustomWebsitesComponent },
       { path: 'custom-websites', canActivate: [redirectLegacyCustomWebsites], component: CustomWebsitesComponent },

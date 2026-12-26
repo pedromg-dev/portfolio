@@ -1,154 +1,302 @@
 <div class="relative">
-  <!-- Pinned 100dvh Cinema Parallax Hero -->
+  <!-- Pinned 100dvh Editorial Portrait Hero -->
   <app-parallax-hero
     class="parallax-hero-sticky"
-    imageSrc="assets/images/editorial/hero-cinematic-hub.webp"
-    [imageWidth]="1344"
-    [imageHeight]="756"
-    [imageAlt]="'Parallax.HubStageAlt' | translate"
-    title="Pedro Antonio Moya García"
-    [subtitle]="'Hub.Subtitle' | translate"
-    [primaryCtaLabel]="'Hub.Portfolio.Cta' | translate"
-    [primaryCtaRoute]="i18n.portfolioRoute"
-    [secondaryCtaLabel]="'Hub.Services.Cta' | translate"
-    [secondaryCtaRoute]="i18n.servicesRoute" />
+    imageSrc="assets/images/editorial/hero-portrait-services.webp"
+    imageSrcSet="assets/images/editorial/hero-portrait-services-960.webp 960w, assets/images/editorial/hero-portrait-services-1600.webp 1600w, assets/images/editorial/hero-portrait-services.webp 2560w"
+    imageSizes="100vw"
+    [imageWidth]="2560"
+    [imageHeight]="1440"
+    [imageAlt]="'Parallax.ServicesInterludeAlt' | translate"
+    imageObjectPosition="50% 16%"
+    variant="editorial-portrait"
+    [metaLine]="'HomeStudio.HeroMeta' | translate"
+    [title]="'HomeStudio.HeroTitle' | translate"
+    [subtitle]="'HomeStudio.HeroSubtitle' | translate"
+    [primaryCtaLabel]="'HomeStudio.HeroPrimaryCta' | translate"
+    [primaryCtaRoute]="i18n.servicesRoute"
+    primaryCtaFragment="solicitud"
+    [secondaryCtaLabel]="'HomeStudio.HeroSecondaryCta' | translate"
+    secondaryCtaFragment="trabajos-destacados" />
 
   <!-- Overlapping Architectural Curtain Sheet -->
   <div class="parallax-curtain-sheet ambient-section-glow">
     <app-ambient-mesh class="ambient-mesh-sticky" />
-    <div class="relative z-10 max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-28">
-      <section aria-labelledby="hub-pillars-heading">
-        <div appScrollReveal class="mb-14 md:mb-20 flex flex-col gap-3 max-w-2xl">
-          <h2 id="hub-pillars-heading" class="font-display text-[32px] sm:text-[44px] lg:text-[54px] leading-[1.08] tracking-[-0.035em] text-ink dark:text-ink-dark">
-            {{ 'Hub.ChooseTitle' | translate }}
+    <div class="relative z-10 max-w-[1400px] mx-auto px-5 md:px-10 pt-10 md:pt-16 pb-20">
+
+      <!-- Section 01: Verified Live Client Case Studies (Open Asymmetric 12-Col Layout) -->
+      <section id="trabajos-destacados" class="py-12 sm:py-20 scroll-mt-28" aria-labelledby="home-cases-heading">
+        <div appScrollReveal class="mb-12 md:mb-16 flex flex-col gap-3 max-w-2xl">
+          <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+            {{ 'Showcase.Eyebrow' | translate }}
+          </span>
+          <h2 id="home-cases-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
+            {{ 'Showcase.Title' | translate }}
           </h2>
-          <p class="text-[16px] sm:text-[18px] text-ink-muted dark:text-ink-dark-muted leading-relaxed">
-            {{ 'Hub.ChooseHint' | translate }}
-          </p>
         </div>
 
-        <!-- Chapter 01: Alternating Open Asymmetric 12-Col Showcase (Zero card boxes) -->
-        <a
-          id="hub-card-portfolio"
-          [routerLink]="i18n.portfolioRoute"
-          [appEditorialCursor]="'NavPortfolio' | translate"
-          class="group py-12 md:py-16 rule-t grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center no-underline">
-          <div
-            appScrollReveal
-            class="media-curtain-reveal parallax-frame editorial-media-frame lg:col-span-7 relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-surface-subtle dark:bg-surface-dark-subtle">
-            <div
-              class="parallax-media-inner"
-              [appParallax]="0.36"
-              [parallaxScale]="1.32"
-              [parallaxMax]="95"
-              [parallaxZoom]="0.05">
-              <img
-                src="assets/images/editorial/portfolio-hero-code.webp"
-                width="1344"
-                height="756"
-                [alt]="'Parallax.PortfolioHeroAlt' | translate"
-                class="w-full h-full object-cover object-center"
-                loading="lazy"
-                decoding="async" />
-            </div>
-          </div>
+        <div class="flex flex-col divide-y divide-border dark:divide-border-dark border-t border-border dark:border-border-dark">
+          @for (item of caseStudies; track item.id; let idx = $index) {
+            <article class="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <a
+                [href]="item.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [appEditorialCursor]="'VisitWebsite' | translate"
+                [attr.aria-label]="('VisitWebsite' | translate) + ' · ' + (item.projectKey | translate)"
+                appScrollReveal
+                class="media-curtain-reveal parallax-frame editorial-media-frame group block relative w-full max-w-[220px] md:max-w-none mx-auto md:mx-0 aspect-[9/16] md:aspect-[16/10] overflow-hidden rounded-[14px] md:rounded-2xl bg-surface-subtle dark:bg-surface-dark-subtle lg:col-span-5"
+                [class.lg:order-2]="idx % 2 === 1">
+                <div
+                  class="parallax-media-inner"
+                  [appParallax]="0.12"
+                  [parallaxScale]="1.03"
+                  [parallaxMax]="16"
+                  [parallaxZoom]="0.02">
+                  <picture class="block w-full h-full">
+                    <source media="(max-width: 767px)" [srcset]="item.mobileSrc" width="390" height="844" />
+                    <img
+                      [src]="item.desktopSrc"
+                      [alt]="i18n.currentLang === 'es' ? item.altEs : item.altEn"
+                      width="1440"
+                      height="900"
+                      class="w-full h-full object-cover object-top"
+                      loading="lazy"
+                      decoding="async" />
+                  </picture>
+                </div>
+              </a>
 
-          <div
-            appScrollReveal
-            [appParallax]="-0.10"
-            [parallaxMax]="26"
-            [parallaxDesktopOnly]="true"
-            class="lg:col-span-5 flex flex-col gap-4 reveal-stagger-1">
-            <span class="font-mono text-xs uppercase tracking-[-0.01em] text-ink-subtle dark:text-ink-dark-muted">
-              {{ 'Hub.Portfolio.Tag' | translate }}
-            </span>
-            <h3 class="font-display text-[28px] md:text-[36px] leading-[1.12] tracking-[-0.03em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-              {{ 'Hub.Portfolio.Title' | translate }}
-            </h3>
-            <p class="text-[16px] md:text-[17px] text-ink-muted dark:text-ink-dark-muted leading-[1.6]">
-              {{ 'Hub.Portfolio.Description' | translate }}
-            </p>
-            <span class="btn-editorial-link self-start mt-2 text-[15px]">
-              {{ 'Hub.Portfolio.Cta' | translate }}
-            </span>
-          </div>
-        </a>
+              <div
+                appScrollReveal
+                class="lg:col-span-7 flex flex-col gap-4"
+                [class.lg:order-1]="idx % 2 === 1">
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle dark:text-ink-dark-muted">
+                  {{ item.badgeKey | translate }}
+                </span>
+                <h3 class="font-display text-[26px] md:text-[34px] font-medium leading-[1.14] tracking-[-0.03em] text-ink dark:text-ink-dark">
+                  <a
+                    [href]="item.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="no-underline hover:text-accent dark:hover:text-accent-dark transition-colors">
+                    {{ item.projectKey | translate }}
+                  </a>
+                </h3>
 
-        <!-- Reversed Open Asymmetric 12-Col Showcase -->
-        <a
-          id="hub-card-services"
-          [routerLink]="i18n.servicesRoute"
-          [appEditorialCursor]="'NavRequestWebsite' | translate"
-          class="group py-12 md:py-16 rule-t rule-b grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center no-underline">
-          <div
-            appScrollReveal
-            [appParallax]="-0.10"
-            [parallaxMax]="26"
-            [parallaxDesktopOnly]="true"
-            class="lg:col-span-5 order-2 lg:order-1 flex flex-col gap-4 reveal-stagger-1">
-            <span class="font-mono text-xs uppercase tracking-[-0.01em] text-ink-subtle dark:text-ink-dark-muted">
-              {{ 'Hub.Services.Tag' | translate }}
-            </span>
-            <h3 class="font-display text-[28px] md:text-[36px] leading-[1.12] tracking-[-0.03em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-              {{ 'Hub.Services.Title' | translate }}
-            </h3>
-            <p class="text-[16px] md:text-[17px] text-ink-muted dark:text-ink-dark-muted leading-[1.6]">
-              {{ 'Hub.Services.Description' | translate }}
-            </p>
-            <span class="btn-editorial-link self-start mt-2 text-[15px]">
-              {{ 'Hub.Services.Cta' | translate }}
-            </span>
-          </div>
+                <dl class="pt-3 rule-t grid grid-cols-1 gap-3 text-sm sm:text-[15px] leading-relaxed">
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                    <dt class="sm:col-span-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle dark:text-ink-dark-muted pt-0.5">
+                      {{ 'Showcase.ChallengeLabel' | translate }}
+                    </dt>
+                    <dd class="sm:col-span-10 text-ink-muted dark:text-ink-dark-muted">
+                      {{ item.challengeKey | translate }}
+                    </dd>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                    <dt class="sm:col-span-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle dark:text-ink-dark-muted pt-0.5">
+                      {{ 'Showcase.SolutionLabel' | translate }}
+                    </dt>
+                    <dd class="sm:col-span-10 text-ink-muted dark:text-ink-dark-muted">
+                      {{ item.solutionKey | translate }}
+                    </dd>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                    <dt class="sm:col-span-2 font-mono text-[11px] uppercase tracking-[0.08em] text-accent dark:text-accent-dark pt-0.5">
+                      {{ 'Showcase.ResultLabel' | translate }}
+                    </dt>
+                    <dd class="sm:col-span-10 text-ink dark:text-ink-dark">
+                      {{ item.resultKey | translate }}
+                    </dd>
+                  </div>
+                </dl>
 
-          <div
-            appScrollReveal
-            class="media-curtain-reveal parallax-frame editorial-media-frame lg:col-span-7 order-1 lg:order-2 relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-surface-subtle dark:bg-surface-dark-subtle">
-            <div
-              class="parallax-media-inner"
-              [appParallax]="0.36"
-              [parallaxScale]="1.32"
-              [parallaxMax]="95"
-              [parallaxZoom]="0.05">
-              <img
-                src="assets/images/editorial/services-web-engineering.webp"
-                width="1344"
-                height="756"
-                [alt]="'Parallax.ServicesInterludeAlt' | translate"
-                class="w-full h-full object-cover object-center"
-                loading="lazy"
-                decoding="async" />
-            </div>
-          </div>
-        </a>
+                <a
+                  [href]="item.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-editorial-link self-start mt-1 text-sm">
+                  {{ 'VisitWebsite' | translate }}
+                </a>
+              </div>
+            </article>
+          }
+        </div>
       </section>
 
-      <!-- Open Local Coverage Index for crawl depth = 1 -->
-      <nav appScrollReveal class="mt-14 md:mt-20 pt-10 rule-t flex flex-col gap-5" [attr.aria-label]="'LocalNav.Heading' | translate">
-        <span class="font-mono text-xs uppercase tracking-[0.1em] text-ink-subtle dark:text-ink-dark-muted">
-          {{ 'LocalNav.Heading' | translate }}
-        </span>
-        @if (i18n.currentLang === 'es') {
-          <ul class="flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px] text-ink-muted dark:text-ink-dark-muted">
-            <li><a [routerLink]="['/es', 'diseno-web-novelda']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Novelda' | translate }}</a></li>
-            <li><a [routerLink]="['/es', 'diseno-web-alicante']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Alicante' | translate }}</a></li>
-            <li><a [routerLink]="['/es', 'diseno-web-elda-petrer']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.EldaPetrer' | translate }}</a></li>
-            <li><a [routerLink]="['/es', 'diseno-web-villena']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Villena' | translate }}</a></li>
-            <li><a [routerLink]="['/es', 'diseno-web-aspe-monforte']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.AspeMonforte' | translate }}</a></li>
-          </ul>
-        } @else {
-          <ul class="flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px] text-ink-muted dark:text-ink-dark-muted">
-            <li><a [routerLink]="['/en', 'web-design-alicante']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Alicante' | translate }}</a></li>
-            <li><a [routerLink]="['/en', 'request-website']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'NavRequestWebsite' | translate }}</a></li>
-          </ul>
-        }
-      </nav>
+      <!-- Section 02: Services (Open Top-Ruled Editorial Columns, Zero Boxed Cards) -->
+      <section id="servicios" class="py-16 sm:py-24 rule-t scroll-mt-28" aria-labelledby="home-services-heading">
+        <div appScrollReveal class="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+              {{ 'HomeStudio.ServicesEyebrow' | translate }}
+            </span>
+            <h2 id="home-services-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
+              {{ 'HomeStudio.ServicesHeading' | translate }}
+            </h2>
+          </div>
+          <a
+            [routerLink]="i18n.servicesRoute"
+            fragment="solicitud"
+            class="btn-editorial-link text-sm shrink-0">
+            {{ 'HomeStudio.ServicesLink' | translate }}
+          </a>
+        </div>
 
-      <!-- Open Hairline Bottom Note & Social -->
-      <section appScrollReveal class="mt-12 md:mt-16 pt-8 rule-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <p class="text-[15px] text-ink-muted dark:text-ink-dark-muted max-w-xl leading-relaxed">
-          {{ 'Hub.BottomNote' | translate }}
-        </p>
-        <app-social-media />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+          @for (srv of servicePillars; track srv.num; let idx = $index) {
+            <div
+              appScrollReveal
+              appScrollFocus
+              class="editorial-step-col flex flex-col gap-3"
+              [ngClass]="'reveal-stagger-' + (idx + 1)">
+              <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle dark:text-ink-dark-muted">
+                {{ srv.num }}
+              </span>
+              <h3 class="font-display text-lg sm:text-xl font-medium text-ink dark:text-ink-dark">
+                {{ srv.titleKey | translate }}
+              </h3>
+              <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+                {{ srv.descKey | translate }}
+              </p>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Section 03: About PedroMG (Client-Focused Senior Engineer Advantage) -->
+      <section id="sobre-mi" class="py-16 sm:py-24 rule-t scroll-mt-28" aria-labelledby="home-about-heading">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-3">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+              {{ 'HomeStudio.AboutEyebrow' | translate }}
+            </span>
+            <h2 id="home-about-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
+              {{ 'HomeStudio.AboutHeading' | translate }}
+            </h2>
+          </div>
+
+          <div appScrollReveal class="lg:col-span-7 flex flex-col gap-6">
+            <p class="font-display text-[22px] sm:text-[26px] leading-[1.3] tracking-[-0.025em] text-ink dark:text-ink-dark">
+              {{ 'HomeStudio.AboutLead' | translate }}
+            </p>
+            <p class="text-[16px] sm:text-[17px] text-ink-muted dark:text-ink-dark-muted leading-[1.65]">
+              {{ 'HomeStudio.AboutBody' | translate }}
+            </p>
+
+            <ul class="pt-5 rule-t flex flex-col gap-3 text-[15px] text-ink dark:text-ink-dark">
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent dark:bg-accent-dark shrink-0" aria-hidden="true"></span>
+                <span>{{ 'HomeStudio.AboutPoint1' | translate }}</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent dark:bg-accent-dark shrink-0" aria-hidden="true"></span>
+                <span>{{ 'HomeStudio.AboutPoint2' | translate }}</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent dark:bg-accent-dark shrink-0" aria-hidden="true"></span>
+                <span>{{ 'HomeStudio.AboutPoint3' | translate }}</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent dark:bg-accent-dark shrink-0" aria-hidden="true"></span>
+                <span>{{ 'HomeStudio.AboutPoint4' | translate }}</span>
+              </li>
+            </ul>
+
+            <div class="pt-3 flex flex-wrap items-center gap-6">
+              <a
+                [routerLink]="i18n.servicesRoute"
+                fragment="solicitud"
+                class="btn-modern-primary">
+                {{ 'HomeStudio.HeroPrimaryCta' | translate }}
+              </a>
+              <a
+                [href]="i18n.cvUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+                {{ 'HomeStudio.AboutCvLink' | translate }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 04: Local Coverage Index (Crawl Depth = 1, Open Kinetic Sweep Rows) -->
+      <section id="zonas" class="py-16 sm:py-24 rule-t scroll-mt-28" aria-labelledby="home-zones-heading">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-3">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+              {{ 'HomeStudio.ZonesEyebrow' | translate }}
+            </span>
+            <h2 id="home-zones-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
+              {{ 'HomeStudio.ZonesHeading' | translate }}
+            </h2>
+            <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed pt-1">
+              {{ 'HomeStudio.ZonesSubtitle' | translate }}
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            @if (i18n.currentLang === 'es') {
+              @for (zone of localZonesEs; track zone.slug) {
+                <a
+                  [routerLink]="['/es', zone.slug]"
+                  appScrollReveal
+                  class="editorial-sweep-row group py-6 first:pt-2 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline no-underline">
+                  <span class="sm:col-span-5 font-display text-lg sm:text-xl font-medium text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors sweep-shift">
+                    {{ zone.labelKey | translate }}
+                  </span>
+                  <span class="sm:col-span-7 text-sm sm:text-[15px] text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+                    {{ zone.descKey | translate }}
+                  </span>
+                </a>
+              }
+            } @else {
+              <a
+                [routerLink]="['/en', 'web-design-alicante']"
+                appScrollReveal
+                class="editorial-sweep-row group py-6 first:pt-2 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline no-underline">
+                <span class="sm:col-span-5 font-display text-lg sm:text-xl font-medium text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors sweep-shift">
+                  {{ 'LocalNav.Alicante' | translate }}
+                </span>
+                <span class="sm:col-span-7 text-sm sm:text-[15px] text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+                  {{ 'HomeStudio.ZoneAlicanteDesc' | translate }}
+                </span>
+              </a>
+              <a
+                [routerLink]="i18n.servicesRoute"
+                fragment="solicitud"
+                appScrollReveal
+                class="editorial-sweep-row group py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline no-underline">
+                <span class="sm:col-span-5 font-display text-lg sm:text-xl font-medium text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors sweep-shift">
+                  {{ 'HomeStudio.ZoneRemoteLabel' | translate }}
+                </span>
+                <span class="sm:col-span-7 text-sm sm:text-[15px] text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+                  {{ 'HomeStudio.ZoneRemoteDesc' | translate }}
+                </span>
+              </a>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Open CTA Strip -->
+      <section appScrollReveal class="pt-12 rule-t flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-2 max-w-xl">
+          <h2 class="font-display font-medium text-2xl sm:text-3xl tracking-[-0.03em] text-ink dark:text-ink-dark">
+            {{ 'HomeStudio.ClosingTitle' | translate }}
+          </h2>
+          <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+            {{ 'HomeStudio.ClosingDesc' | translate }}
+          </p>
+        </div>
+        <a
+          [routerLink]="i18n.servicesRoute"
+          fragment="solicitud"
+          class="btn-modern-primary shrink-0 self-start md:self-auto">
+          {{ 'HomeStudio.ClosingCta' | translate }}
+        </a>
       </section>
     </div>
   </div>

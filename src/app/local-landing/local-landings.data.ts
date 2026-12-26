@@ -257,7 +257,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
       'Dominio, alojamiento SSL, correo profesional y alta en Google Search Console'
     ],
     proximityCta: 'Solicitar propuesta para Novelda',
-    proximityPortfolioLink: 'Ver mi trayectoria técnica (.NET & Angular)',
+    proximityPortfolioLink: 'Conoce quién hay detrás de PedroMG',
     faqHeading: 'Preguntas frecuentes sobre diseño web en Novelda',
     faqSubtitle: 'Dudas habituales de negocios, autónomos y empresas locales antes de empezar.',
     faqs: [
@@ -289,7 +289,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     ],
     relatedHeading: 'También diseño páginas web en municipios cercanos',
     relatedServicesLabel: 'Ver todos los servicios y formulario',
-    relatedPortfolioLabel: 'Portfolio técnico'
+    relatedPortfolioLabel: 'Sobre PedroMG'
   },
 
   'es/diseno-web-alicante': {
@@ -395,7 +395,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
       'Optimización Core Web Vitals y SEO técnico incluidos de serie'
     ],
     proximityCta: 'Pedir propuesta para Alicante',
-    proximityPortfolioLink: 'Ver portfolio técnico completo',
+    proximityPortfolioLink: 'Conoce quién hay detrás de PedroMG',
     faqHeading: 'Preguntas frecuentes sobre diseño web en Alicante',
     faqSubtitle: 'Información directa sobre metodología, plazos y alcance en la provincia de Alicante.',
     faqs: [
@@ -427,7 +427,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     ],
     relatedHeading: 'Páginas de diseño web por localidades de Alicante',
     relatedServicesLabel: 'Ver servicios generales y formulario',
-    relatedPortfolioLabel: 'Portfolio técnico'
+    relatedPortfolioLabel: 'Sobre PedroMG'
   },
 
   'en/web-design-alicante': {
@@ -532,7 +532,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
       'Domain, SSL hosting, business email guidance, and Search Console setup'
     ],
     proximityCta: 'Request a custom quote',
-    proximityPortfolioLink: 'View senior engineering portfolio',
+    proximityPortfolioLink: 'Meet the engineer behind PedroMG',
     faqHeading: 'Frequently asked questions',
     faqSubtitle: 'Clear answers for businesses in Alicante, the Costa Blanca, and remote clients.',
     faqs: [
@@ -559,7 +559,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     ],
     relatedHeading: 'Explore more',
     relatedServicesLabel: 'All web development services & quote form',
-    relatedPortfolioLabel: 'Engineering portfolio'
+    relatedPortfolioLabel: 'About PedroMG'
   },
 
   'es/diseno-web-elda-petrer': {
@@ -662,7 +662,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
       'Código limpio, rápido en móvil y preparado para Google Search Console'
     ],
     proximityCta: 'Solicitar presupuesto para Elda–Petrer',
-    proximityPortfolioLink: 'Ver mi experiencia como ingeniero senior',
+    proximityPortfolioLink: 'Conoce quién hay detrás de PedroMG',
     faqHeading: 'Preguntas frecuentes sobre diseño web en Elda y Petrer',
     faqSubtitle: 'Respuestas claras para fábricas, marcas de calzado, comercios y autónomos de la zona.',
     faqs: [
@@ -689,7 +689,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     ],
     relatedHeading: 'Otras localidades donde desarrollo webs',
     relatedServicesLabel: 'Ver todos los servicios y formulario',
-    relatedPortfolioLabel: 'Portfolio técnico'
+    relatedPortfolioLabel: 'Sobre PedroMG'
   },
 
   'es/diseno-web-villena': {
@@ -791,7 +791,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
       'Presupuesto cerrado en menos de 24 horas laborables'
     ],
     proximityCta: 'Solicitar propuesta para Villena',
-    proximityPortfolioLink: 'Ver portfolio técnico (.NET & Angular)',
+    proximityPortfolioLink: 'Conoce quién hay detrás de PedroMG',
     faqHeading: 'Preguntas frecuentes sobre diseño web en Villena',
     faqSubtitle: 'Lo que suelen preguntarme bodegas, pymes y negocios de Villena antes de contratar su web.',
     faqs: [
@@ -818,7 +818,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     ],
     relatedHeading: 'Otras localidades donde desarrollo webs',
     relatedServicesLabel: 'Ver todos los servicios y formulario',
-    relatedPortfolioLabel: 'Portfolio técnico'
+    relatedPortfolioLabel: 'Sobre PedroMG'
   },
 
   'es/diseno-web-aspe-monforte': {
@@ -921,7 +921,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
       'Entrega optimizada para móvil, Core Web Vitals y Google Search Console'
     ],
     proximityCta: 'Solicitar presupuesto para Aspe / Monforte',
-    proximityPortfolioLink: 'Ver portfolio técnico (.NET & Angular)',
+    proximityPortfolioLink: 'Conoce quién hay detrás de PedroMG',
     faqHeading: 'Preguntas frecuentes en Aspe y Monforte del Cid',
     faqSubtitle: 'Respuestas rápidas sobre cercanía, plazos y qué incluye tu página web.',
     faqs: [
@@ -948,7 +948,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     ],
     relatedHeading: 'Otras localidades donde desarrollo webs',
     relatedServicesLabel: 'Ver todos los servicios y formulario',
-    relatedPortfolioLabel: 'Portfolio técnico'
+    relatedPortfolioLabel: 'Sobre PedroMG'
   }
 };
 
