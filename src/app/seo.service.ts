@@ -15,6 +15,49 @@ export type SeoPageKind =
 
 const JSONLD_SCRIPT_ID = 'pedromg-structured-data';
 
+const BUSINESS_ENTITY_CONFIG = {
+  get id(): string {
+    return `${SITE_URL}/#business`;
+  },
+  get personId(): string {
+    return `${SITE_URL}/#person`;
+  },
+  name: 'PedroMG',
+  alternateName: 'Pedro Moya García',
+  get primaryUrl(): string {
+    return `${SITE_URL}/es/diseno-web-novelda`;
+  },
+  hasMap: 'https://www.google.com/maps?cid=15232304797203365076',
+  get logoUrl(): string {
+    return `${SITE_URL}/assets/images/pedromg-logo-schema.png`;
+  },
+  get imageUrl(): string {
+    return `${SITE_URL}/assets/images/editorial/hero-portrait-services-1600.webp`;
+  },
+  priceRange: '€€',
+  telephone: null as string | null,
+  sameAs: [
+    'https://www.linkedin.com/in/pmoyagarcia/',
+    'https://github.com/pedromg-dev'
+  ],
+  openingHours: {
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '19:00'
+  },
+  areaServedCities: [
+    { '@type': 'City', 'name': 'Novelda', 'sameAs': 'https://es.wikipedia.org/wiki/Novelda' },
+    { '@type': 'City', 'name': 'Aspe', 'sameAs': 'https://es.wikipedia.org/wiki/Aspe' },
+    { '@type': 'City', 'name': 'Monforte del Cid', 'sameAs': 'https://es.wikipedia.org/wiki/Monforte_del_Cid' },
+    { '@type': 'City', 'name': 'Elda', 'sameAs': 'https://es.wikipedia.org/wiki/Elda' },
+    { '@type': 'City', 'name': 'Petrer', 'sameAs': 'https://es.wikipedia.org/wiki/Petrer' },
+    { '@type': 'City', 'name': 'Villena', 'sameAs': 'https://es.wikipedia.org/wiki/Villena' },
+    { '@type': 'City', 'name': 'Elche', 'sameAs': 'https://es.wikipedia.org/wiki/Elche' },
+    { '@type': 'City', 'name': 'Alicante', 'sameAs': 'https://es.wikipedia.org/wiki/Alicante' },
+    { '@type': 'City', 'name': 'Sant Vicent del Raspeig', 'sameAs': 'https://es.wikipedia.org/wiki/San_Vicente_del_Raspeig' }
+  ]
+};
+
 @Injectable({
   providedIn: 'root'
 })
@@ -93,8 +136,8 @@ export class SeoService {
         ogType: 'website',
         siteName:
           local.lang === 'es'
-            ? 'Pedro Moya — Diseño y Desarrollo Web en Alicante'
-            : 'Pedro Moya — Web Design in Alicante & Costa Blanca',
+            ? 'PedroMG — Diseño y Desarrollo Web en Alicante'
+            : 'PedroMG — Web Design in Alicante & Costa Blanca',
         lang: local.lang,
         imageUrl,
         imageAlt: local.seoTitle
@@ -172,8 +215,8 @@ export class SeoService {
 
     if (kind === 'services') {
       const pageTitle = isEs
-        ? 'Diseño Web a Medida | Alicante, Novelda y Online — Pedro Moya'
-        : 'Custom Web Design & Development | Alicante, Novelda & Remote — Pedro Moya';
+        ? 'Diseño Web a Medida | Alicante, Novelda y Online — PedroMG'
+        : 'Custom Web Design & Development | Alicante, Novelda & Remote — PedroMG';
       const description = isEs
         ? 'Diseño web a medida y tiendas online con trato directo con ingeniero senior. Casos reales en Novelda y Alicante, velocidad máxima, SEO técnico y presupuesto cerrado en 24 h.'
         : 'Custom web design & development in Alicante, Novelda (Costa Blanca) and 100% remote worldwide. Fast business websites, bilingual ES/EN sites, e-commerce & SEO.';
@@ -191,8 +234,8 @@ export class SeoService {
         xDefaultUrl: `${SITE_URL}/es/solicitar-web`,
         ogType: 'website',
         siteName: isEs
-          ? 'Pedro Moya — Diseño Web en Novelda, Alicante y Online'
-          : 'Pedro Moya — Web Design Alicante, Novelda & Remote',
+          ? 'PedroMG — Diseño Web en Novelda, Alicante y Online'
+          : 'PedroMG — Web Design Alicante, Novelda & Remote',
         lang,
         imageUrl,
         imageAlt: pageTitle
@@ -218,28 +261,28 @@ export class SeoService {
       enDesc: string;
     }> = {
       'legal-notice': {
-        esTitle: 'Aviso Legal (LSSI-CE) | Pedro Moya — pedromg.dev',
-        enTitle: 'Legal Notice | Pedro Moya — pedromg.dev',
+        esTitle: 'Aviso Legal (LSSI-CE) | PedroMG — pedromg.dev',
+        enTitle: 'Legal Notice | PedroMG — pedromg.dev',
         esSlug: 'aviso-legal',
         enSlug: 'legal-notice',
-        esDesc: 'Aviso legal e información identificativa de pedromg.dev conforme a la Ley 34/2002 (LSSI-CE).',
-        enDesc: 'Legal notice and identifying information for pedromg.dev.'
+        esDesc: 'Aviso legal e información identificativa de PedroMG (pedromg.dev) conforme a la Ley 34/2002 (LSSI-CE).',
+        enDesc: 'Legal notice and identifying information for PedroMG (pedromg.dev).'
       },
       'privacy': {
-        esTitle: 'Política de Privacidad (RGPD) | Pedro Moya — pedromg.dev',
-        enTitle: 'Privacy Policy (GDPR) | Pedro Moya — pedromg.dev',
+        esTitle: 'Política de Privacidad (RGPD) | PedroMG — pedromg.dev',
+        enTitle: 'Privacy Policy (GDPR) | PedroMG — pedromg.dev',
         esSlug: 'privacidad',
         enSlug: 'privacy-policy',
-        esDesc: 'Política de privacidad y tratamiento de datos personales de pedromg.dev conforme al RGPD y LOPDGDD.',
-        enDesc: 'Privacy policy and personal data protection notice for pedromg.dev.'
+        esDesc: 'Política de privacidad y tratamiento de datos personales de PedroMG (pedromg.dev) conforme al RGPD y LOPDGDD.',
+        enDesc: 'Privacy policy and personal data protection notice for PedroMG (pedromg.dev).'
       },
       'cookies': {
-        esTitle: 'Política de Cookies | Pedro Moya — pedromg.dev',
-        enTitle: 'Cookies Policy | Pedro Moya — pedromg.dev',
+        esTitle: 'Política de Cookies | PedroMG — pedromg.dev',
+        enTitle: 'Cookies Policy | PedroMG — pedromg.dev',
         esSlug: 'cookies',
         enSlug: 'cookies-policy',
-        esDesc: 'Información sobre el uso de almacenamiento técnico y preferencias en pedromg.dev.',
-        enDesc: 'Information about technical storage and preferences used on pedromg.dev.'
+        esDesc: 'Información sobre el uso de almacenamiento técnico y preferencias en PedroMG (pedromg.dev).',
+        enDesc: 'Information about technical storage and preferences used on PedroMG (pedromg.dev).'
       }
     };
 
@@ -257,7 +300,7 @@ export class SeoService {
       enUrl: `${SITE_URL}/en/${info.enSlug}`,
       xDefaultUrl: `${SITE_URL}/es/${info.esSlug}`,
       ogType: 'website',
-      siteName: 'pedromg.dev',
+      siteName: 'PedroMG',
       lang,
       imageUrl,
       imageAlt: pageTitle
@@ -365,6 +408,67 @@ export class SeoService {
     this.document.getElementById(JSONLD_SCRIPT_ID)?.remove();
   }
 
+  private buildBusinessNode(
+    isEs: boolean,
+    lang: Lang,
+    extra?: Record<string, unknown>
+  ): Record<string, unknown> {
+    return {
+      '@type': 'ProfessionalService',
+      '@id': BUSINESS_ENTITY_CONFIG.id,
+      'name': BUSINESS_ENTITY_CONFIG.name,
+      'alternateName': BUSINESS_ENTITY_CONFIG.alternateName,
+      'url': BUSINESS_ENTITY_CONFIG.primaryUrl,
+      'hasMap': BUSINESS_ENTITY_CONFIG.hasMap,
+      'logo': {
+        '@type': 'ImageObject',
+        'url': BUSINESS_ENTITY_CONFIG.logoUrl,
+        'width': 512,
+        'height': 512
+      },
+      'image': BUSINESS_ENTITY_CONFIG.imageUrl,
+      'description': isEs
+        ? 'Ingeniero informático y desarrollador web freelance en Novelda (Alicante). Diseño y desarrollo de páginas web a medida, tiendas online, webs bilingües y SEO técnico.'
+        : 'Senior software engineer and freelance web developer based in Novelda, Alicante. Custom business websites, online stores, bilingual ES/EN sites, and technical SEO.',
+      'priceRange': BUSINESS_ENTITY_CONFIG.priceRange,
+      'currenciesAccepted': 'EUR',
+      'paymentAccepted': 'Cash, Credit Card, Bank Transfer',
+      'availableLanguage': ['Spanish', 'English'],
+      ...(BUSINESS_ENTITY_CONFIG.telephone ? { 'telephone': BUSINESS_ENTITY_CONFIG.telephone } : {}),
+      'address': {
+        '@type': 'PostalAddress',
+        'addressLocality': 'Novelda',
+        'postalCode': '03660',
+        'addressRegion': 'Alicante',
+        'addressCountry': 'ES'
+      },
+      'geo': {
+        '@type': 'GeoCoordinates',
+        'latitude': 38.3833,
+        'longitude': -0.7667
+      },
+      'areaServed': BUSINESS_ENTITY_CONFIG.areaServedCities,
+      'openingHoursSpecification': [
+        {
+          '@type': 'OpeningHoursSpecification',
+          'dayOfWeek': BUSINESS_ENTITY_CONFIG.openingHours.dayOfWeek,
+          'opens': BUSINESS_ENTITY_CONFIG.openingHours.opens,
+          'closes': BUSINESS_ENTITY_CONFIG.openingHours.closes
+        }
+      ],
+      'founder': {
+        '@type': 'Person',
+        '@id': BUSINESS_ENTITY_CONFIG.personId,
+        'name': 'Pedro Antonio Moya García',
+        'jobTitle': 'Senior Full-Stack Developer',
+        'url': `${SITE_URL}/${lang}/portfolio`,
+        'sameAs': BUSINESS_ENTITY_CONFIG.sameAs
+      },
+      'sameAs': BUSINESS_ENTITY_CONFIG.sameAs,
+      ...(extra ?? {})
+    };
+  }
+
   private buildHubSchema(isEs: boolean, canonical: string, description: string, imageUrl: string): object {
     const lang = isEs ? 'es' : 'en';
     const servicesUrl = isEs ? `${SITE_URL}/es/solicitar-web` : `${SITE_URL}/en/request-website`;
@@ -377,23 +481,21 @@ export class SeoService {
           '@type': 'WebSite',
           '@id': `${SITE_URL}/#website`,
           'url': SITE_URL,
-          'name': 'pedromg.dev — Pedro Antonio Moya García',
+          'name': 'PedroMG — Pedro Antonio Moya García',
           'inLanguage': isEs ? 'es-ES' : 'en-US',
           'description': description,
-          'publisher': { '@id': `${SITE_URL}/#person` }
+          'publisher': { '@id': BUSINESS_ENTITY_CONFIG.personId }
         },
         {
           '@type': 'Person',
-          '@id': `${SITE_URL}/#person`,
+          '@id': BUSINESS_ENTITY_CONFIG.personId,
           'name': 'Pedro Antonio Moya García',
           'url': portfolioUrl,
           'image': `${SITE_URL}/assets/images/my-profile-picture.png`,
           'jobTitle': 'Senior Full-Stack .NET Developer',
-          'sameAs': [
-            'https://www.linkedin.com/in/pmoyagarcia/',
-            'https://github.com/pedromg-dev'
-          ]
+          'sameAs': BUSINESS_ENTITY_CONFIG.sameAs
         },
+        this.buildBusinessNode(isEs, lang),
         {
           '@type': 'WebPage',
           '@id': `${canonical}#webpage`,
@@ -402,7 +504,7 @@ export class SeoService {
             ? 'Pedro Antonio Moya García — Portfolio Técnico y Desarrollo Web a Medida'
             : 'Pedro Antonio Moya García — Engineering Portfolio & Custom Web Development',
           'isPartOf': { '@id': `${SITE_URL}/#website` },
-          'about': { '@id': `${SITE_URL}/#person` },
+          'about': { '@id': BUSINESS_ENTITY_CONFIG.personId },
           'primaryImageOfPage': imageUrl,
           'mainEntity': {
             '@type': 'ItemList',
@@ -511,6 +613,89 @@ export class SeoService {
 
   private buildServicesSchema(isEs: boolean, pageUrl: string, pageDescription: string, imageUrl: string): object {
     const lang = isEs ? 'es' : 'en';
+    const businessNode = this.buildBusinessNode(isEs, lang, {
+      'knowsAbout': isEs
+        ? [
+            'Diseño web en Novelda',
+            'Diseño web en Alicante',
+            'Diseñador web freelance Alicante',
+            'Crear página web a medida',
+            'Diseño web para empresas y autónomos',
+            'Crear tienda online',
+            'Páginas web bilingües español inglés',
+            'Páginas web 100% online',
+            'WordPress a medida',
+            'Desarrollo Next.js',
+            'Posicionamiento SEO local en Alicante y Novelda',
+            'Desarrollo frontend Angular',
+            'Desarrollo backend .NET',
+            'Tiendas online e-commerce',
+            'Optimización Core Web Vitals'
+          ]
+        : [
+            'Web design in Alicante',
+            'Web design in Novelda',
+            'Web design Costa Blanca',
+            'Freelance web developer Alicante',
+            'Custom website design',
+            'Remote web development worldwide',
+            'Bilingual Spanish English websites',
+            'Custom WordPress development',
+            'Next.js web development',
+            'Online stores and e-commerce',
+            'Local and international Google SEO',
+            'Angular frontend development',
+            '.NET backend development',
+            'Core Web Vitals optimization'
+          ],
+      'hasOfferCatalog': {
+        '@type': 'OfferCatalog',
+        'name': isEs ? 'Servicios de Diseño y Desarrollo Web' : 'Web Design & Custom Development Services',
+        'itemListElement': [
+          {
+            '@type': 'Offer',
+            'itemOffered': {
+              '@type': 'Service',
+              'name': isEs ? 'Diseño de Páginas Web para Empresas y Autónomos' : 'Custom Business Websites in Alicante & Remote',
+              'description': isEs
+                ? 'Páginas web profesionales a medida para negocios locales en Novelda, provincia de Alicante y clientes 100% online en toda España.'
+                : 'Custom multi-page and bilingual (ES/EN) websites for businesses in Alicante, Novelda, the Costa Blanca, and 100% remote clients worldwide.'
+            }
+          },
+          {
+            '@type': 'Offer',
+            'itemOffered': {
+              '@type': 'Service',
+              'name': isEs ? 'Landing Pages para Captar Clientes' : 'Lead-Generation Landing Pages',
+              'description': isEs
+                ? 'Páginas rápidas y claras pensadas para aparecer en Google y convertir visitas en contactos.'
+                : 'Fast, clear landing pages crafted to rank on Google and turn visitors into leads.'
+            }
+          },
+          {
+            '@type': 'Offer',
+            'itemOffered': {
+              '@type': 'Service',
+              'name': isEs ? 'Creación de Tiendas Online (E-Commerce)' : 'Custom Online Stores (E-Commerce)',
+              'description': isEs
+                ? 'Tiendas online a medida con catálogo de productos, carrito y pagos seguros con tarjeta o transferencia.'
+                : 'Custom e-commerce stores with product catalogs, shopping carts, and secure checkout.'
+            }
+          },
+          {
+            '@type': 'Offer',
+            'itemOffered': {
+              '@type': 'Service',
+              'name': isEs ? 'Rediseño Web y Posicionamiento SEO en Google' : 'Website Redesign & Google SEO',
+              'description': isEs
+                ? 'Actualización de páginas web antiguas para mejorar su velocidad, versión móvil y visibilidad en Google.'
+                : 'Modernizing outdated websites for faster speeds, seamless mobile design, and higher Google rankings.'
+            }
+          }
+        ]
+      }
+    });
+
     return {
       '@context': 'https://schema.org',
       '@graph': [
@@ -519,161 +704,16 @@ export class SeoService {
           '@id': `${pageUrl}#webpage`,
           'url': pageUrl,
           'name': isEs
-            ? 'Diseño Web a Medida | Alicante, Novelda y Online — Pedro Moya'
-            : 'Custom Web Design & Development | Alicante, Novelda & Remote — Pedro Moya',
+            ? 'Diseño Web a Medida | Alicante, Novelda y Online — PedroMG'
+            : 'Custom Web Design & Development | Alicante, Novelda & Remote — PedroMG',
           'description': pageDescription,
           'inLanguage': isEs ? 'es-ES' : 'en-US',
           'isPartOf': { '@id': `${SITE_URL}/#website` },
-          'about': { '@id': `${SITE_URL}/#localbusiness` },
-          'mainEntity': { '@id': `${SITE_URL}/#localbusiness` }
+          'about': { '@id': BUSINESS_ENTITY_CONFIG.id },
+          'mainEntity': { '@id': BUSINESS_ENTITY_CONFIG.id },
+          'primaryImageOfPage': imageUrl
         },
-        {
-          '@type': 'ProfessionalService',
-          '@id': `${SITE_URL}/#localbusiness`,
-          'name': isEs
-            ? 'Pedro Moya — Diseño y Desarrollo Web en Novelda y Alicante'
-            : 'Pedro Moya — Web Design & Custom Development in Alicante & Novelda',
-          'alternateName': isEs
-            ? [
-                'Diseño Web en Novelda — Pedro Moya',
-                'Diseñador Web Freelance Alicante — Pedro Moya',
-                'Diseño de Páginas Web a Medida Novelda, Alicante y Online'
-              ]
-            : [
-                'Web Design Alicante — Pedro Moya',
-                'Freelance Web Developer Alicante & Costa Blanca — Pedro Moya',
-                'Custom Website Design Novelda & 100% Remote'
-              ],
-          'url': pageUrl,
-          'sameAs': [
-            'https://www.linkedin.com/in/pmoyagarcia/',
-            'https://github.com/pedromg-dev'
-          ],
-          'logo': imageUrl,
-          'image': imageUrl,
-          'description': pageDescription,
-          'priceRange': '€€',
-          'currenciesAccepted': 'EUR',
-          'paymentAccepted': 'Cash, Credit Card, Bank Transfer',
-          'availableLanguage': ['Spanish', 'English'],
-          'address': {
-            '@type': 'PostalAddress',
-            'addressLocality': 'Novelda',
-            'postalCode': '03660',
-            'addressRegion': 'Alicante',
-            'addressCountry': 'ES'
-          },
-          'geo': {
-            '@type': 'GeoCoordinates',
-            'latitude': 38.3833,
-            'longitude': -0.7667
-          },
-          'areaServed': [
-            { '@type': 'City', 'name': 'Alicante', 'sameAs': 'https://es.wikipedia.org/wiki/Alicante' },
-            { '@type': 'City', 'name': 'Novelda', 'sameAs': 'https://es.wikipedia.org/wiki/Novelda' },
-            { '@type': 'City', 'name': 'Elche', 'sameAs': 'https://es.wikipedia.org/wiki/Elche' },
-            { '@type': 'City', 'name': 'Elda', 'sameAs': 'https://es.wikipedia.org/wiki/Elda' },
-            { '@type': 'City', 'name': 'Petrer', 'sameAs': 'https://es.wikipedia.org/wiki/Petrer' },
-            { '@type': 'City', 'name': 'Villena', 'sameAs': 'https://es.wikipedia.org/wiki/Villena' },
-            { '@type': 'City', 'name': 'Aspe', 'sameAs': 'https://es.wikipedia.org/wiki/Aspe' },
-            { '@type': 'City', 'name': 'Monforte del Cid', 'sameAs': 'https://es.wikipedia.org/wiki/Monforte_del_Cid' },
-            { '@type': 'City', 'name': 'San Vicente del Raspeig' },
-            { '@type': 'City', 'name': "Sant Joan d'Alacant" },
-            { '@type': 'AdministrativeArea', 'name': isEs ? 'Provincia de Alicante' : 'Alicante Province' },
-            { '@type': 'Place', 'name': 'Costa Blanca' },
-            { '@type': 'AdministrativeArea', 'name': isEs ? 'Comunidad Valenciana' : 'Valencian Community' },
-            { '@type': 'Country', 'name': isEs ? 'España' : 'Spain' }
-          ],
-          'founder': {
-            '@type': 'Person',
-            '@id': `${SITE_URL}/#person`,
-            'name': 'Pedro Antonio Moya García',
-            'jobTitle': isEs
-              ? 'Desarrollador Senior Full-Stack y Diseñador Web Freelance'
-              : 'Senior Full-Stack & Freelance Web Developer',
-            'url': `${SITE_URL}/${lang}/portfolio`
-          },
-          'knowsAbout': isEs
-            ? [
-                'Diseño web en Novelda',
-                'Diseño web en Alicante',
-                'Diseñador web freelance Alicante',
-                'Crear página web a medida',
-                'Diseño web para empresas y autónomos',
-                'Crear tienda online',
-                'Páginas web bilingües español inglés',
-                'Páginas web 100% online',
-                'WordPress a medida',
-                'Desarrollo Next.js',
-                'Posicionamiento SEO local en Alicante y Novelda',
-                'Desarrollo frontend Angular',
-                'Desarrollo backend .NET',
-                'Tiendas online e-commerce',
-                'Optimización Core Web Vitals'
-              ]
-            : [
-                'Web design in Alicante',
-                'Web design in Novelda',
-                'Web design Costa Blanca',
-                'Freelance web developer Alicante',
-                'Custom website design',
-                'Remote web development worldwide',
-                'Bilingual Spanish English websites',
-                'Custom WordPress development',
-                'Next.js web development',
-                'Online stores and e-commerce',
-                'Local and international Google SEO',
-                'Angular frontend development',
-                '.NET backend development',
-                'Core Web Vitals optimization'
-              ],
-          'hasOfferCatalog': {
-            '@type': 'OfferCatalog',
-            'name': isEs ? 'Servicios de Diseño y Desarrollo Web' : 'Web Design & Custom Development Services',
-            'itemListElement': [
-              {
-                '@type': 'Offer',
-                'itemOffered': {
-                  '@type': 'Service',
-                  'name': isEs ? 'Diseño de Páginas Web para Empresas y Autónomos' : 'Custom Business Websites in Alicante & Remote',
-                  'description': isEs
-                    ? 'Páginas web profesionales a medida para negocios locales en Novelda, provincia de Alicante y clientes 100% online en toda España.'
-                    : 'Custom multi-page and bilingual (ES/EN) websites for businesses in Alicante, Novelda, the Costa Blanca, and 100% remote clients worldwide.'
-                }
-              },
-              {
-                '@type': 'Offer',
-                'itemOffered': {
-                  '@type': 'Service',
-                  'name': isEs ? 'Landing Pages para Captar Clientes' : 'Lead-Generation Landing Pages',
-                  'description': isEs
-                    ? 'Páginas rápidas y claras pensadas para aparecer en Google y convertir visitas en contactos.'
-                    : 'Fast, clear landing pages crafted to rank on Google and turn visitors into leads.'
-                }
-              },
-              {
-                '@type': 'Offer',
-                'itemOffered': {
-                  '@type': 'Service',
-                  'name': isEs ? 'Creación de Tiendas Online (E-Commerce)' : 'Custom Online Stores (E-Commerce)',
-                  'description': isEs
-                    ? 'Tiendas online a medida con catálogo de productos, carrito y pagos seguros con tarjeta o transferencia.'
-                    : 'Custom e-commerce stores with product catalogs, shopping carts, and secure checkout.'
-                }
-              },
-              {
-                '@type': 'Offer',
-                'itemOffered': {
-                  '@type': 'Service',
-                  'name': isEs ? 'Rediseño Web y Posicionamiento SEO en Google' : 'Website Redesign & Google SEO',
-                  'description': isEs
-                    ? 'Actualización de páginas web antiguas para mejorar su velocidad, versión móvil y visibilidad en Google.'
-                    : 'Modernizing outdated websites for faster speeds, seamless mobile design, and higher Google rankings.'
-                }
-              }
-            ]
-          }
-        },
+        businessNode,
         {
           '@type': 'FAQPage',
           '@id': `${pageUrl}#faq`,
@@ -760,8 +800,8 @@ export class SeoService {
           'description': isEs
             ? 'Web oficial del evento tecnológico Novelda Tech diseñada y desarrollada a medida con reservas, agenda y SEO local.'
             : 'Official website for the Novelda Tech event engineered with custom WordPress, bookings, schedule, and local SEO.',
-          'creator': { '@id': `${SITE_URL}/#localbusiness` },
-          'author': { '@id': `${SITE_URL}/#person` }
+          'creator': { '@id': BUSINESS_ENTITY_CONFIG.id },
+          'author': { '@id': BUSINESS_ENTITY_CONFIG.personId }
         },
         {
           '@type': 'WebSite',
@@ -771,8 +811,8 @@ export class SeoService {
           'description': isEs
             ? 'Web corporativa bilingüe (ES/EN) y catálogo de servicios diseñada y desarrollada a medida en Novelda.'
             : 'Bilingual (ES/EN) corporate website and services catalog custom designed and built in Novelda.',
-          'creator': { '@id': `${SITE_URL}/#localbusiness` },
-          'author': { '@id': `${SITE_URL}/#person` }
+          'creator': { '@id': BUSINESS_ENTITY_CONFIG.id },
+          'author': { '@id': BUSINESS_ENTITY_CONFIG.personId }
         },
         {
           '@type': 'BreadcrumbList',
@@ -818,40 +858,14 @@ export class SeoService {
           'about': { '@id': `${pageUrl}#service` },
           'primaryImageOfPage': imageUrl
         },
-        {
-          '@type': 'ProfessionalService',
-          '@id': `${SITE_URL}/#localbusiness`,
-          'name': isEs
-            ? 'Pedro Moya — Diseño y Desarrollo Web en Novelda y Alicante'
-            : 'Pedro Moya — Web Design & Custom Development in Alicante & Novelda',
-          'url': servicesUrl,
-          'sameAs': [
-            'https://www.linkedin.com/in/pmoyagarcia/',
-            'https://github.com/pedromg-dev'
-          ],
-          'image': imageUrl,
-          'priceRange': '€€',
-          'availableLanguage': ['Spanish', 'English'],
-          'address': {
-            '@type': 'PostalAddress',
-            'addressLocality': 'Novelda',
-            'postalCode': '03660',
-            'addressRegion': 'Alicante',
-            'addressCountry': 'ES'
-          },
-          'geo': {
-            '@type': 'GeoCoordinates',
-            'latitude': 38.3833,
-            'longitude': -0.7667
-          }
-        },
+        this.buildBusinessNode(isEs, local.lang),
         {
           '@type': 'Service',
           '@id': `${pageUrl}#service`,
           'name': local.serviceName,
           'description': local.serviceDescription,
           'serviceType': isEs ? 'Diseño y desarrollo web' : 'Web design and development',
-          'provider': { '@id': `${SITE_URL}/#localbusiness` },
+          'provider': { '@id': BUSINESS_ENTITY_CONFIG.id },
           'areaServed': areaServed,
           'url': pageUrl
         },

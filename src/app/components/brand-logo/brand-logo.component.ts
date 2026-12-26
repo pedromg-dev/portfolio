@@ -10,4 +10,5 @@ export class BrandLogoComponent {
   @Input() showWordmark: boolean = true;
   @Input() compact: boolean = false;
   @Input() onHero: boolean = false;
+  @Input() showLocation: boolean = false;
 }

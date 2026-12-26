@@ -129,9 +129,14 @@ export class CustomWebsitesComponent implements OnInit {
   ngOnInit(): void {
     this.formLoadedAt = Date.now();
     if (isPlatformBrowser(this.platformId)) {
-      const fragment = this.route.snapshot.fragment;
+      const fragment =
+        this.route.snapshot.fragment ||
+        this.document.location?.hash?.replace(/^#/, '') ||
+        '';
       if (fragment) {
-        window.setTimeout(() => this.scrollToSection(fragment), 60);
+        window.requestAnimationFrame(() => {
+          window.setTimeout(() => this.scrollToSection(fragment), 120);
+        });
       } else {
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
@@ -235,7 +240,7 @@ export class CustomWebsitesComponent implements OnInit {
     }
     const element = this.document.getElementById(sectionId);
     if (element) {
-      const top = element.getBoundingClientRect().top + window.scrollY - 112;
+      const top = Math.max(0, element.getBoundingClientRect().top + window.scrollY - 112);
       window.scrollTo({ top, behavior: 'smooth' });
     }
   }

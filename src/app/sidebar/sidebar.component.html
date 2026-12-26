@@ -8,8 +8,9 @@
       id="nav-brand-home"
       [routerLink]="i18n.hubRoute"
       (click)="closeMenu()"
+      aria-label="PedroMG — Novelda, Alicante"
       class="no-underline inline-flex items-center shrink-0">
-      <app-brand-logo [onHero]="!isScrolled && activeArea !== 'legal'" />
+      <app-brand-logo [onHero]="!isScrolled && activeArea !== 'legal'" [showLocation]="true" />
     </a>
 
     <!-- Desktop Navigation -->

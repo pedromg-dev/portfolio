@@ -9,6 +9,9 @@
         <p class="text-sm text-ink-muted dark:text-ink-dark-muted max-w-xs leading-relaxed">
           {{ 'Footer.Tagline' | translate }}
         </p>
+        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-subtle dark:text-ink-dark-muted">
+          Novelda, Alicante · España
+        </span>
       </div>
 
       <nav class="lg:col-span-2 flex flex-col gap-2.5 text-sm" [attr.aria-label]="'NavPillarsLabel' | translate">
@@ -61,12 +64,19 @@
           class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
           GitHub
         </a>
+        <a
+          href="https://www.google.com/maps?cid=15232304797203365076"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+          Google Maps
+        </a>
       </div>
     </div>
 
     <!-- Bottom Row: Copyright & Legal -->
     <div class="pt-6 rule-t flex flex-col md:flex-row md:items-center justify-between gap-4 font-mono text-[12px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
-      <span>© {{ currentYear }} Pedro Moya · Novelda (Alicante)</span>
+      <span>© {{ currentYear }} PedroMG · Pedro Antonio Moya García · Novelda, Alicante</span>
 
       <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Legal">
         <a [routerLink]="i18n.legalRoute('legal')" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">

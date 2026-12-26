@@ -164,7 +164,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     slug: 'diseno-web-novelda',
     cityShortLabel: 'Novelda',
     breadcrumbLabel: 'Novelda',
-    seoTitle: 'Diseño Web en Novelda | Páginas Web a Medida — Pedro Moya',
+    seoTitle: 'Diseño Web en Novelda | Páginas Web a Medida — PedroMG',
     seoDescription:
       'Diseñador web e ingeniero de software en Novelda (Alicante). Webs corporativas, tiendas online y SEO local para empresas de mármol, especias y comercio. Presupuesto en 24 h.',
     geoPlacename: 'Novelda, Alicante',
@@ -172,7 +172,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     geoIcbm: '38.3833, -0.7667',
     serviceName: 'Diseño y desarrollo web en Novelda',
     serviceDescription:
-      'Creación de páginas web a medida, tiendas online, webs bilingües de exportación y posicionamiento SEO local para empresas y autónomos de Novelda (03660, Alicante).',
+      'Creación de páginas web a medida, tiendas online, webs bilingües de exportación y posicionamiento SEO local para empresas y autónomos de Novelda (Alicante).',
     areaServed: [
       { type: 'City', name: 'Novelda', sameAs: 'https://es.wikipedia.org/wiki/Novelda' },
       { type: 'AdministrativeArea', name: 'Medio Vinalopó' },
@@ -180,7 +180,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     ],
     h1: 'Diseño web en Novelda',
     heroSubtitle:
-      'Ingeniero de software y diseñador web con base en Novelda (03660). Creo páginas web rápidas, tiendas online y catálogos bilingües para empresas de mármol, especias, comercio y servicios — con reuniones presenciales en el municipio y presupuesto cerrado en 24 h.',
+      'Ingeniero de software y diseñador web con base en Novelda. Creo páginas web rápidas, tiendas online y catálogos bilingües para empresas de mármol, especias, comercio y servicios — con reuniones presenciales en el municipio y presupuesto cerrado en 24 h.',
     heroPrimaryCta: 'Pedir presupuesto',
     heroSecondaryCta: 'Ver webs en Novelda',
     breadcrumbHome: 'Inicio',
@@ -246,7 +246,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     visitLabel: 'Visitar web',
     cases: SHARED_CASES_ES,
     proximityHeading: 'Trato directo en Novelda, sin comerciales ni agencias',
-    proximityDistanceLabel: 'Base en Novelda · 03660',
+    proximityDistanceLabel: 'Base en Novelda · Alicante',
     proximityTitle: 'Nos vemos en persona cuando lo necesites',
     proximityBody:
       'Hablas directamente con la persona que diseña, programa y posiciona tu web. Combino más de 6 años de experiencia como ingeniero senior Full-Stack (.NET, Angular y arquitectura web) con un trato cercano para pymes y autónomos de Novelda.',
@@ -264,7 +264,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
       {
         question: '¿Podemos reunirnos en persona en Novelda para hablar de mi página web?',
         answer:
-          'Sí. Resido y desarrollo mi actividad en Novelda (03660), así que podemos quedar presencialmente para revisar tu negocio, resolver dudas y definir la web paso a paso — o hacerlo por videollamada si prefieres ahorrar tiempo.'
+          'Sí. Resido y desarrollo mi actividad en Novelda, así que podemos quedar presencialmente para revisar tu negocio, resolver dudas y definir la web paso a paso — o hacerlo por videollamada si prefieres ahorrar tiempo.'
       },
       {
         question: '¿Cuánto cuesta hacer una página web en Novelda?',
@@ -299,7 +299,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     alternateEnSlug: 'web-design-alicante',
     cityShortLabel: 'Alicante',
     breadcrumbLabel: 'Alicante',
-    seoTitle: 'Diseño Web en Alicante | Desarrollo Web a Medida — Pedro Moya',
+    seoTitle: 'Diseño Web en Alicante | Desarrollo Web a Medida — PedroMG',
     seoDescription:
       'Diseño y desarrollo web en Alicante, Elche y provincia. Webs corporativas bilingües ES/EN, tiendas online y aplicaciones a medida con ingeniero senior. Presupuesto en 24 h.',
     geoPlacename: 'Alicante, España',
@@ -437,7 +437,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     alternateEsSlug: 'diseno-web-alicante',
     cityShortLabel: 'Alicante',
     breadcrumbLabel: 'Alicante & Costa Blanca',
-    seoTitle: 'Web Design in Alicante & Costa Blanca | Custom Websites — Pedro Moya',
+    seoTitle: 'Web Design in Alicante & Costa Blanca | Custom Websites — PedroMG',
     seoDescription:
       'Freelance web designer and senior software engineer serving Alicante, Novelda, Elche & Costa Blanca. Fast bilingual ES/EN websites, e-commerce and SEO. Quote in 24 h.',
     geoPlacename: 'Alicante, Spain',
@@ -568,7 +568,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     slug: 'diseno-web-elda-petrer',
     cityShortLabel: 'Elda y Petrer',
     breadcrumbLabel: 'Elda y Petrer',
-    seoTitle: 'Diseño Web en Elda y Petrer | Páginas Web a Medida — Pedro Moya',
+    seoTitle: 'Diseño Web en Elda y Petrer | Páginas Web a Medida — PedroMG',
     seoDescription:
       'Diseño y desarrollo web para empresas de Elda y Petrer (a 10 min de Novelda). Catálogos de calzado, tiendas online, webs industriales y SEO local. Presupuesto en 24 h.',
     geoPlacename: 'Elda y Petrer, Alicante',
@@ -698,7 +698,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     slug: 'diseno-web-villena',
     cityShortLabel: 'Villena',
     breadcrumbLabel: 'Villena',
-    seoTitle: 'Diseño Web en Villena | Páginas Web y Tiendas Online — Pedro Moya',
+    seoTitle: 'Diseño Web en Villena | Páginas Web y Tiendas Online — PedroMG',
     seoDescription:
       'Diseño web y tiendas online en Villena y Alto Vinalopó (a 20 min por la A-31). Webs para bodegas, enoturismo, industria, agroalimentación y comercio. Presupuesto en 24 h.',
     geoPlacename: 'Villena, Alicante',
@@ -827,7 +827,7 @@ export const LOCAL_LANDINGS: Record<string, LocalLandingContent> = {
     slug: 'diseno-web-aspe-monforte',
     cityShortLabel: 'Aspe y Monforte del Cid',
     breadcrumbLabel: 'Aspe y Monforte del Cid',
-    seoTitle: 'Diseño Web en Aspe y Monforte del Cid | Páginas Web — Pedro Moya',
+    seoTitle: 'Diseño Web en Aspe y Monforte del Cid | Páginas Web — PedroMG',
     seoDescription:
       'Diseñador web a 5 min de Aspe y Monforte del Cid. Webs para cooperativas agrícolas, uva embolsada, polígonos Las Norias y Tres Hermanas, bodegas y comercio. Presupuesto en 24 h.',
     geoPlacename: 'Aspe y Monforte del Cid, Alicante',
