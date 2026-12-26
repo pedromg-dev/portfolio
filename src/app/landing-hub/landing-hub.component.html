@@ -3,6 +3,8 @@
   <app-parallax-hero
     class="parallax-hero-sticky"
     imageSrc="assets/images/editorial/hero-cinematic-hub.webp"
+    [imageWidth]="1344"
+    [imageHeight]="756"
     [imageAlt]="'Parallax.HubStageAlt' | translate"
     title="Pedro Antonio Moya García"
     [subtitle]="'Hub.Subtitle' | translate"
@@ -42,6 +44,8 @@
               [parallaxZoom]="0.05">
               <img
                 src="assets/images/editorial/portfolio-hero-code.webp"
+                width="1344"
+                height="756"
                 [alt]="'Parallax.PortfolioHeroAlt' | translate"
                 class="w-full h-full object-cover object-center"
                 loading="lazy"
@@ -107,6 +111,8 @@
               [parallaxZoom]="0.05">
               <img
                 src="assets/images/editorial/services-web-engineering.webp"
+                width="1344"
+                height="756"
                 [alt]="'Parallax.ServicesInterludeAlt' | translate"
                 class="w-full h-full object-cover object-center"
                 loading="lazy"
@@ -116,8 +122,29 @@
         </a>
       </section>
 
+      <!-- Open Local Coverage Index for crawl depth = 1 -->
+      <nav appScrollReveal class="mt-14 md:mt-20 pt-10 rule-t flex flex-col gap-5" [attr.aria-label]="'LocalNav.Heading' | translate">
+        <span class="font-mono text-xs uppercase tracking-[0.1em] text-ink-subtle dark:text-ink-dark-muted">
+          {{ 'LocalNav.Heading' | translate }}
+        </span>
+        @if (i18n.currentLang === 'es') {
+          <ul class="flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px] text-ink-muted dark:text-ink-dark-muted">
+            <li><a [routerLink]="['/es', 'diseno-web-novelda']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Novelda' | translate }}</a></li>
+            <li><a [routerLink]="['/es', 'diseno-web-alicante']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Alicante' | translate }}</a></li>
+            <li><a [routerLink]="['/es', 'diseno-web-elda-petrer']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.EldaPetrer' | translate }}</a></li>
+            <li><a [routerLink]="['/es', 'diseno-web-villena']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Villena' | translate }}</a></li>
+            <li><a [routerLink]="['/es', 'diseno-web-aspe-monforte']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.AspeMonforte' | translate }}</a></li>
+          </ul>
+        } @else {
+          <ul class="flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px] text-ink-muted dark:text-ink-dark-muted">
+            <li><a [routerLink]="['/en', 'web-design-alicante']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Alicante' | translate }}</a></li>
+            <li><a [routerLink]="['/en', 'request-website']" class="hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'NavRequestWebsite' | translate }}</a></li>
+          </ul>
+        }
+      </nav>
+
       <!-- Open Hairline Bottom Note & Social -->
-      <section appScrollReveal class="mt-14 md:mt-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <section appScrollReveal class="mt-12 md:mt-16 pt-8 rule-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <p class="text-[15px] text-ink-muted dark:text-ink-dark-muted max-w-xl leading-relaxed">
           {{ 'Hub.BottomNote' | translate }}
         </p>

@@ -44,6 +44,12 @@ const SLUG_TRANSLATIONS: Record<string, { es: string; en: string }> = {
   'solicitar-web': { es: 'solicitar-web', en: 'request-website' },
   'request-website': { es: 'solicitar-web', en: 'request-website' },
   'custom-websites': { es: 'solicitar-web', en: 'request-website' },
+  'diseno-web-novelda': { es: 'diseno-web-novelda', en: 'request-website' },
+  'diseno-web-alicante': { es: 'diseno-web-alicante', en: 'web-design-alicante' },
+  'web-design-alicante': { es: 'diseno-web-alicante', en: 'web-design-alicante' },
+  'diseno-web-elda-petrer': { es: 'diseno-web-elda-petrer', en: 'request-website' },
+  'diseno-web-villena': { es: 'diseno-web-villena', en: 'request-website' },
+  'diseno-web-aspe-monforte': { es: 'diseno-web-aspe-monforte', en: 'request-website' },
   'aviso-legal': { es: 'aviso-legal', en: 'legal-notice' },
   'legal-notice': { es: 'aviso-legal', en: 'legal-notice' },
   'privacidad': { es: 'privacidad', en: 'privacy-policy' },
@@ -90,6 +96,10 @@ export class I18nService {
 
   get servicesRoute(): string[] {
     return ['/', this.currentLang, getServicesSlug(this.currentLang)];
+  }
+
+  localRoute(slug: string, lang: Lang = this.currentLang): string[] {
+    return ['/', lang, slug];
   }
 
   legalRoute(page: 'legal' | 'privacy' | 'cookies'): string[] {

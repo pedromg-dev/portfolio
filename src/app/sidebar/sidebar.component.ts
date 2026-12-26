@@ -6,10 +6,11 @@ import { filter, Subscription } from 'rxjs';
 import { I18nService } from '../i18n.service';
 import { SeoService } from '../seo.service';
 
-export type ActiveArea = 'hub' | 'portfolio' | 'services' | 'legal';
+export type ActiveArea = 'hub' | 'portfolio' | 'services' | 'local' | 'legal';
 
 const PORTFOLIO_SECTIONS = ['about-me', 'skills', 'work-experience', 'projects', 'contact'];
 const SERVICES_SECTIONS = ['trabajos', 'servicios-beneficios', 'solicitud', 'proceso', 'faq'];
+const LOCAL_SECTIONS = ['sectores', 'servicios-locales', 'casos-reales', 'cercania', 'faq-local'];
 
 @Component({
   selector: 'app-sidebar',
@@ -128,7 +129,10 @@ export class SidebarComponent implements OnInit, OnDestroy {
 
     const element = this.document.getElementById(sectionId);
     if (element) {
-      const offset = this.activeArea === 'portfolio' || this.activeArea === 'services' ? 112 : 80;
+      const offset =
+        this.activeArea === 'portfolio' || this.activeArea === 'services' || this.activeArea === 'local'
+          ? 112
+          : 80;
       const top = element.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: 'smooth' });
     }
@@ -140,6 +144,9 @@ export class SidebarComponent implements OnInit, OnDestroy {
     }
     if (this.activeArea === 'services') {
       return SERVICES_SECTIONS;
+    }
+    if (this.activeArea === 'local') {
+      return LOCAL_SECTIONS;
     }
     return [];
   }
@@ -189,6 +196,8 @@ export class SidebarComponent implements OnInit, OnDestroy {
       this.activeArea = 'portfolio';
     } else if (kind === 'services') {
       this.activeArea = 'services';
+    } else if (kind === 'local-landing') {
+      this.activeArea = 'local';
     } else if (kind === 'hub') {
       this.activeArea = 'hub';
     } else {

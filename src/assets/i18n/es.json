@@ -142,13 +142,13 @@
   "EmailInvalid": "Introduce un email válido.",
   "NavRequestWebsite": "Solicita tu web",
   "NavRequestWebsiteMobile": "Solicita tu web a medida",
-  "CustomWebSeoTitle": "Crear Página Web en Alicante y Novelda | Diseño Web — Pedro Moya",
-  "CustomWebSeoDescription": "¿Necesitas crear una página web para tu negocio? Diseño web a medida y tiendas online en Alicante (Novelda, Elda, Petrer, Villena, Elche) y 100% online.",
+  "CustomWebSeoTitle": "Diseño Web a Medida | Alicante, Novelda y Online — Pedro Moya",
+  "CustomWebSeoDescription": "Diseño web a medida y tiendas online con trato directo con ingeniero senior. Casos reales en Novelda y Alicante, velocidad máxima, SEO técnico y presupuesto cerrado en 24 h.",
   "CustomWebBackToHome": "Volver al portafolio",
   "CustomWebBadge": "Desarrollador Web en Novelda · Presencial y Online",
   "CustomWebHeroLocationBadge": "Novelda · Alicante · 100% Online",
-  "CustomWebHeroTitle": "Páginas web a medida",
-  "CustomWebHeroSubtitle": "Creo y diseño páginas web a medida, rápidas y preparadas para posicionar en Google. Trato directo 100% online para cualquier ciudad y presencial en Alicante y alrededores (Novelda, Elda, Petrer, Villena, Elche).",
+  "CustomWebHeroTitle": "Diseño de páginas web a medida",
+  "CustomWebHeroSubtitle": "Creo y diseño páginas web a medida, rápidas y preparadas para posicionar en Google. Trato directo 100% online para cualquier ciudad y presencial en Alicante y alrededores (Novelda, Elda, Petrer, Villena, Aspe, Monforte del Cid y Elche).",
   "CustomWebFeature1Title": "Rápida desde el primer segundo",
   "CustomWebFeature1Desc": "Tu web carga al instante para que ningún cliente se marche esperando y para gustar a Google.",
   "CustomWebFeature2Title": "Preparada para salir en Google",
@@ -218,7 +218,10 @@
     "LegalNotice": "Aviso Legal",
     "PrivacyPolicy": "Política de Privacidad",
     "CookiesPolicy": "Política de Cookies",
-    "CookieSettings": "Preferencias de cookies"
+    "CookieSettings": "Preferencias de cookies",
+    "Tagline": "Ingeniería .NET senior y diseño de páginas web a medida en Novelda, Alicante y 100 % online.",
+    "ServicesLabel": "Secciones",
+    "ProfilesLabel": "Perfiles"
   },
   "PrivacyConsent": {
     "agreeText": "He leído y acepto la",
@@ -252,6 +255,16 @@
   "NavServicesQuote": "Solicitar presupuesto",
   "NavServicesProcess": "Cómo trabajo",
   "NavServicesFaq": "Preguntas frecuentes",
+  "NavLocalSectors": "Sectores",
+  "NavLocalProximity": "Cercanía y trato",
+  "LocalNav": {
+    "Heading": "Diseño web por localidades",
+    "Novelda": "Diseño web en Novelda",
+    "Alicante": "Diseño web en Alicante",
+    "EldaPetrer": "Diseño web en Elda y Petrer",
+    "Villena": "Diseño web en Villena",
+    "AspeMonforte": "Diseño web en Aspe y Monforte"
+  },
   "FormValidationSummary": "Por favor, revisa los campos obligatorios marcados arriba antes de enviar.",
   "FormMinLengthError": "Escribe al menos 10 caracteres para detallar tu proyecto.",
   "CustomWebNamePlaceholder": "Tu nombre completo",
@@ -288,7 +301,7 @@
     "Services": {
       "Tag": "Clientes y Empresas",
       "Audience": "Pymes · Autónomos · Negocios",
-      "Title": "Páginas Web en Novelda y Online",
+      "Title": "Diseño Web en Novelda, Alicante y Online",
       "Description": "Creo y diseño páginas web a medida, rápidas y preparadas para Google, 100% online para cualquier ciudad o presencial en Novelda, con trato directo y presupuesto cerrado.",
       "Point1": "Landing pages, webs corporativas, e-commerce y apps web",
       "Point2": "SEO técnico, SEO local y Core Web Vitals desde el primer día",
@@ -311,10 +324,19 @@
   "Showcase": {
     "Eyebrow": "Trabajos Recientes",
     "Title": "Webs reales diseñadas y desarrolladas a medida",
+    "ChallengeLabel": "Reto",
+    "SolutionLabel": "Solución",
+    "ResultLabel": "Resultado",
     "NoveldaSlide1": "Portada editorial, registro de asistentes y arquitectura visual clara para el evento tecnológico de Novelda.",
     "NoveldaSlide2": "Bloques de programa, modo claro/oscuro y experiencia optimizada tanto en escritorio como en móvil.",
+    "NoveldaChallenge": "Centralizar la 7ª edición de la Feria Tecnológica de Novelda con reservas y agenda claras en móvil.",
+    "NoveldaSolution": "WordPress ligero a medida con bloques de programa, cuenta atrás, modo claro/oscuro y SEO local.",
+    "NoveldaResult": "Web oficial rápida y en producción con visibilidad orgánica para búsquedas del evento en la comarca.",
     "KaiaSlide1": "Identidad digital cálida, presentación clara de servicios y navegación intuitiva orientada a conversión.",
-    "KaiaSlide2": "Estructura modular con catálogo de servicios, contenido bilingüe y posicionamiento SEO local."
+    "KaiaSlide2": "Estructura modular con catálogo de servicios, contenido bilingüe y posicionamiento SEO local.",
+    "KaiaChallenge": "Presentar un espacio Montessori en español e inglés y vender materiales online cumpliendo RGPD.",
+    "KaiaSolution": "Diseño a medida, catálogo modular, carrito e-commerce, rutas bilingües ES/EN y SEO local.",
+    "KaiaResult": "Plataforma rápida y bilingüe captando familias y centros de Novelda, Alicante y fuera de la provincia."
   },
   "Parallax": {
     "HubStageTitle": "Ingeniería de software y diseño web a medida",

@@ -3,10 +3,15 @@
   <div #bgLayer class="parallax-hero-bg">
     <img
       [src]="imageSrc"
+      [attr.srcset]="imageSrcSet || null"
+      [attr.sizes]="imageSrcSet ? imageSizes : null"
+      [attr.width]="imageWidth || null"
+      [attr.height]="imageHeight || null"
       [alt]="imageAlt"
       [style.object-position]="imageObjectPosition"
       (load)="onImageLoad()"
       loading="eager"
+      decoding="async"
       fetchpriority="high"
       class="w-full h-full object-cover select-none pointer-events-none" />
   </div>
@@ -40,6 +45,7 @@
               @if (primaryCtaLabel && primaryCtaRoute) {
                 <a
                   [routerLink]="primaryCtaRoute"
+                  [fragment]="primaryCtaFragment"
                   class="btn-modern-primary">
                   {{ primaryCtaLabel }}
                 </a>
@@ -55,9 +61,17 @@
               @if (secondaryCtaLabel && secondaryCtaRoute) {
                 <a
                   [routerLink]="secondaryCtaRoute"
+                  [fragment]="secondaryCtaFragment"
                   class="btn-modern-glass">
                   {{ secondaryCtaLabel }}
                 </a>
+              } @else if (secondaryCtaLabel && secondaryCtaFragment) {
+                <button
+                  type="button"
+                  (click)="scrollToTarget(secondaryCtaFragment)"
+                  class="btn-modern-glass">
+                  {{ secondaryCtaLabel }}
+                </button>
               }
 
               <ng-content></ng-content>
@@ -79,7 +93,7 @@
           }
 
           @if (metaLine) {
-            <p class="reveal-up reveal-d2 font-mono text-[12px] sm:text-[13px] uppercase tracking-[0.02em] text-[#7dd3fc]/90" style="color: rgba(125, 211, 252, 0.92);">
+            <p class="reveal-up reveal-d2 font-mono text-[12px] sm:text-[13px] uppercase tracking-[0.02em] text-[#d4a97d]" style="color: rgba(212, 169, 125, 0.92);">
               {{ metaLine }}
             </p>
           }
@@ -88,6 +102,7 @@
             @if (primaryCtaLabel && primaryCtaRoute) {
               <a
                 [routerLink]="primaryCtaRoute"
+                [fragment]="primaryCtaFragment"
                 class="btn-modern-primary">
                 {{ primaryCtaLabel }}
               </a>
@@ -103,9 +118,17 @@
             @if (secondaryCtaLabel && secondaryCtaRoute) {
               <a
                 [routerLink]="secondaryCtaRoute"
+                [fragment]="secondaryCtaFragment"
                 class="btn-modern-glass">
                 {{ secondaryCtaLabel }}
               </a>
+            } @else if (secondaryCtaLabel && secondaryCtaFragment) {
+              <button
+                type="button"
+                (click)="scrollToTarget(secondaryCtaFragment)"
+                class="btn-modern-glass">
+                {{ secondaryCtaLabel }}
+              </button>
             }
 
             <ng-content></ng-content>

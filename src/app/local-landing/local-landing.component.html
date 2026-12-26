@@ -1,0 +1,314 @@
+<div class="relative">
+  <!-- Pinned 100dvh Cinema Parallax Hero -->
+  <app-parallax-hero
+    class="parallax-hero-sticky"
+    imageSrc="assets/images/editorial/hero-portrait-services.webp"
+    imageSrcSet="assets/images/editorial/hero-portrait-services-960.webp 960w, assets/images/editorial/hero-portrait-services-1600.webp 1600w, assets/images/editorial/hero-portrait-services.webp 2560w"
+    imageSizes="100vw"
+    [imageWidth]="2560"
+    [imageHeight]="1440"
+    [imageAlt]="content.h1 + ' — Pedro Moya'"
+    imageObjectPosition="50% 16%"
+    variant="editorial-portrait"
+    [title]="content.h1"
+    [subtitle]="content.heroSubtitle"
+    [primaryCtaLabel]="content.heroPrimaryCta"
+    [primaryCtaRoute]="i18n.servicesRoute"
+    primaryCtaFragment="solicitud"
+    [secondaryCtaLabel]="content.heroSecondaryCta"
+    secondaryCtaFragment="casos-reales" />
+
+  <!-- Overlapping Architectural Curtain Sheet -->
+  <div class="parallax-curtain-sheet ambient-section-glow">
+    <app-ambient-mesh class="ambient-mesh-sticky" />
+    <div class="relative z-10 max-w-[1400px] mx-auto px-5 md:px-10 pt-8 md:pt-14 pb-20">
+
+      <!-- Semantic Breadcrumb (open typography, zero boxes) -->
+      <nav aria-label="Breadcrumb" class="pb-6 rule-b">
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-subtle dark:text-ink-dark-muted">
+          <li>
+            <a [routerLink]="i18n.hubRoute" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+              {{ content.breadcrumbHome }}
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <a [routerLink]="i18n.servicesRoute" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+              {{ content.breadcrumbServices }}
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink dark:text-ink-dark">
+            {{ content.breadcrumbLabel }}
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Sectors: Sticky Asymmetric Editorial Sweep Rows -->
+      <section id="sectores" class="py-16 md:py-24" aria-labelledby="local-sectors-heading">
+        <div class="grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-2 lg:sticky lg:top-28 flex flex-col gap-4">
+            <h2 id="local-sectors-heading" class="font-display text-[28px] md:text-[40px] font-medium leading-[1.12] tracking-[-0.03em] text-ink dark:text-ink-dark">
+              {{ content.sectorsHeading }}
+            </h2>
+            <p class="text-[15px] text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+              {{ content.sectorsIntro }}
+            </p>
+          </div>
+
+          <div class="lg:col-span-4">
+            @for (sector of content.sectors; track sector.title; let i = $index) {
+              <article
+                appScrollReveal
+                appScrollFocus
+                class="editorial-sweep-row py-8 first:pt-2 flex flex-col gap-2"
+                [class.reveal-stagger-1]="i === 0"
+                [class.reveal-stagger-2]="i === 1"
+                [class.reveal-stagger-3]="i === 2"
+                [class.reveal-stagger-4]="i === 3">
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-accent dark:text-accent-dark">
+                  {{ sector.tag }}
+                </span>
+                <h3 class="sweep-shift font-display text-[22px] md:text-[26px] font-medium tracking-[-0.025em] text-ink dark:text-ink-dark">
+                  {{ sector.title }}
+                </h3>
+                <p class="text-[16px] md:text-[17px] text-ink-muted dark:text-ink-dark-muted leading-[1.58]">
+                  {{ sector.description }}
+                </p>
+              </article>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Services: Open Top-Ruled Editorial Columns (zero boxed cards) -->
+      <section id="servicios-locales" class="py-16 sm:py-24 rule-t" aria-labelledby="local-services-heading">
+        <div appScrollReveal class="mb-12 md:mb-16 max-w-2xl">
+          <h2 id="local-services-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
+            {{ content.servicesHeading }}
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+          @for (service of content.services; track service.title; let i = $index) {
+            <div
+              appScrollReveal
+              appScrollFocus
+              class="editorial-step-col flex flex-col gap-3"
+              [class.reveal-stagger-1]="i === 0"
+              [class.reveal-stagger-2]="i === 1"
+              [class.reveal-stagger-3]="i === 2"
+              [class.reveal-stagger-4]="i === 3">
+              <h3 class="font-display text-lg sm:text-xl font-medium text-ink dark:text-ink-dark">
+                {{ service.title }}
+              </h3>
+              <p class="text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+                {{ service.description }}
+              </p>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Case Studies: Asymmetric Media + Open Editorial Prose -->
+      <section id="casos-reales" class="py-16 sm:py-24 rule-t" aria-labelledby="local-cases-heading">
+        <div appScrollReveal class="mb-12 md:mb-16 flex flex-col gap-3 max-w-2xl">
+          <h2 id="local-cases-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
+            {{ content.casesHeading }}
+          </h2>
+          <p class="text-[15px] sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+            {{ content.casesIntro }}
+          </p>
+        </div>
+
+        <div class="divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
+          @for (item of content.cases; track item.id; let idx = $index) {
+            <article class="py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <a
+                [href]="item.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [appEditorialCursor]="content.visitLabel"
+                appScrollReveal
+                class="media-curtain-reveal parallax-frame editorial-media-frame lg:col-span-5 block relative w-full max-w-[220px] md:max-w-[520px] mx-auto lg:mx-0 aspect-[9/16] md:aspect-[16/10] overflow-hidden rounded-2xl bg-surface-subtle dark:bg-surface-dark-subtle no-underline"
+                [class.lg:order-2]="idx % 2 === 1"
+                [class.lg:ml-auto]="idx % 2 === 1">
+                <div
+                  class="parallax-media-inner"
+                  [appParallax]="0.12"
+                  [parallaxScale]="1.03"
+                  [parallaxMax]="16"
+                  [parallaxZoom]="0.02">
+                  <picture class="block w-full h-full">
+                    <source media="(max-width: 767px)" [srcset]="item.mobileSrc" width="390" height="844" />
+                    <img
+                      [src]="item.desktopSrc"
+                      [alt]="item.alt"
+                      width="1440"
+                      height="900"
+                      class="w-full h-full object-cover object-top"
+                      loading="lazy"
+                      decoding="async" />
+                  </picture>
+                </div>
+              </a>
+
+              <div
+                appScrollReveal
+                class="lg:col-span-7 flex flex-col gap-4"
+                [class.lg:order-1]="idx % 2 === 1">
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle dark:text-ink-dark-muted">
+                  {{ item.subtitle }}
+                </span>
+                <h3 class="font-display text-[26px] md:text-[34px] font-medium leading-[1.14] tracking-[-0.03em] text-ink dark:text-ink-dark">
+                  <a
+                    [href]="item.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="no-underline hover:text-accent dark:hover:text-accent-dark transition-colors">
+                    {{ item.title }}
+                  </a>
+                </h3>
+
+                <dl class="pt-3 rule-t grid grid-cols-1 gap-3 text-sm sm:text-[15px] leading-relaxed">
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                    <dt class="sm:col-span-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle dark:text-ink-dark-muted pt-0.5">
+                      {{ content.challengeLabel }}
+                    </dt>
+                    <dd class="sm:col-span-10 text-ink-muted dark:text-ink-dark-muted">
+                      {{ item.challenge }}
+                    </dd>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                    <dt class="sm:col-span-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle dark:text-ink-dark-muted pt-0.5">
+                      {{ content.solutionLabel }}
+                    </dt>
+                    <dd class="sm:col-span-10 text-ink-muted dark:text-ink-dark-muted">
+                      {{ item.solution }}
+                    </dd>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                    <dt class="sm:col-span-2 font-mono text-[11px] uppercase tracking-[0.08em] text-accent dark:text-accent-dark pt-0.5">
+                      {{ content.resultLabel }}
+                    </dt>
+                    <dd class="sm:col-span-10 text-ink dark:text-ink-dark">
+                      {{ item.result }}
+                    </dd>
+                  </div>
+                </dl>
+
+                <a
+                  [href]="item.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-editorial-link self-start mt-1 text-sm">
+                  {{ content.visitLabel }}
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <!-- Proximity & Direct Engineer CTA -->
+      <section id="cercania" class="py-16 sm:py-24 rule-t" aria-labelledby="local-proximity-heading">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent dark:text-accent-dark">
+              {{ content.proximityDistanceLabel }}
+            </span>
+            <h2 id="local-proximity-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
+              {{ content.proximityHeading }}
+            </h2>
+          </div>
+
+          <div appScrollReveal class="lg:col-span-7 flex flex-col gap-6">
+            <h3 class="font-display text-xl sm:text-2xl font-medium tracking-[-0.025em] text-ink dark:text-ink-dark">
+              {{ content.proximityTitle }}
+            </h3>
+            <p class="text-[16px] sm:text-[17px] text-ink-muted dark:text-ink-dark-muted leading-[1.62]">
+              {{ content.proximityBody }}
+            </p>
+            <ul class="pt-4 rule-t flex flex-col gap-3 text-[15px] text-ink dark:text-ink-dark">
+              @for (point of content.proximityHighlights; track point) {
+                <li class="flex items-start gap-3">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent dark:bg-accent-dark shrink-0" aria-hidden="true"></span>
+                  <span>{{ point }}</span>
+                </li>
+              }
+            </ul>
+            <div class="pt-4 flex flex-wrap items-center gap-5">
+              <a
+                [routerLink]="i18n.servicesRoute"
+                fragment="solicitud"
+                class="btn-modern-primary">
+                {{ content.proximityCta }}
+              </a>
+              <a
+                [routerLink]="i18n.portfolioRoute"
+                class="btn-editorial-link text-sm">
+                {{ content.proximityPortfolioLink }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Native HTML <details> FAQ Accordion (searchable, crawlable, zero JS required) -->
+      <section id="faq-local" class="py-16 sm:py-24 rule-t" aria-labelledby="local-faq-heading">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-3">
+            <h2 id="local-faq-heading" class="font-display font-medium text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] text-ink dark:text-ink-dark">
+              {{ content.faqHeading }}
+            </h2>
+            <p class="text-sm text-ink-muted dark:text-ink-dark-muted leading-relaxed pt-1">
+              {{ content.faqSubtitle }}
+            </p>
+          </div>
+
+          <div appScrollReveal class="lg:col-span-8 divide-y divide-border dark:divide-border-dark border-y border-border dark:border-border-dark">
+            @for (faq of content.faqs; track faq.question; let i = $index) {
+              <details class="local-faq-item py-6" [attr.open]="i === 0 ? '' : null">
+                <summary class="local-faq-summary flex items-baseline justify-between gap-6 cursor-pointer font-medium text-base sm:text-lg text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors list-none">
+                  <span>{{ faq.question }}</span>
+                  <span class="faq-chevron font-mono text-xl text-ink-subtle dark:text-ink-dark-muted shrink-0" aria-hidden="true">+</span>
+                </summary>
+                <p class="pt-4 pr-8 text-sm sm:text-base text-ink-muted dark:text-ink-dark-muted leading-relaxed">
+                  {{ faq.answer }}
+                </p>
+              </details>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Open Cross-Link Mesh to Other Local Pages & Hub -->
+      <nav appScrollReveal class="pt-10 rule-t flex flex-col gap-5" [attr.aria-label]="content.relatedHeading">
+        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle dark:text-ink-dark-muted">
+          {{ content.relatedHeading }}
+        </span>
+        <ul class="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm sm:text-[15px]">
+          @for (link of relatedLinks; track link.slug) {
+            <li>
+              <a
+                [routerLink]="['/es', link.slug]"
+                class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+                {{ link.label }}
+              </a>
+            </li>
+          }
+          <li>
+            <a [routerLink]="i18n.servicesRoute" fragment="solicitud" class="btn-editorial-link">
+              {{ content.relatedServicesLabel }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="i18n.portfolioRoute" class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+              {{ content.relatedPortfolioLabel }}
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>

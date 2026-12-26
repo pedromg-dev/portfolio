@@ -2,11 +2,13 @@ import { Inject, Injectable } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { Lang, SITE_URL } from './i18n.service';
+import { LOCAL_LANDINGS, LocalLandingContent } from './local-landing/local-landings.data';
 
 export type SeoPageKind =
   | 'hub'
   | 'portfolio'
   | 'services'
+  | 'local-landing'
   | 'legal-notice'
   | 'privacy'
   | 'cookies';
@@ -24,7 +26,10 @@ export class SeoService {
   ) {}
 
   resolvePageKind(url: string): SeoPageKind {
-    const clean = url.split(/[?#]/)[0].toLowerCase();
+    const clean = url.split(/[?#]/)[0].toLowerCase().replace(/^\/+|\/+$/g, '');
+    if (LOCAL_LANDINGS[clean]) {
+      return 'local-landing';
+    }
     const parts = clean.split('/').filter(Boolean);
     const slug = parts[1] ?? '';
 
@@ -50,11 +55,60 @@ export class SeoService {
   }
 
   applyForRoute(lang: Lang, url: string): void {
+    const clean = url.split(/[?#]/)[0].toLowerCase().replace(/^\/+|\/+$/g, '');
     const kind = this.resolvePageKind(url);
     const isEs = lang === 'es';
     const imageUrl = `${SITE_URL}/assets/images/portfolio-image-project.png`;
 
     this.document.documentElement.lang = lang;
+
+    if (kind === 'local-landing') {
+      const local = LOCAL_LANDINGS[clean];
+      if (!local) {
+        return;
+      }
+      const canonical = `${SITE_URL}/${local.lang}/${local.slug}`;
+      const esUrl =
+        local.lang === 'es'
+          ? canonical
+          : local.alternateEsSlug
+            ? `${SITE_URL}/es/${local.alternateEsSlug}`
+            : undefined;
+      const enUrl =
+        local.lang === 'en'
+          ? canonical
+          : local.alternateEnSlug
+            ? `${SITE_URL}/en/${local.alternateEnSlug}`
+            : undefined;
+      const xDefaultUrl = esUrl ?? canonical;
+
+      this.setCoreMeta({
+        title: local.seoTitle,
+        description: local.seoDescription,
+        robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+        canonical,
+        esUrl,
+        enUrl,
+        xDefaultUrl,
+        ogType: 'website',
+        siteName:
+          local.lang === 'es'
+            ? 'Pedro Moya — Diseño y Desarrollo Web en Alicante'
+            : 'Pedro Moya — Web Design in Alicante & Costa Blanca',
+        lang: local.lang,
+        imageUrl,
+        imageAlt: local.seoTitle
+      });
+
+      this.clearGeoAndKeywords();
+      this.meta.updateTag({ name: 'geo.region', content: 'ES-A' });
+      this.meta.updateTag({ name: 'geo.placename', content: local.geoPlacename });
+      this.meta.updateTag({ name: 'geo.position', content: local.geoPosition });
+      this.meta.updateTag({ name: 'ICBM', content: local.geoIcbm });
+
+      this.setJsonLd(this.buildLocalLandingSchema(local, canonical, imageUrl));
+      return;
+    }
 
     if (kind === 'hub') {
       const pageTitle = isEs
@@ -118,14 +172,11 @@ export class SeoService {
 
     if (kind === 'services') {
       const pageTitle = isEs
-        ? 'Crear Página Web en Alicante y Novelda | Diseño Web — Pedro Moya'
-        : 'Web Design Alicante & Novelda · Custom & Remote | Pedro Moya';
+        ? 'Diseño Web a Medida | Alicante, Novelda y Online — Pedro Moya'
+        : 'Custom Web Design & Development | Alicante, Novelda & Remote — Pedro Moya';
       const description = isEs
-        ? '¿Necesitas crear una página web para tu negocio? Diseño web a medida y tiendas online en Alicante (Novelda, Elda, Petrer, Villena, Elche) y 100% online.'
+        ? 'Diseño web a medida y tiendas online con trato directo con ingeniero senior. Casos reales en Novelda y Alicante, velocidad máxima, SEO técnico y presupuesto cerrado en 24 h.'
         : 'Custom web design & development in Alicante, Novelda (Costa Blanca) and 100% remote worldwide. Fast business websites, bilingual ES/EN sites, e-commerce & SEO.';
-      const keywords = isEs
-        ? 'crear pagina web novelda, crear pagina web alicante, diseño web novelda, diseño web alicante, diseñador web novelda, diseñador web freelance alicante, desarrollo web alicante, crear pagina web a medida, paginas web para empresas, crear tienda online, paginas web online espana, wordpress a medida, desarrollador next.js, paginas web elda, paginas web petrer, paginas web villena, paginas web elche, paginas web aspe, web bilingue'
-        : 'web design alicante, web design costa blanca, freelance web developer alicante, custom website design spain, web design novelda, bilingual website spain, remote web developer, bespoke website developer, custom wordpress, next.js developer, online store ecommerce';
       const canonical = isEs
         ? `${SITE_URL}/es/solicitar-web`
         : `${SITE_URL}/en/request-website`;
@@ -147,7 +198,7 @@ export class SeoService {
         imageAlt: pageTitle
       });
 
-      this.meta.updateTag({ name: 'keywords', content: keywords });
+      this.clearGeoAndKeywords();
       this.meta.updateTag({ name: 'geo.region', content: 'ES-A' });
       this.meta.updateTag({ name: 'geo.placename', content: 'Novelda, Alicante' });
       this.meta.updateTag({ name: 'geo.position', content: '38.3833;-0.7667' });
@@ -220,8 +271,8 @@ export class SeoService {
     description: string;
     robots: string;
     canonical: string;
-    esUrl: string;
-    enUrl: string;
+    esUrl?: string;
+    enUrl?: string;
     xDefaultUrl: string;
     ogType: string;
     siteName: string;
@@ -240,7 +291,11 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:description', content: cfg.description });
     this.meta.updateTag({ property: 'og:url', content: cfg.canonical });
     this.meta.updateTag({ property: 'og:locale', content: cfg.lang === 'es' ? 'es_ES' : 'en_US' });
-    this.meta.updateTag({ property: 'og:locale:alternate', content: cfg.lang === 'es' ? 'en_US' : 'es_ES' });
+    if (cfg.esUrl && cfg.enUrl) {
+      this.meta.updateTag({ property: 'og:locale:alternate', content: cfg.lang === 'es' ? 'en_US' : 'es_ES' });
+    } else {
+      this.meta.removeTag('property="og:locale:alternate"');
+    }
     this.meta.updateTag({ property: 'og:image', content: cfg.imageUrl });
     this.meta.updateTag({ property: 'og:image:alt', content: cfg.imageAlt });
     this.meta.updateTag({ property: 'og:image:width', content: '1200' });
@@ -253,8 +308,16 @@ export class SeoService {
     this.meta.updateTag({ name: 'twitter:image:alt', content: cfg.imageAlt });
 
     this.setLink('canonical', cfg.canonical);
-    this.setLink('alternate', cfg.esUrl, 'es');
-    this.setLink('alternate', cfg.enUrl, 'en');
+    if (cfg.esUrl) {
+      this.setLink('alternate', cfg.esUrl, 'es');
+    } else {
+      this.removeLink('alternate', 'es');
+    }
+    if (cfg.enUrl) {
+      this.setLink('alternate', cfg.enUrl, 'en');
+    } else {
+      this.removeLink('alternate', 'en');
+    }
     this.setLink('alternate', cfg.xDefaultUrl, 'x-default');
   }
 
@@ -278,6 +341,13 @@ export class SeoService {
       this.document.head.appendChild(link);
     }
     link.setAttribute('href', href);
+  }
+
+  private removeLink(rel: string, hreflang?: string): void {
+    const selector = hreflang
+      ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+      : `link[rel="${rel}"]`;
+    this.document.head.querySelector(selector)?.remove();
   }
 
   private setJsonLd(data: object): void {
@@ -320,7 +390,8 @@ export class SeoService {
           'image': `${SITE_URL}/assets/images/my-profile-picture.png`,
           'jobTitle': 'Senior Full-Stack .NET Developer',
           'sameAs': [
-            'https://www.linkedin.com/in/pmoyagarcia/'
+            'https://www.linkedin.com/in/pmoyagarcia/',
+            'https://github.com/pedromg-dev'
           ]
         },
         {
@@ -374,7 +445,8 @@ export class SeoService {
           'url': canonical,
           'image': `${SITE_URL}/assets/images/my-profile-picture.png`,
           'sameAs': [
-            'https://www.linkedin.com/in/pmoyagarcia/'
+            'https://www.linkedin.com/in/pmoyagarcia/',
+            'https://github.com/pedromg-dev'
           ],
           'jobTitle': 'Senior Full-Stack .NET Developer',
           'description': description,
@@ -447,8 +519,8 @@ export class SeoService {
           '@id': `${pageUrl}#webpage`,
           'url': pageUrl,
           'name': isEs
-            ? 'Crear Página Web en Alicante y Novelda | Diseño Web — Pedro Moya'
-            : 'Web Design Alicante & Novelda · Custom & Remote | Pedro Moya',
+            ? 'Diseño Web a Medida | Alicante, Novelda y Online — Pedro Moya'
+            : 'Custom Web Design & Development | Alicante, Novelda & Remote — Pedro Moya',
           'description': pageDescription,
           'inLanguage': isEs ? 'es-ES' : 'en-US',
           'isPartOf': { '@id': `${SITE_URL}/#website` },
@@ -456,7 +528,7 @@ export class SeoService {
           'mainEntity': { '@id': `${SITE_URL}/#localbusiness` }
         },
         {
-          '@type': ['LocalBusiness', 'ProfessionalService'],
+          '@type': 'ProfessionalService',
           '@id': `${SITE_URL}/#localbusiness`,
           'name': isEs
             ? 'Pedro Moya — Diseño y Desarrollo Web en Novelda y Alicante'
@@ -465,7 +537,7 @@ export class SeoService {
             ? [
                 'Diseño Web en Novelda — Pedro Moya',
                 'Diseñador Web Freelance Alicante — Pedro Moya',
-                'Crear Páginas Web a Medida Novelda, Alicante y Online'
+                'Diseño de Páginas Web a Medida Novelda, Alicante y Online'
               ]
             : [
                 'Web Design Alicante — Pedro Moya',
@@ -474,7 +546,8 @@ export class SeoService {
               ],
           'url': pageUrl,
           'sameAs': [
-            'https://www.linkedin.com/in/pmoyagarcia/'
+            'https://www.linkedin.com/in/pmoyagarcia/',
+            'https://github.com/pedromg-dev'
           ],
           'logo': imageUrl,
           'image': imageUrl,
@@ -485,7 +558,6 @@ export class SeoService {
           'availableLanguage': ['Spanish', 'English'],
           'address': {
             '@type': 'PostalAddress',
-            'streetAddress': 'Novelda',
             'addressLocality': 'Novelda',
             'postalCode': '03660',
             'addressRegion': 'Alicante',
@@ -504,14 +576,13 @@ export class SeoService {
             { '@type': 'City', 'name': 'Petrer', 'sameAs': 'https://es.wikipedia.org/wiki/Petrer' },
             { '@type': 'City', 'name': 'Villena', 'sameAs': 'https://es.wikipedia.org/wiki/Villena' },
             { '@type': 'City', 'name': 'Aspe', 'sameAs': 'https://es.wikipedia.org/wiki/Aspe' },
-            { '@type': 'City', 'name': 'Monforte del Cid' },
+            { '@type': 'City', 'name': 'Monforte del Cid', 'sameAs': 'https://es.wikipedia.org/wiki/Monforte_del_Cid' },
             { '@type': 'City', 'name': 'San Vicente del Raspeig' },
             { '@type': 'City', 'name': "Sant Joan d'Alacant" },
             { '@type': 'AdministrativeArea', 'name': isEs ? 'Provincia de Alicante' : 'Alicante Province' },
             { '@type': 'Place', 'name': 'Costa Blanca' },
             { '@type': 'AdministrativeArea', 'name': isEs ? 'Comunidad Valenciana' : 'Valencian Community' },
-            { '@type': 'Country', 'name': isEs ? 'España' : 'Spain' },
-            { '@type': 'Country', 'name': 'Worldwide' }
+            { '@type': 'Country', 'name': isEs ? 'España' : 'Spain' }
           ],
           'founder': {
             '@type': 'Person',
@@ -716,6 +787,105 @@ export class SeoService {
               '@type': 'ListItem',
               'position': 2,
               'name': isEs ? 'Solicitar Web' : 'Request Website',
+              'item': pageUrl
+            }
+          ]
+        }
+      ]
+    };
+  }
+
+  private buildLocalLandingSchema(local: LocalLandingContent, pageUrl: string, imageUrl: string): object {
+    const isEs = local.lang === 'es';
+    const servicesUrl = isEs ? `${SITE_URL}/es/solicitar-web` : `${SITE_URL}/en/request-website`;
+    const areaServed = local.areaServed.map((area) => ({
+      '@type': area.type,
+      'name': area.name,
+      ...(area.sameAs ? { 'sameAs': area.sameAs } : {})
+    }));
+
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${pageUrl}#webpage`,
+          'url': pageUrl,
+          'name': local.seoTitle,
+          'description': local.seoDescription,
+          'inLanguage': isEs ? 'es-ES' : 'en-US',
+          'isPartOf': { '@id': `${SITE_URL}/#website` },
+          'about': { '@id': `${pageUrl}#service` },
+          'primaryImageOfPage': imageUrl
+        },
+        {
+          '@type': 'ProfessionalService',
+          '@id': `${SITE_URL}/#localbusiness`,
+          'name': isEs
+            ? 'Pedro Moya — Diseño y Desarrollo Web en Novelda y Alicante'
+            : 'Pedro Moya — Web Design & Custom Development in Alicante & Novelda',
+          'url': servicesUrl,
+          'sameAs': [
+            'https://www.linkedin.com/in/pmoyagarcia/',
+            'https://github.com/pedromg-dev'
+          ],
+          'image': imageUrl,
+          'priceRange': '€€',
+          'availableLanguage': ['Spanish', 'English'],
+          'address': {
+            '@type': 'PostalAddress',
+            'addressLocality': 'Novelda',
+            'postalCode': '03660',
+            'addressRegion': 'Alicante',
+            'addressCountry': 'ES'
+          },
+          'geo': {
+            '@type': 'GeoCoordinates',
+            'latitude': 38.3833,
+            'longitude': -0.7667
+          }
+        },
+        {
+          '@type': 'Service',
+          '@id': `${pageUrl}#service`,
+          'name': local.serviceName,
+          'description': local.serviceDescription,
+          'serviceType': isEs ? 'Diseño y desarrollo web' : 'Web design and development',
+          'provider': { '@id': `${SITE_URL}/#localbusiness` },
+          'areaServed': areaServed,
+          'url': pageUrl
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${pageUrl}#faq`,
+          'mainEntity': local.faqs.map((faq) => ({
+            '@type': 'Question',
+            'name': faq.question,
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': faq.answer
+            }
+          }))
+        },
+        {
+          '@type': 'BreadcrumbList',
+          'itemListElement': [
+            {
+              '@type': 'ListItem',
+              'position': 1,
+              'name': local.breadcrumbHome,
+              'item': `${SITE_URL}/${local.lang}`
+            },
+            {
+              '@type': 'ListItem',
+              'position': 2,
+              'name': local.breadcrumbServices,
+              'item': servicesUrl
+            },
+            {
+              '@type': 'ListItem',
+              'position': 3,
+              'name': local.breadcrumbLabel,
               'item': pageUrl
             }
           ]

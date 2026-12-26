@@ -46,6 +46,7 @@ import { BrandLogoComponent } from './components/brand-logo/brand-logo.component
 import { ParallaxHeroComponent } from './components/parallax-hero/parallax-hero.component';
 import { ShowcaseMarqueeComponent } from './components/showcase-marquee/showcase-marquee.component';
 import { AmbientMeshComponent } from './components/ambient-mesh/ambient-mesh.component';
+import { LocalLandingComponent } from './local-landing/local-landing.component';
 
 //Use this route in hosting (Production)
 // export function HttpLoaderFactory(http: HttpClient) {
@@ -96,6 +97,7 @@ export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
     ParallaxHeroComponent,
     ShowcaseMarqueeComponent,
     AmbientMeshComponent,
+    LocalLandingComponent,
   ],
   imports: [
     BrowserModule,

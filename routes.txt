@@ -4,6 +4,12 @@
 /en/portfolio
 /es/solicitar-web
 /en/request-website
+/es/diseno-web-novelda
+/es/diseno-web-alicante
+/en/web-design-alicante
+/es/diseno-web-elda-petrer
+/es/diseno-web-villena
+/es/diseno-web-aspe-monforte
 /es/aviso-legal
 /en/legal-notice
 /es/privacidad

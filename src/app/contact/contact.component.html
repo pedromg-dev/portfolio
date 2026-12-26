@@ -39,7 +39,7 @@
                 alt="Pedro Antonio Moya García"
                 loading="lazy"
                 decoding="async"
-                class="w-9 h-9 rounded-full bg-[#121a2d] object-cover object-center shrink-0" />
+                class="w-9 h-9 rounded-full bg-[#18181b] object-cover object-center shrink-0" />
               <span class="text-ink-subtle">{{ 'ContactComposeTo' | translate }}</span>
               <span class="text-ink font-medium">Pedro Antonio Moya García</span>
             </div>
@@ -57,7 +57,7 @@
               <span class="text-sm font-medium text-ink">
                 {{ 'AIAssistantTitle' | translate }}
               </span>
-              <span class="font-mono text-xs uppercase text-[#38bdf8]">
+              <span class="font-mono text-xs uppercase text-[#d4a97d]">
                 Gemini AI
               </span>
             </div>
@@ -108,7 +108,7 @@
             </div>
 
             @if (aiError) {
-              <p class="text-xs font-mono text-[#38bdf8]">{{ aiError }}</p>
+              <p class="text-xs font-mono text-[#d4a97d]">{{ aiError }}</p>
             }
           </div>
 
@@ -201,7 +201,7 @@
               <input
                 type="checkbox"
                 formControlName="privacyPolicy"
-                class="mt-1 h-4 w-4 rounded text-[#38bdf8] focus:ring-[#38bdf8] border-[rgba(244,247,252,0.35)] bg-transparent cursor-pointer" />
+                class="mt-1 h-4 w-4 rounded text-[#d4a97d] focus:ring-[#d4a97d] border-[rgba(245,245,244,0.35)] bg-transparent cursor-pointer" />
               <span class="text-xs text-ink-muted leading-relaxed">
                 {{ 'PrivacyConsent.agreeText' | translate }}
                 <a [routerLink]="getPrivacyLink()" target="_blank" class="text-ink underline">

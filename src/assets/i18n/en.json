@@ -142,12 +142,12 @@
   "EmailInvalid": "Please enter a valid email address.",
   "NavRequestWebsite": "Request a website",
   "NavRequestWebsiteMobile": "Request a custom website",
-  "CustomWebSeoTitle": "Web Design Alicante & Novelda · Custom & Remote | Pedro Moya",
+  "CustomWebSeoTitle": "Custom Web Design & Development | Alicante, Novelda & Remote — Pedro Moya",
   "CustomWebSeoDescription": "Custom web design & development in Alicante, Novelda (Costa Blanca) and 100% remote worldwide. Fast business websites, bilingual ES/EN sites, e-commerce & SEO.",
   "CustomWebBackToHome": "Back to portfolio",
   "CustomWebBadge": "Web Developer in Alicante & Novelda · In-Person & Remote",
   "CustomWebHeroLocationBadge": "Novelda · Alicante · 100% Remote",
-  "CustomWebHeroTitle": "Custom Websites",
+  "CustomWebHeroTitle": "Custom web design & development",
   "CustomWebHeroSubtitle": "Freelance web design and custom development built for speed and Google rankings. Working 100% remotely worldwide and in-person across Novelda, Alicante, and the Costa Blanca—always with direct collaboration.",
   "CustomWebFeature1Title": "Fast from the first second",
   "CustomWebFeature1Desc": "Instant load times so visitors never leave waiting and Google rewards your site.",
@@ -218,7 +218,10 @@
     "LegalNotice": "Legal Notice",
     "PrivacyPolicy": "Privacy Policy",
     "CookiesPolicy": "Cookies Policy",
-    "CookieSettings": "Cookie preferences"
+    "CookieSettings": "Cookie preferences",
+    "Tagline": "Senior .NET engineering and custom web design in Alicante, Novelda, and 100% remote.",
+    "ServicesLabel": "Sections",
+    "ProfilesLabel": "Profiles"
   },
   "PrivacyConsent": {
     "agreeText": "I have read and agree to the",
@@ -252,6 +255,16 @@
   "NavServicesQuote": "Request quote",
   "NavServicesProcess": "How I work",
   "NavServicesFaq": "FAQ",
+  "NavLocalSectors": "Sectors",
+  "NavLocalProximity": "Local presence",
+  "LocalNav": {
+    "Heading": "Local web design",
+    "Novelda": "Web design in Novelda",
+    "Alicante": "Web design in Alicante & Costa Blanca",
+    "EldaPetrer": "Web design in Elda & Petrer",
+    "Villena": "Web design in Villena",
+    "AspeMonforte": "Web design in Aspe & Monforte"
+  },
   "FormValidationSummary": "Please complete the required fields highlighted above before submitting.",
   "FormMinLengthError": "Please write at least 10 characters describing your project.",
   "CustomWebNamePlaceholder": "Your full name",
@@ -311,10 +324,19 @@
   "Showcase": {
     "Eyebrow": "Selected Client Work",
     "Title": "Real websites designed and engineered from scratch",
+    "ChallengeLabel": "Challenge",
+    "SolutionLabel": "Solution",
+    "ResultLabel": "Outcome",
     "NoveldaSlide1": "Editorial landing page, attendee registration flow, and clear visual hierarchy for Novelda's tech event.",
     "NoveldaSlide2": "Structured schedule blocks, light/dark theme support, and responsive craft across desktop and mobile.",
+    "NoveldaChallenge": "Unify Novelda's 7th technology fair with fast mobile navigation, schedule blocks, and bookings.",
+    "NoveldaSolution": "Lightweight custom WordPress with countdown, light/dark theme, and technical local SEO.",
+    "NoveldaResult": "Live official event site with fast mobile UX and organic local search visibility.",
     "KaiaSlide1": "Warm digital identity, clear service presentation, and conversion-focused navigation.",
-    "KaiaSlide2": "Modular service architecture, bilingual ES/EN content, and built-in local SEO."
+    "KaiaSlide2": "Modular service architecture, bilingual ES/EN content, and built-in local SEO.",
+    "KaiaChallenge": "Present a Montessori educational space in ES/EN with a GDPR-compliant online store.",
+    "KaiaSolution": "Bespoke design, modular service catalog, cart checkout, bilingual routing, and local SEO.",
+    "KaiaResult": "Fast bilingual platform reaching families and schools across Alicante and beyond."
   },
   "Parallax": {
     "HubStageTitle": "Software engineering and custom web craft",

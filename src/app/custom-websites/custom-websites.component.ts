@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 import { I18nService } from '../i18n.service';
 
 export interface ShowcaseSlide {
@@ -11,6 +12,9 @@ export interface ShowcaseSlide {
   projectKey: string;
   captionKey: string;
   badgeKey: string;
+  challengeKey: string;
+  solutionKey: string;
+  resultKey: string;
   tags: string[];
   url: string;
   displayUrl: string;
@@ -36,24 +40,30 @@ export class CustomWebsitesComponent implements OnInit {
       projectKey: 'ProjectTechNoveldaTitle',
       captionKey: 'Showcase.NoveldaSlide1',
       badgeKey: 'ProjectTechNoveldaBadge',
+      challengeKey: 'Showcase.NoveldaChallenge',
+      solutionKey: 'Showcase.NoveldaSolution',
+      resultKey: 'Showcase.NoveldaResult',
       tags: ['WordPress', 'Reservas', 'SEO Local'],
       url: 'https://tech.novelda.es',
       displayUrl: 'tech.novelda.es',
-      desktopSrc: 'assets/images/showcase/tech-novelda-desktop-1.png',
-      mobileSrc: 'assets/images/showcase/tech-novelda-mobile-1.png',
-      alt: 'Novelda Tech 2026'
+      desktopSrc: 'assets/images/showcase/tech-novelda-desktop-1.webp',
+      mobileSrc: 'assets/images/showcase/tech-novelda-mobile-1.webp',
+      alt: 'Novelda Tech 2026 — web oficial desarrollada por Pedro Moya en Novelda'
     },
     {
       id: 'kaia',
       projectKey: 'ProjectKaiaTitle',
       captionKey: 'Showcase.KaiaSlide1',
       badgeKey: 'ProjectKaiaBadge',
+      challengeKey: 'Showcase.KaiaChallenge',
+      solutionKey: 'Showcase.KaiaSolution',
+      resultKey: 'Showcase.KaiaResult',
       tags: ['Web Corporativa', 'E-Commerce', 'ES / EN'],
       url: 'https://www.kaiacrecerenconexion.com',
       displayUrl: 'kaiacrecerenconexion.com',
-      desktopSrc: 'assets/images/showcase/kaia-desktop-1.png',
-      mobileSrc: 'assets/images/showcase/kaia-mobile-1.png',
-      alt: 'KAIA — Crecer en Conexión'
+      desktopSrc: 'assets/images/showcase/kaia-desktop-1.webp',
+      mobileSrc: 'assets/images/showcase/kaia-mobile-1.webp',
+      alt: 'KAIA — Crecer en Conexión, web bilingüe y tienda online en Novelda'
     }
   ];
 
@@ -108,6 +118,7 @@ export class CustomWebsitesComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private http: HttpClient,
+    private route: ActivatedRoute,
     public translate: TranslateService,
     public i18n: I18nService,
     private cdr: ChangeDetectorRef,
@@ -118,7 +129,12 @@ export class CustomWebsitesComponent implements OnInit {
   ngOnInit(): void {
     this.formLoadedAt = Date.now();
     if (isPlatformBrowser(this.platformId)) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      const fragment = this.route.snapshot.fragment;
+      if (fragment) {
+        window.setTimeout(() => this.scrollToSection(fragment), 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
     }
   }
 

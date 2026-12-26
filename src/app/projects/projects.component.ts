@@ -16,8 +16,8 @@ export class ProjectsComponent {
   openProjectLightbox(startIndex: number): void {
     const items: LightboxItem[] = [
       {
-        src: 'assets/images/showcase/kaia-desktop-1.png',
-        mobileSrc: 'assets/images/showcase/kaia-mobile-1.png',
+        src: 'assets/images/showcase/kaia-desktop-1.webp',
+        mobileSrc: 'assets/images/showcase/kaia-mobile-1.webp',
         alt: 'KAIA — Crecer en Conexión (kaiacrecerenconexion.com)',
         title: this.translate.instant('ProjectKaiaTitle'),
         subtitle: this.translate.instant('ProjectKaiaBadge'),
@@ -25,8 +25,8 @@ export class ProjectsComponent {
         hrefLabel: this.translate.instant('VisitWebsite')
       },
       {
-        src: 'assets/images/showcase/tech-novelda-desktop-1.png',
-        mobileSrc: 'assets/images/showcase/tech-novelda-mobile-1.png',
+        src: 'assets/images/showcase/tech-novelda-desktop-1.webp',
+        mobileSrc: 'assets/images/showcase/tech-novelda-mobile-1.webp',
         alt: 'Novelda Tech 2026 (tech.novelda.es)',
         title: this.translate.instant('ProjectTechNoveldaTitle'),
         subtitle: this.translate.instant('ProjectTechNoveldaBadge'),

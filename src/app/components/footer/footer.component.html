@@ -1,43 +1,90 @@
 <footer class="w-full rule-t bg-surface-elevated dark:bg-surface-dark-elevated">
-  <div class="max-w-[1400px] mx-auto px-5 md:px-10 py-10 md:py-12 grid grid-cols-1 md:grid-cols-3 items-center gap-6">
-    <!-- Left: Brand Logo + Copyright -->
-    <div class="flex flex-wrap items-center gap-4">
-      <a [routerLink]="i18n.hubRoute" class="no-underline inline-flex items-center">
-        <app-brand-logo [compact]="true" />
-      </a>
-      <span class="font-mono text-[12px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
-        © {{ currentYear }} Pedro Moya
-      </span>
+  <div class="max-w-[1400px] mx-auto px-5 md:px-10 py-12 md:py-16 flex flex-col gap-10">
+    <!-- Top Row: Brand, Navigation, Local Coverage, Profiles -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div class="lg:col-span-4 flex flex-col gap-3">
+        <a [routerLink]="i18n.hubRoute" class="no-underline inline-flex items-center self-start">
+          <app-brand-logo [compact]="true" />
+        </a>
+        <p class="text-sm text-ink-muted dark:text-ink-dark-muted max-w-xs leading-relaxed">
+          {{ 'Footer.Tagline' | translate }}
+        </p>
+      </div>
+
+      <nav class="lg:col-span-2 flex flex-col gap-2.5 text-sm" [attr.aria-label]="'NavPillarsLabel' | translate">
+        <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle dark:text-ink-dark-muted">
+          {{ 'Footer.ServicesLabel' | translate }}
+        </span>
+        <a [routerLink]="i18n.hubRoute" class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+          {{ 'NavHome' | translate }}
+        </a>
+        <a [routerLink]="i18n.portfolioRoute" class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+          {{ 'NavPortfolio' | translate }}
+        </a>
+        <a [routerLink]="i18n.servicesRoute" fragment="solicitud" class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">
+          {{ 'NavServicesQuote' | translate }}
+        </a>
+      </nav>
+
+      <nav class="lg:col-span-4 flex flex-col gap-2.5 text-sm" [attr.aria-label]="'LocalNav.Heading' | translate">
+        <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle dark:text-ink-dark-muted">
+          {{ 'LocalNav.Heading' | translate }}
+        </span>
+        @if (i18n.currentLang === 'es') {
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+            <a [routerLink]="['/es', 'diseno-web-novelda']" class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Novelda' | translate }}</a>
+            <a [routerLink]="['/es', 'diseno-web-alicante']" class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Alicante' | translate }}</a>
+            <a [routerLink]="['/es', 'diseno-web-elda-petrer']" class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.EldaPetrer' | translate }}</a>
+            <a [routerLink]="['/es', 'diseno-web-villena']" class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Villena' | translate }}</a>
+            <a [routerLink]="['/es', 'diseno-web-aspe-monforte']" class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.AspeMonforte' | translate }}</a>
+          </div>
+        } @else {
+          <a [routerLink]="['/en', 'web-design-alicante']" class="text-ink-muted dark:text-ink-dark-muted hover:text-accent dark:hover:text-accent-dark transition-colors no-underline">{{ 'LocalNav.Alicante' | translate }}</a>
+        }
+      </nav>
+
+      <div class="lg:col-span-2 flex flex-col gap-2.5 text-sm">
+        <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle dark:text-ink-dark-muted">
+          {{ 'Footer.ProfilesLabel' | translate }}
+        </span>
+        <a
+          href="https://www.linkedin.com/in/pmoyagarcia/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+          LinkedIn
+        </a>
+        <a
+          href="https://github.com/pedromg-dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink-muted dark:text-ink-dark-muted hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+          GitHub
+        </a>
+      </div>
     </div>
 
-    <!-- Center: Social Links -->
-    <div class="flex items-center md:justify-center gap-6 font-mono text-[12px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
-      <a
-        href="https://www.linkedin.com/in/pmoyagarcia/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
-        LinkedIn
-      </a>
-    </div>
+    <!-- Bottom Row: Copyright & Legal -->
+    <div class="pt-6 rule-t flex flex-col md:flex-row md:items-center justify-between gap-4 font-mono text-[12px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted">
+      <span>© {{ currentYear }} Pedro Moya · Novelda (Alicante)</span>
 
-    <!-- Right: Legal Links -->
-    <nav class="flex flex-wrap items-center md:justify-end gap-x-5 gap-y-2 font-mono text-[12px] uppercase tracking-[-0.02em] text-ink-subtle dark:text-ink-dark-muted" aria-label="Legal">
-      <a [routerLink]="i18n.legalRoute('legal')" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
-        {{ 'Footer.LegalNotice' | translate }}
-      </a>
-      <a [routerLink]="i18n.legalRoute('privacy')" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
-        {{ 'Footer.PrivacyPolicy' | translate }}
-      </a>
-      <a [routerLink]="i18n.legalRoute('cookies')" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
-        {{ 'Footer.CookiesPolicy' | translate }}
-      </a>
-      <button
-        type="button"
-        (click)="openCookiePreferences()"
-        class="hover:text-ink dark:hover:text-ink-dark transition-colors uppercase">
-        {{ 'Footer.CookieSettings' | translate }}
-      </button>
-    </nav>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Legal">
+        <a [routerLink]="i18n.legalRoute('legal')" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+          {{ 'Footer.LegalNotice' | translate }}
+        </a>
+        <a [routerLink]="i18n.legalRoute('privacy')" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+          {{ 'Footer.PrivacyPolicy' | translate }}
+        </a>
+        <a [routerLink]="i18n.legalRoute('cookies')" class="hover:text-ink dark:hover:text-ink-dark transition-colors no-underline">
+          {{ 'Footer.CookiesPolicy' | translate }}
+        </a>
+        <button
+          type="button"
+          (click)="openCookiePreferences()"
+          class="hover:text-ink dark:hover:text-ink-dark transition-colors uppercase">
+          {{ 'Footer.CookieSettings' | translate }}
+        </button>
+      </nav>
+    </div>
   </div>
 </footer>

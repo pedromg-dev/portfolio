@@ -20,6 +20,10 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 })
 export class ParallaxHeroComponent implements AfterViewInit, OnDestroy {
   @Input({ required: true }) imageSrc!: string;
+  @Input() imageSrcSet?: string;
+  @Input() imageSizes: string = '100vw';
+  @Input() imageWidth?: number;
+  @Input() imageHeight?: number;
   @Input() imageAlt: string = '';
   @Input() imageObjectPosition: string = 'center';
   @Input() variant: 'default' | 'editorial-portrait' = 'default';
@@ -31,6 +35,7 @@ export class ParallaxHeroComponent implements AfterViewInit, OnDestroy {
   @Input() primaryCtaFragment?: string;
   @Input() secondaryCtaLabel: string = '';
   @Input() secondaryCtaRoute?: string[];
+  @Input() secondaryCtaFragment?: string;
 
   @ViewChild('heroRoot', { static: true }) heroRoot!: ElementRef<HTMLElement>;
   @ViewChild('bgLayer', { static: true }) bgLayer!: ElementRef<HTMLElement>;

@@ -1,12 +1,12 @@
 <article appScrollReveal appScrollFocus class="relative pl-6 sm:pl-9 pb-10" [class.pb-0]="isLast">
-  <!-- Luminous Vertical Timeline Spine -->
+  <!-- Vertical Timeline Spine -->
   @if (!isLast) {
-    <span aria-hidden="true" class="absolute left-[6px] top-4 bottom-0 w-px bg-gradient-to-b from-[#2563eb]/60 via-border to-border dark:via-border-dark dark:to-border-dark"></span>
+    <span aria-hidden="true" class="absolute left-[6px] top-4 bottom-0 w-px bg-gradient-to-b from-accent/60 dark:from-accent-dark/60 via-border to-border dark:via-border-dark dark:to-border-dark"></span>
   }
   <span
     aria-hidden="true"
     class="absolute left-[1px] top-2.5 w-[11px] h-[11px] rounded-full border-2"
-    [ngClass]="isCurrent ? 'bg-[#38bdf8] border-[#2563eb] shadow-sm shadow-sky-400/50' : 'bg-surface dark:bg-surface-dark border-border-strong dark:border-border-dark-strong'">
+    [ngClass]="isCurrent ? 'bg-accent border-accent dark:bg-accent-dark dark:border-accent-dark' : 'bg-surface dark:bg-surface-dark border-border-strong dark:border-border-dark-strong'">
   </span>
 
   <!-- Open Typographic Role Block (Zero Card Box) -->
